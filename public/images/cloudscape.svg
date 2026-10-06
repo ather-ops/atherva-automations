@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="800" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse"><stop stop-color="#84bff4"/><stop offset=".55" stop-color="#dceaff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="cloud" x1="100" y1="130" x2="210" y2="410" gradientUnits="userSpaceOnUse"><stop stop-color="#fff8e8"/><stop offset=".42" stop-color="#f4d9e9"/><stop offset=".74" stop-color="#d2d6f2"/><stop offset="1" stop-color="#93b4dc"/></linearGradient>
+    <linearGradient id="second" x1="40" y1="250" x2="200" y2="460" gradientUnits="userSpaceOnUse"><stop stop-color="#fffdf5"/><stop offset=".65" stop-color="#dfe6fa"/><stop offset="1" stop-color="#b0cbea"/></linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+    <g id="puff">
+      <path d="M-67 384C-86 352-56 306-12 308C-41 244 20 204 67 225C62 132 174 109 210 192C235 163 300 187 293 237C358 207 409 263 386 309C432 308 460 373 418 395C318 419 1 421-67 384Z" fill="url(#cloud)"/>
+      <path d="M-12 389C-42 358-20 320 16 324C28 278 104 277 116 326C146 292 201 302 209 339C256 311 329 324 333 374C271 407 58 411-12 389Z" fill="url(#second)"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1600v600H0z"/>
+  <g filter="url(#soft)"><use href="#puff" transform="translate(-20 60)"/><use href="#puff" transform="translate(1620 60) scale(-1 1)"/></g>
+  <path d="M0 532c350-62 524-18 801-18s463-34 799 18v68H0Z" fill="#fff" opacity=".4"/>
+</svg>

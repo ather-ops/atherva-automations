@@ -1,0 +1,85 @@
+.g-hero__project-links { display: flex; flex-wrap: wrap; gap: 9px 19px; margin-top: 16px; max-width: 430px; }
+.g-hero__project-links button { display: flex; align-items: center; gap: 5px; padding: 0; border: 0; background: transparent; color: #5b79a2; font-size: 10px; line-height: 1.7; text-align: left; }
+.g-hero__project-links button:hover { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.g-hero__project-links button span { color: #859aba; font-size: 7px; font-family: var(--font-mono); font-style: italic; }
+.project-download__eyebrow { display: inline-flex; align-items: center; gap: 8px; color: #6a85ad; font-family: var(--font-mono); font-style: italic; font-size: 9px; letter-spacing: .8px; margin-bottom: 16px; }
+.project-download h2 { font-size: 32px; line-height: 1.16; letter-spacing: -1.3px; }
+.project-download__intro { color: #7b8fae; font-size: 13px; line-height: 1.85; margin-top: 15px; max-width: 430px; }
+.project-download__choices { display: grid; gap: 9px; margin: 24px 0; }
+.project-download__choices button { display: flex; align-items: center; gap: 11px; padding: 14px; background: #fff; color: #3d5a85; border: 1px solid #dce6f4; border-radius: 6px; text-align: left; transition: border-color .2s, background .2s; }
+.project-download__choices button:hover { border-color: #9cb9e5; }
+.project-download__choices button[aria-pressed="true"] { background: #f0f6ff; border-color: #a6c3ec; }
+.project-download__choices button > span:nth-child(2) { flex: 1; }
+.project-download__choices strong { display: block; font-size: 13px; font-weight: 600; }
+.project-download__choices small { display: block; margin-top: 5px; font-size: 8px; color: #7a91b0; font-family: var(--font-mono); }
+.project-download__choice-icon { height: 35px; width: 35px; display: grid; place-items: center; background: #e0ecfc; border-radius: 5px; color: #477bbe; }
+.project-download__form { display: grid; gap: 12px; }
+.project-download__form > label:first-child { font-size: 11px; color: #546f98; font-weight: 600; }
+.project-download__email { display: flex; align-items: center; gap: 10px; padding: 0 13px; border: 1px solid #cfdcf0; border-radius: 6px; background: #fff; color: #8da4c7; }
+.project-download__email:focus-within { outline: 2px solid #3d74c9; outline-offset: 2px; }
+.project-download__email input { padding: 13px 0; min-width: 0; width: 100%; border: 0; background: transparent; color: #284976; font-size: 13px; outline: 0; }
+.project-download__email input::placeholder { color: #97a8c0; }
+.project-download__consent { display: flex; align-items: start; gap: 10px; margin: 4px 0 7px; color: #7b8faa; font-size: 10px; line-height: 1.85; }
+.project-download__consent input { width: 15px; height: 15px; accent-color: #2059b7; flex-shrink: 0; margin-top: 3px; }
+.project-download__consent a { color: #456faa; text-decoration: underline; text-underline-offset: 2px; }
+.project-download__form > button { width: 100%; min-height: 44px; }
+.project-download__privacy { font-size: 9px; line-height: 1.8; color: #8a9cba; text-align: center; }
+.project-download__ready { padding: 23px; background: #f3f7ff; border: 1px solid #dbe6f6; border-radius: 8px; text-align: center; }
+.project-download__success { display: grid; place-items: center; width: 41px; height: 41px; margin: 0 auto 13px; color: #376db9; background: #ddeaff; border-radius: 50%; }
+.project-download__ready h3 { font-size: 19px; font-weight: 600; letter-spacing: -.5px; }
+.project-download__ready > p { color: #728bab; font-size: 11px; line-height: 1.9; margin: 12px 0 18px; }
+.project-download__ready .project-download__host { font-size: 9px; margin: 14px auto 0; max-width: 330px; }
+.project-download__edit { display: inline-block; padding: 0; background: transparent; color: #698cb9; text-decoration: underline; text-underline-offset: 3px; font-size: 10px; margin-top: 15px; }
+.policy-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 55px; align-items: start; }
+.policy-sidebar { position: sticky; top: 30px; }
+.policy-sidebar > p { font-size: 9px; font-family: var(--font-mono); font-style: italic; color: #91a2bb; letter-spacing: .8px; margin-bottom: 14px; }
+.policy-sidebar nav { display: grid; gap: 0; }
+.policy-sidebar nav button { display: flex; gap: 9px; padding: 10px 0; text-align: left; border: 0; border-bottom: 1px solid #edf2fa; background: transparent; color: #6c83a4; font-size: 10px; line-height: 1.8; }
+.policy-sidebar nav button span { color: #a0b1c8; font-family: var(--font-mono); font-size: 8px; }
+.policy-sidebar nav button:hover { color: var(--blue); }
+.policy-sidebar > a { display: inline-flex; gap: 6px; align-items: center; font-size: 10px; color: #567cb0; margin-top: 19px; }
+.policy-document { min-width: 0; }
+.policy-organization { display: grid; grid-template-columns: 1fr 1fr; gap: 17px 24px; padding: 23px; border-radius: 6px; background: #f2f7ff; margin: 0 0 25px; }
+.policy-organization dt { color: #8d9fb9; font-size: 9px; margin-bottom: 6px; }
+.policy-organization dd { margin: 0; font-size: 12px; color: #59769e; line-height: 1.7; overflow-wrap: anywhere; }
+.policy-section { padding: 31px 0; border-bottom: 1px solid #e0e9f6; scroll-margin-top: 28px; }
+.policy-section > h2 { display: flex; gap: 12px; align-items: baseline; font-size: 22px; font-weight: 600; letter-spacing: -.7px; }
+.policy-section > h2 > span { font-family: var(--font-mono); font-size: 11px; font-weight: 400; letter-spacing: 0; color: #8fa5c2; }
+.policy-section p, .policy-section li { font-size: 13px; line-height: 1.95; color: #7388a5; }
+.policy-section p { margin-top: 17px; }
+.policy-section ul { display: grid; gap: 7px; margin: 17px 0 0; padding-left: 21px; list-style: disc; }
+.policy-subsection { margin-top: 23px; }
+.policy-subsection h3 { font-size: 15px; font-weight: 600; color: #436a9d; letter-spacing: -.25px; }
+.policy-table-wrap { overflow-x: auto; margin-top: 21px; border: 1px solid #dfE8f7; }
+.policy-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; font-size: 11px; line-height: 1.9; }
+.policy-table-wrap thead { background: #eef5ff; color: #688bb7; }
+.policy-table-wrap th, .policy-table-wrap td { padding: 13px 16px; border-bottom: 1px solid #e2ebf8; }
+.policy-table-wrap tbody th { font-weight: 600; color: #5278a6; min-width: 120px; }
+.policy-table-wrap td { color: #7c91ad; }
+.policy-table-wrap tbody tr:last-child > * { border-bottom: 0; }
+.policy-action { display: inline-flex; align-items: center; gap: 7px; margin-top: 17px; font-size: 11px; color: #3a6db5; }
+.policy-site-note { padding: 23px; border-radius: 5px; background: #f5f8fe; margin-top: 33px; }
+.policy-site-note h3 { font-size: 14px; font-weight: 600; color: #5879a4; }
+.policy-site-note p { font-size: 11px; color: #8195b1; line-height: 2; margin-top: 12px; }
+.policy-copyright { margin: 28px 0 20px; font-size: 10px; color: #899ebc; }
+.alyxa-citation { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; margin-top: 8px; color: #5b7dac; text-decoration: underline; text-underline-offset: 3px; }
+.alyxa-citation:hover { color: var(--blue); }
+.alyxa-message__text { white-space: pre-line; }
+.form-note a { color: #567daf; text-decoration: underline; text-underline-offset: 3px; }
+.project-work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.mega { max-height: min(620px, calc(100svh - 130px)); overflow-y: auto; overscroll-behavior: contain; }
+@media (max-width: 900px) { .policy-layout { grid-template-columns: 1fr; gap: 30px; }.policy-sidebar { position: static; }.policy-sidebar nav { grid-template-columns: 1fr 1fr; gap: 0 20px; } }
+@media (max-width: 560px) {
+  .project-work-grid { grid-template-columns: 1fr; }
+  .project-download h2 { font-size: 28px; }
+  .project-download__eyebrow { font-size: 7px; }
+  .project-download__choices button { padding: 11px; }
+  .project-download__choices strong { font-size: 11px; }
+  .project-download__choices small { font-size: 7px; }
+  .project-download__ready { padding: 19px 13px; }
+  .policy-organization { grid-template-columns: 1fr; }
+  .policy-sidebar nav { grid-template-columns: 1fr; }
+  .policy-section > h2 { font-size: 20px; }
+  .policy-section p, .policy-section li { font-size: 12px; }
+  .policy-table-wrap th, .policy-table-wrap td { padding: 10px; }
+}
