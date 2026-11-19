@@ -84,3 +84,7 @@
 @keyframes alyxa-message-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .alyxa-panel, .alyxa-message, .alyxa-typing i { animation: none !important; }.alyxa-composer, .alyxa-composer > button, .featured-project, .g-project-names > a { transition: none !important; } }
 [data-theme="dark"] .demo-card { background: linear-gradient(145deg, #1b3049 48%, #223d5c 100%); }
+[data-theme="dark"] .featured-project-detail, [data-theme="dark"] .featured-projects__list { border-color: #405a77; }
+[data-theme="dark"] .featured-project-detail summary, [data-theme="dark"] .featured-project-detail__copy h3 { color: #e8f1ff; }
+[data-theme="dark"] .featured-project-detail__action, [data-theme="dark"] .featured-project-detail__copy p { color: #c0d0e1; }
+[data-theme="dark"] .featured-project-detail__copy a { color: #a9d0ff; }
