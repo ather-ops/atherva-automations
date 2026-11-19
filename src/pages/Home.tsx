@@ -236,7 +236,7 @@ export default function Home() {
     <FeaturedProjects />
 
     <section className="g-breathing-room">
-      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p><div className="g-project-names" aria-label="Featured projects"><span>Featured projects</span><a href="https://mirbuilders.tiiny.site/" target="_blank" rel="noopener noreferrer"><Icon name="dashboard" size={20} />Mirbuilders <Icon name="arrowUp" size={13} /></a><a href="https://drive.google.com/file/d/1Wvju-oDTRg-8mHirzv08eeRbXLqT59Kn/view?usp=sharing" target="_blank" rel="noopener noreferrer"><Icon name="spark" size={20} />Trust by AIM <Icon name="arrowUp" size={13} /></a></div>
+      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p>
         <Reveal><h2 className="g-grand-title">Big-picture thinking.<br />Small-business simple.</h2></Reveal>
       </div>
     </section>
