@@ -341,23 +341,24 @@
   .g-galaxy__stars, .g-galaxy__orb, .g-demos__live i { animation: none; }
 }
 
-/* A calmer, confidence-led blue treatment inspired by the supplied reference. */
-.g-hero { margin: 18px auto 0; width: min(calc(100% - 36px), 1500px); border-radius: 20px; background: linear-gradient(135deg, #087ad9, #26a5f0); }
-.g-hero__visual { opacity: .35; }
-.g-hero__visual::after { background: linear-gradient(90deg, #087ad9 0%, #087ad999 35%, transparent 100%); }
-.g-hero h1, .g-hero__symbol, .g-hero__copy > p { color: #fff; }
-.g-hero__symbol span { color: #cceeff; }
-.g-hero__copy > p { color: #e9f6ff; }
-.g-hero__art-title { display: none; }
-.g-hero__project-links button, .g-hero__project-links button span { color: #e2f3ff; }
-.g-hero__project-links button:hover { color: #fff; }
-.g-hero .button-outline { border-color: #fff; color: #fff; }
-.g-capabilities { background: #f5f8fc; }
-.g-capabilities__heading { color: #234369; }
-.capability-link, .demo-card, .g-trust__card { border-radius: 16px; }
-.g-demos { background: #fff; }
-.g-demos__live { color: #1269b8; }
-.g-final { margin: 20px auto; width: min(calc(100% - 36px), 1500px); border-radius: 20px; overflow: hidden; }
-@media (max-width: 700px) {
-  .g-hero__visual::after { background: linear-gradient(180deg, #087ad9, #087ad955 65%, transparent); }
-}
+/* Additional portfolio entries, using the existing site styling. */
+.featured-projects { padding: 72px 0; background: #f6f9ff; }
+.featured-projects__heading { max-width: 600px; margin-bottom: 28px; }
+.featured-projects__heading > span { color: #698dbd; font-size: 10px; letter-spacing: .09em; font-weight: 700; }
+.featured-projects__heading h2 { margin-top: 12px; font-size: clamp(28px, 3vw, 38px); letter-spacing: -.045em; }
+.featured-projects__heading p { margin-top: 12px; color: #6e829c; font-size: 13px; line-height: 1.8; }
+.featured-projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.featured-project { background: #fff; border: 1px solid #dce7f5; border-radius: 7px; overflow: hidden; }
+.featured-project__placeholder, .featured-project__video { aspect-ratio: 16 / 9; width: 100%; }
+.featured-project__placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: #4775b5; background: #e9f2ff; }
+.featured-project__placeholder span { font-size: 9px; letter-spacing: .1em; }.featured-project__placeholder strong { font-size: 24px; letter-spacing: -.04em; }.featured-project__placeholder small { font-size: 10px; color: #788fab; }
+.featured-project__video { background: #eaf1fa; }.featured-project__video iframe { width: 100%; height: 100%; border: 0; }
+.featured-project__body { padding: 24px; }.featured-project__tag { font-size: 9px; color: #6183b0; text-transform: uppercase; letter-spacing: .06em; }.featured-project__body h3 { margin-top: 10px; font-size: 20px; }.featured-project__body p { margin-top: 10px; color: #71839d; font-size: 12px; line-height: 1.8; }.featured-project__body .featured-project__notice { font-size: 11px; }.featured-project__body a { display: inline-flex; gap: 6px; align-items: center; margin-top: 16px; color: #1552bd; font-size: 12px; font-weight: 700; }
+@media (max-width: 700px) { .featured-projects__grid { grid-template-columns: 1fr; } }
+
+/* Featured project names use the same simple treatment as the existing tools row. */
+.g-project-names { display: flex; align-items: center; justify-content: center; gap: 20px 36px; flex-wrap: wrap; margin-top: 28px; }
+.g-project-names > span { color: #798fab; font-size: 10px; font-family: var(--font-mono); font-style: italic; }
+.g-project-names > a { display: inline-flex; align-items: center; gap: 8px; color: #456891; font-size: 18px; font-weight: 650; letter-spacing: -.4px; transition: color .2s, transform .2s; }
+.g-project-names > a:hover { color: #1552bd; transform: translateY(-2px); }
+@media (max-width: 700px) { .g-project-names { gap: 18px 24px; }.g-project-names > a { font-size: 14px; } }

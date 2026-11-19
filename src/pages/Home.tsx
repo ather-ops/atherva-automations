@@ -1,79 +1,285 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
-import { Icon, type IconName } from "../components/Icon";
+import Reveal from "../components/Reveal";
 import ProjectDownload from "../components/ProjectDownload";
+import FeaturedProjects from "../components/FeaturedProjects";
+import { Icon, type IconName } from "../components/Icon";
+import { MiniCover, ReportPreview, ExportPreview } from "../components/StoryVisuals";
+import { COMPANY, DEMOS, MESSAGE_TEMPLATES, SITE_FAQS, TOOLS } from "../lib/site";
+import { BLUEPRINTS } from "../lib/insights";
 import { PROJECT_DEMOS } from "../lib/projectDemos";
-import clouds from "../../public/images/cloudscape.svg";
-import "../refresh.css";
+import { downloadText } from "../utils/download";
+import { FreeTrial, TrustBand } from "../components/TrialTrust";
+import gardenArt from "../../public/images/sky-garden.svg";
+import cloudsArt from "../../public/images/cloudscape.svg";
 
-const benefits: { icon: IconName; title: string; text: string; to: string }[] = [
-  { icon: "shield", title: "Your data, respected", text: "We start with the information relevant to your project, not your passwords.", to: "/security" },
-  { icon: "chart", title: "Clarity over complexity", text: "Understand the story behind your numbers with practical, focused analysis.", to: "/services/data-analysis" },
-  { icon: "users", title: "A human in the loop", text: "Work with a real team that explains the findings and their limitations.", to: "/about" },
-  { icon: "dashboard", title: "Dashboards that make sense", text: "See the measures that matter to your business in one focused view.", to: "/services/dashboard-building" },
-  { icon: "document", title: "A clear plan, in writing", text: "Discuss scope, timing and deliverables before the work begins.", to: "/engagements" },
-  { icon: "spark", title: "AI with a purpose", text: "Explore thoughtful automation built around a real business need.", to: "/services/ai-agents" },
+const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName; demo?: string }[] = [
+  { title: "Data Analysis", text: "Turn scattered numbers into a story you can understand and act on.", to: "/services/data-analysis", status: "Available now", icon: "chart" },
+  { title: "Dashboard Building", text: "See the whole picture in a private Streamlit web app built around your questions.", to: "/services/dashboard-building", status: "Available now", icon: "dashboard" },
+  { title: "Business Reporting", text: "Weekly or monthly PDF reports that explain your performance and next steps.", to: "/services/business-reporting", status: "Available now", icon: "document" },
+  { title: "SQL Analytics", text: "Query-based insights from structured records, delivered as CSV exports and a summary PDF.", to: "/services/sql-analytics", status: "Available now", icon: "database" },
+  { title: "Marketing Intelligence", text: "Connect the dots between your campaigns, customers and sales.", to: "/services/marketing-intelligence", status: "Available now", icon: "target" },
+  { title: "AI Agents", text: "A helping hand for the repeatable work. More room for the work you love.", to: "/services/ai-agents", status: "Available now", icon: "bot" },
+  { title: "RAG & Search", text: "Make your knowledge useful. Find the right passage, not another rabbit hole.", to: "/services/rag-search", status: "Available now", icon: "search" },
+  { title: "Machine Learning", text: "Look ahead with thoughtful models and a clearer sense of possibility.", to: "/services/machine-learning", status: "Available now", icon: "network" },
 ];
 
-const services: { icon: IconName; title: string; text: string; to: string; label: string }[] = [
-  { icon: "chart", title: "Data analysis", text: "Turn your business data into clear findings and useful next steps.", to: "/services/data-analysis", label: "UNDERSTAND" },
-  { icon: "dashboard", title: "Dashboard building", text: "Bring the right metrics together in a view designed for your questions.", to: "/services/dashboard-building", label: "VISUALISE" },
-  { icon: "bot", title: "AI & automation", text: "Make repetitive workflows simpler with considered, human-reviewed AI.", to: "/services/ai-agents", label: "AUTOMATE" },
-  { icon: "database", title: "SQL analytics", text: "Find meaningful answers in your structured business records.", to: "/services/sql-analytics", label: "EXPLORE" },
-];
+function QuestionDemo() {
+  const [question, setQuestion] = useState("");
+  const [result, setResult] = useState("");
+  const [working, setWorking] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-function DashboardArt() {
-  return <div className="rh-visual" aria-label="Illustration of a sample analytics dashboard">
-    <div className="rh-visual__glow" />
-    <div className="rh-panel rh-panel--small"><span className="rh-panel__icon"><Icon name="shield" size={17} /></span><div><small>YOUR DATA</small><strong>Thoughtfully handled</strong><span>Built around your needs</span></div></div>
-    <div className="rh-panel rh-panel--main"><div className="rh-panel__top"><div><small>YOUR BUSINESS AT A GLANCE</small><strong>Insights overview</strong></div><span>Sample view</span></div><div className="rh-chart"><div className="rh-chart__line"><svg viewBox="0 0 300 95" preserveAspectRatio="none" aria-hidden="true"><path d="M0 77 C30 71 30 83 60 61 S105 68 130 49 S165 59 190 37 S222 46 245 24 S275 28 300 7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /></svg></div></div><div className="rh-panel__bottom"><span>Clearer insights</span><span>Better decisions ↗</span></div></div>
-    <div className="rh-panel rh-panel--bars"><small>PERFORMANCE</small><strong>See the bigger picture.</strong><div className="rh-bars" aria-hidden="true">{[35, 55, 42, 72, 57, 89, 76, 100].map((height, i) => <i key={i} style={{ height: `${height}%` }} />)}</div><span>Illustrative data</span></div>
-    <div className="rh-float-icon"><Icon name="spark" size={22} /></div>
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!question.trim() || working) return;
+    setWorking(true);
+    // This is a local demonstration, not a live AI inference or a customer-data query.
+    const response = /customer|repeat|return/.test(question.toLowerCase())
+      ? "Start by comparing new and returning customers. Review purchase frequency, order value and the time between visits. Those are useful questions for your first analysis."
+      : /sale|revenue|grow|product/.test(question.toLowerCase())
+        ? "Start with revenue by product, average order value and repeat purchases. Compare equal periods, then explore which changes explain the overall trend."
+        : "Start with one measurable question, an agreed time period and the records you already have. An analyst can then check what the data supports and explain the next step.";
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => { timer.current = null; setResult(response); setWorking(false); }, 450);
+  };
+
+  return <div className="question-demo">
+    <span className="question-demo__icon"><Icon name="spark" size={26} /></span>
+    <h3>Start with a question.</h3>
+    <p>No jargon. Just what you want to know.</p>
+    <form onSubmit={submit} className="question-demo__form">
+      <input required disabled={working} maxLength={240} value={question} onChange={(event) => { setQuestion(event.target.value); setResult(""); }} placeholder="What is driving my sales?" aria-label="Try a sample business question" />
+      <button type="submit" disabled={working} aria-label="Show a sample analysis approach"><Icon name={working ? "clock" : "arrow"} size={18} /></button>
+    </form>
+    <div className="question-demo__suggestions">{["Sales growth", "Repeat customers"].map((item) => <button key={item} type="button" disabled={working} onClick={() => { setQuestion(item); setResult(""); }}><Icon name={item === "Sales growth" ? "chart" : "users"} size={12} />{item}</button>)}</div>
+    <div className="question-demo__result" role="status">{result ? <><p>{result}</p><span>Illustrative approach, not an analysis of your data.</span></> : <span>Try the demo. No business data is uploaded.</span>}</div>
   </div>;
+}
+
+function Faq() {
+  const [open, setOpen] = useState<number | null>(null);
+  return <section className="g-faq g-container" id="questions">
+    <div className="g-faq__intro"><h2>Frequently asked<br />questions</h2><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
+    <div className="g-faq__list">{SITE_FAQS.slice(0, 8).map((faq, index) => <div className={`g-faq__item ${open === index ? "is-open" : ""}`} key={faq.q}>
+      <h3><button type="button" aria-expanded={open === index} aria-controls={`home-faq-${index}`} onClick={() => setOpen(open === index ? null : index)}>{faq.q}<Icon name="chevron" size={16} /></button></h3>
+      <div id={`home-faq-${index}`} className="g-faq__answer" hidden={open !== index}><p>{faq.a}</p></div>
+    </div>)}</div>
+  </section>;
+}
+
+function GalacticBand() {
+  const stats = [
+    { value: "2026", label: "Founded in India" },
+    { value: "1 day", label: "Reply, every enquiry" },
+    { value: "100%", label: "Human-reviewed read-outs" },
+    { value: "0", label: "Logins your team must learn" },
+  ];
+  return (
+    <section className="g-galaxy" aria-label="Why businesses choose Atherva Automations">
+      <div className="g-galaxy__stars" aria-hidden="true" />
+      <div className="g-galaxy__orb g-galaxy__orb--a" aria-hidden="true" />
+      <div className="g-galaxy__orb g-galaxy__orb--b" aria-hidden="true" />
+      <div className="g-container g-galaxy__inner">
+        <Reveal>
+          <p className="g-galaxy__eyebrow">From India to everywhere</p>
+          <h2>A galactic view<br />of your business.</h2>
+          <p className="g-galaxy__lede">One clear picture built from everything you already collect — then a written read-out that says what it means and what to do next.</p>
+        </Reveal>
+        <div className="g-galaxy__stats">
+          {stats.map((s, i) => (
+            <Reveal key={s.label} delay={i * 70}>
+              <div className="g-galaxy__stat">
+                <strong>{s.value}</strong>
+                <span>{s.label}</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <div className="g-galaxy__chips">
+          {["You own your data", "Every step logged", "Plain English, always"].map((chip) => (
+            <span key={chip}><Icon name="check" size={13} />{chip}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactChannels({ onAsk }: { onAsk: () => void }) {
+  const [copied, setCopied] = useState(false);
+  const template = MESSAGE_TEMPLATES[0];
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(COMPANY.email);
+    } catch {
+      /* clipboard unavailable — the address is visible to copy manually */
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+  return (
+    <section className="g-channels g-container" aria-label="Ways to reach the team">
+      <Reveal>
+        <h2>Talk to a human<br />in one tap.</h2>
+        <p className="g-channels__intro">No forms that vanish, no sales maze. Pick a channel — the message is already written for you.</p>
+      </Reveal>
+      <div className="g-channels__grid g-channels__grid--two">
+        <Reveal delay={0}>
+          <article className="g-channel">
+            <span className="g-channel__icon"><Icon name="mail" size={19} /></span>
+            <h3>Email us</h3>
+            <p className="g-channel__meta">{COMPANY.email} · replies in 1 business day</p>
+            <p className="g-channel__template">“{template.body}”</p>
+            <div className="g-channel__row">
+              <a className="button button-primary" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(template.subject)}&body=${encodeURIComponent(template.body)}`}>Write an email</a>
+              <button type="button" className="g-channel__copy" onClick={copyEmail}>{copied ? "Copied" : "Copy address"}</button>
+            </div>
+          </article>
+        </Reveal>
+        <Reveal delay={90}>
+          <article className="g-channel">
+            <span className="g-channel__icon"><Icon name="bot" size={19} /></span>
+            <h3>Alyxa, on this site</h3>
+            <p className="g-channel__meta">Instant answers · stays in your browser</p>
+            <p className="g-channel__template">Ask about our services, delivery times, revisions or privacy terms. Alyxa explains our published policy and points you to a person when needed.</p>
+            <button type="button" className="button button-outline" onClick={onAsk}>Ask Alyxa <Icon name="arrow" size={14} /></button>
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 
 export default function Home() {
   const { openAlyxa } = useOutletContext<{ openAlyxa: () => void }>();
-  const [params, setParams] = useSearchParams();
-  const selectedProject = PROJECT_DEMOS.find((project) => project.id === params.get("demo"));
-  const selectProject = (id: string) => setParams((current) => { const next = new URLSearchParams(current); next.set("demo", id); return next; });
-  const closeProject = () => setParams((current) => { const next = new URLSearchParams(current); next.delete("demo"); return next; });
-  return <div className="rh-home">
-    <section className="rh-hero">
-      <div className="rh-hero__content">
-        <span className="rh-eyebrow rh-eyebrow--light"><i /> SMARTER BUSINESS STARTS HERE</span>
-        <h1>Make every decision<br /><span>with confidence.</span></h1>
-        <p>Turn your data into clarity. Atherva brings together analysis, dashboards and thoughtful automation to help your business move forward.</p>
-        <div className="rh-actions"><Link to="/contact" className="rh-button rh-button--white">START A PROJECT <Icon name="arrow" size={14} /></Link><button type="button" onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })} className="rh-button rh-button--outline">EXPLORE OUR WORK <Icon name="arrow" size={14} /></button></div>
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedProject = PROJECT_DEMOS.find((project) => project.id === searchParams.get("demo"));
+  const selectProject = (id: string) => setSearchParams((current) => {
+    const next = new URLSearchParams(current);
+    next.set("demo", id);
+    return next;
+  }, { replace: true });
+  const closeDownload = () => setSearchParams((current) => {
+    const next = new URLSearchParams(current);
+    next.delete("demo");
+    return next;
+  }, { replace: true });
+  const [period, setPeriod] = useState(0);
+  const [downloaded, setDownloaded] = useState(false);
+  const [story, setStory] = useState(0);
+  const current = BLUEPRINTS[story];
+  const exportSample = () => {
+    downloadText("atherva-sample-analysis.csv", "Source,Illustrative sample data only\nMonth,Revenue\nJanuary,28400\nFebruary,31200\nMarch,30800\nApril,37600\nMay,42100\nJune,48210", "text/csv;charset=utf-8");
+    setDownloaded(true);
+  };
+
+  return <>
+    <section className="g-hero" aria-labelledby="g-hero-title">
+      <div className="g-hero__visual" aria-hidden="true"><img src={gardenArt} width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>
+      <div className="g-container g-hero__inner">
+        <div className="g-hero__copy">
+          <span className="g-hero__symbol" aria-hidden="true">a<span>.</span></span>
+          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Less guesswork.<br />More possibility.</h1>
+          <p>Your data has a story. The Atherva Automations team turns it into clear insights, working automations and practical next steps, so you can get back to growing your business.</p>
+          <div className="g-hero__actions"><button className="button button-primary" type="button" onClick={() => document.getElementById("trial")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Start 3-7 day free trial <Icon name="arrow" size={14} /></button><button className="button button-outline" type="button" onClick={() => selectProject(PROJECT_DEMOS[0].id)}><Icon name="download" size={15} />Download project demos</button></div>
+          <div className="g-hero__project-links" aria-label="Choose a project presentation">{PROJECT_DEMOS.map((project) => <button type="button" key={project.id} onClick={() => selectProject(project.id)}>{project.title}<span>PPTX</span></button>)}</div>
+        </div>
       </div>
-      <DashboardArt />
-      <img className="rh-hero__clouds" src={clouds} alt="" aria-hidden="true" />
     </section>
 
-    <section className="rh-section rh-benefits">
-      <div className="rh-heading"><span className="rh-eyebrow">THE ATHERVA DIFFERENCE</span><h2>Why businesses choose clarity.</h2><p>Practical solutions, a straightforward process and people who care about getting it right.</p></div>
-      <div className="rh-benefit-grid">{benefits.map((item, i) => <Link className={`rh-benefit ${i === 1 ? "rh-benefit--blue" : ""}`} to={item.to} key={item.title}><span className="rh-icon"><Icon name={item.icon} size={21} /></span><div><h3>{item.title}</h3><p>{item.text}</p></div><span className="rh-card-arrow"><Icon name="arrowUp" size={16} /></span></Link>)}</div>
+    <section className="g-capabilities" id="capabilities" aria-label="Our services and capabilities">
+      <div className="g-container">
+        <div className="g-capabilities__heading"><p>A little clarity. A world of possibilities.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
+        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><div className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><span className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p>{item.demo && <a className="capability-link__demo" href={item.demo} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Try live demo <Icon name="arrowUp" size={12} /></a>}<Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></span></div></Reveal>)}</div>
+      </div>
+      <div className="g-clouds" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
     </section>
 
-    <section className="rh-proof rh-section">
-      <div className="rh-heading"><span className="rh-eyebrow">BUILT FOR REAL BUSINESS</span><h2>Better questions. Better decisions.</h2><p>Good work starts with understanding your business, not making big promises about it.</p></div>
-      <div className="rh-proof__grid"><div className="rh-proof__card"><span>01 / LISTEN</span><h3>Start with your question</h3><p>Tell us what you want to understand and what data you have available.</p></div><div className="rh-proof__center"><span className="rh-proof__badge"><Icon name="spark" size={18} /> THE ATHERVA APPROACH</span><h3>From scattered data<br />to a clearer picture.</h3><p>Thoughtful analysis. Honest conversations. Work you can use.</p><Link to="/engagements">See how we work <Icon name="arrow" size={15} /></Link></div><div className="rh-proof__card"><span>02 / DELIVER</span><h3>Make it useful</h3><p>Get a clear read-out, agreed deliverables and the context behind the numbers.</p></div></div>
-      <div className="rh-proof__foot"><span><Icon name="shield" size={16} /> Data-conscious by design</span><span><Icon name="users" size={16} /> Human-reviewed work</span><span><Icon name="document" size={16} /> Scope agreed upfront</span></div>
+    <section className="g-demos" id="demos" aria-label="Project presentations by the Atherva Automations team">
+      <div className="g-container">
+        <Reveal>
+          <div className="g-demos__head">
+            <div>
+              <h2>Project presentations, built by our team.</h2>
+              <p>Explore four PowerPoint presentations of our work, hosted on MediaFire.</p>
+            </div>
+            <span className="g-demos__live"><i />4 project presentations</span>
+          </div>
+        </Reveal>
+        <div className="g-demos__grid">
+          {DEMOS.map((demo, i) => {
+            const Glyph = ({ className }: { className?: string }) => <Icon name={demo.icon as IconName} className={className} />;
+            return (
+              <Reveal key={demo.url} delay={(i % 2) * 80}>
+                <a className="demo-card" href={demo.url} target="_blank" rel="noopener noreferrer">
+                  <div className="demo-card__top">
+                    <span className="demo-card__icon"><Glyph className="h-5 w-5" /></span>
+                    <span className="demo-card__tag">{demo.tag}</span>
+                  </div>
+                  <h3>{demo.title}</h3>
+                  <p>{demo.desc}</p>
+                  <div className="demo-card__foot">
+                    <span>{demo.host}</span>
+                    <span className="demo-card__open">Open presentation <Icon name="arrowUp" size={12} /></span>
+                  </div>
+                </a>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
     </section>
 
-    <section className="rh-section" id="projects">
-      <div className="rh-heading"><span className="rh-eyebrow">A CLOSER LOOK</span><h2>Explore the work.</h2><p>Four project presentations to help you get to know what we do. Each opens a PowerPoint file page on MediaFire.</p></div>
-      <div className="rh-project-grid">{PROJECT_DEMOS.map((project, i) => <a className="rh-project" key={project.id} href={project.url} target="_blank" rel="noopener noreferrer"><div className={`rh-project__visual rh-project__visual--${i}`}><span className="rh-project__tile"><Icon name={project.icon} size={27} /><small>ATHERVA / PROJECT {String(i + 1).padStart(2, "0")}</small><strong>{project.title}</strong><span>PROJECT PRESENTATION <Icon name="arrowUp" size={13} /></span></span><span className="rh-project__orbit" /></div><div className="rh-project__body"><span>{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><strong>Open PowerPoint on MediaFire <Icon name="arrowUp" size={14} /></strong></div></a>)}</div>
+    <FeaturedProjects />
+
+    <section className="g-breathing-room">
+      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p><div className="g-project-names" aria-label="Featured projects"><span>Featured projects</span><a href="https://mirbuilders.tiiny.site/" target="_blank" rel="noopener noreferrer"><Icon name="dashboard" size={20} />Mirbuilders <Icon name="arrowUp" size={13} /></a><a href="https://drive.google.com/file/d/1Wvju-oDTRg-8mHirzv08eeRbXLqT59Kn/view?usp=sharing" target="_blank" rel="noopener noreferrer"><Icon name="spark" size={20} />Trust by AIM <Icon name="arrowUp" size={13} /></a></div>
+        <Reveal><h2 className="g-grand-title">Big-picture thinking.<br />Small-business simple.</h2></Reveal>
+      </div>
     </section>
 
-    <section className="rh-section rh-services">
-      <div className="rh-heading"><span className="rh-eyebrow">WHAT WE DO</span><h2>Powerful ideas,<br />built for everyday business.</h2><p>From the first question to the final dashboard, choose the support that fits your next step.</p></div>
-      <div className="rh-service-grid">{services.map((service) => <Link to={service.to} className="rh-service" key={service.title}><span className="rh-icon"><Icon name={service.icon} size={22} /></span><span className="rh-service__label">{service.label}</span><h3>{service.title}</h3><p>{service.text}</p><span className="rh-service__link">Explore service <Icon name="arrow" size={15} /></span></Link>)}</div>
-      <div className="rh-center"><Link to="/services" className="rh-button rh-button--blue">ALL SERVICES <Icon name="arrow" size={14} /></Link></div>
+    <section className="g-process g-container" id="how-it-works">
+      <div className="g-process__row">
+        <Reveal className="g-process__visual g-process__visual--question"><QuestionDemo /></Reveal>
+        <Reveal className="g-process__copy"><span className="g-stage-label"><Icon name="spark" size={13} />DISCOVER</span><h2>Skip the spreadsheet maze.<br />Find your starting point.</h2><ul><li><Icon name="sheet" size={17} />Start with the data you already have</li><li><Icon name="target" size={17} />Focus on one question that matters</li><li><Icon name="users" size={17} />A real analyst, not another tool to learn</li></ul><Link to="/services/data-analysis" className="button button-primary">Explore Data Analysis <Icon name="arrow" size={14} /></Link></Reveal>
+      </div>
+
+      <div className="g-process__row g-process__row--reverse">
+        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--orange"><Icon name="chart" size={13} />UNDERSTAND</span><h2>A clearer view,<br />in every direction.</h2><p>Not just more charts. The right ones, with the story behind them.</p><ul><li><Icon name="chart" size={17} />Explore trends, customers and performance</li><li><Icon name="document" size={17} />Get findings explained in plain English</li><li><Icon name="shield" size={17} />Know the limits as well as the opportunities</li></ul><Link to="/platform" className="button button-orange">See the dashboard <Icon name="arrow" size={14} /></Link></Reveal>
+        <Reveal className="g-process__visual g-process__visual--report"><div className="report-period" role="group" aria-label="Sample report period">{["This month", "This quarter"].map((label, index) => <button key={label} aria-pressed={period === index} type="button" onClick={() => setPeriod(index)}>{label}</button>)}</div><ReportPreview period={period} /></Reveal>
+      </div>
+
+      <div className="g-process__row">
+        <Reveal className="g-process__visual g-process__visual--export"><ExportPreview downloaded={downloaded} onDownload={exportSample} /></Reveal>
+        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--pink"><Icon name="send" size={13} />PUT IT TO WORK</span><h2>Useful answers.<br />Wherever you need them.</h2><ul><li><Icon name="download" size={17} />A dashboard and read-out you can keep</li><li><Icon name="users" size={17} />A walkthrough for you and your team</li><li><Icon name="document" size={17} />A documented process, not a black box</li></ul><button type="button" className="button button-pink" onClick={exportSample}>{downloaded ? "Download again" : "Try a sample export"}<Icon name={downloaded ? "check" : "download"} size={14} /></button></Reveal>
+      </div>
     </section>
 
-    <section className="rh-section rh-trust"><div><span className="rh-eyebrow">A BETTER WAY TO BEGIN</span><h2>Good work begins<br />with trust.</h2><p>No invented client results. No one-size-fits-all promises. Just a conversation about your goals, your data and what a useful project could look like.</p><Link to="/security" className="rh-text-link">Read about data & security <Icon name="arrow" size={15} /></Link></div><div className="rh-trust__list"><div><Icon name="check" size={18} /><span><strong>Clear scope</strong>Agree on the work before it starts.</span></div><div><Icon name="check" size={18} /><span><strong>Honest context</strong>Understand the limits as well as the insights.</span></div><div><Icon name="check" size={18} /><span><strong>People first</strong>Talk to a team, not just a dashboard.</span></div></div></section>
+    <GalacticBand />
 
-    <section className="rh-final"><img src={clouds} alt="" aria-hidden="true" /><div><span className="rh-final__icon"><Icon name="spark" size={20} /></span><h2>Your next good decision starts here.</h2><p>Have a question about your business? Let's find a clearer way forward, together.</p><div className="rh-actions"><Link to="/contact" className="rh-button rh-button--white">LET'S TALK <Icon name="arrow" size={14} /></Link><button type="button" className="rh-button rh-button--outline" onClick={openAlyxa}>ASK ALYXA <Icon name="arrow" size={14} /></button></div></div></section>
-    {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeProject} />}
-  </div>;
+    <section className="g-perspectives">
+      <div className="g-perspectives__wordmark" aria-hidden="true">atherva automations</div>
+      <div className="g-container"><Reveal><h2>Every business has a story.<br />Let's understand yours.</h2><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
+        <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__cover" aria-hidden="true"><MiniCover variant={story} /></div><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
+        <div className="blueprint-controls"><button type="button" onClick={() => setStory((value) => (value + BLUEPRINTS.length - 1) % BLUEPRINTS.length)} aria-label="Previous business blueprint"><Icon name="left" size={17} /></button><span>{String(story + 1).padStart(2, "0")} / {String(BLUEPRINTS.length).padStart(2, "0")}</span><button type="button" onClick={() => setStory((value) => (value + 1) % BLUEPRINTS.length)} aria-label="Next business blueprint"><Icon name="arrow" size={17} /></button></div>
+      </div>
+    </section>
+
+    <TrustBand />
+
+    <FreeTrial />
+
+    <ContactChannels onAsk={openAlyxa} />
+
+    <Faq />
+
+    <section className="g-final">
+      <div className="g-final__sky" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
+      <div className="g-final__inner"><h2>Your next big idea<br />deserves a clearer picture.</h2><p>Start with your data. See where it takes you.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
+    </section>
+    {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeDownload} />}
+  </>;
 }

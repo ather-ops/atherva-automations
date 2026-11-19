@@ -384,4 +384,11 @@ export const TOOLS = [
   { name: "Gmail", brand: "gmail" },
   { name: "Meta Ads", brand: "meta" },
   { name: "QuickBooks", brand: "quickbooks" },
+  { name: "n8n", brand: "n8n" },
+  { name: "Zapier", brand: "zapier" },
+  { name: "Make", brand: "make" },
+  { name: "Agentic AI Automations", brand: "agentic-ai" },
+  { name: "FAISS", brand: "faiss" },
+  { name: "Code Agent", brand: "code-agent" },
+  { name: "Multi-agent", brand: "multi-agent" },
 ];
