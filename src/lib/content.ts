@@ -111,20 +111,6 @@ export const STORIES: Article[] = [
   },
 ];
 
-export const CREDENTIALS = ["TATA", "Hugging Face", "Scaler"] as const;
-
-export const CREDENTIAL_ARTICLE: Article = {
-  label: "CREDENTIALS",
-  title: "Training that backs the way we work.",
-  intro: "Completed programmes in AI agents, data analytics and Python — held by our founder, Ather Assadullah.",
-  paragraphs: [
-    "TATA · GenAI Powered Data Analytics Job Simulation (Forage, June 2026): exploratory data analysis and risk profiling, predicting delinquency with AI, business reporting and data storytelling for collections strategy.",
-    "Hugging Face · Fundamentals of Agents (July 2026): Unit 1, Foundations of Agents — the groundwork behind our supervised, human-reviewed approach to AI agents.",
-    "Scaler Topics · Python Course for Beginners (August 2025): 121 video tutorials across 16 modules with 10 coding challenges.",
-    "These are course completions and a job simulation, not corporate partnerships or endorsements. AWS and Deloitte certifications are in progress and will be listed once completed.",
-  ],
-};
-
 export const PRIVACY: Article = {
   label: "PRIVACY",
   title: "Your information stays in your hands.",

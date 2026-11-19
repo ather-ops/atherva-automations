@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
 import { Platform, WorkIndex, WorkDetail } from "./pages/Platform";
 import { InsightsIndex, InsightDetail } from "./pages/Insights";
-import { About, Credentials, Engagements, Faq, Security } from "./pages/Company";
+import { About, Engagements, Faq, Security } from "./pages/Company";
 import NotFound, { AlyxaPage, ContactPage, Legal, Sitemap } from "./pages/Support";
 import "./pages.css";
 import "./home.css";
@@ -27,7 +27,6 @@ export default function App() {
           <Route path="about" element={<About />} />
           <Route path="engagements" element={<Engagements />} />
           <Route path="security" element={<Security />} />
-          <Route path="credentials" element={<Credentials />} />
           <Route path="alyxa" element={<AlyxaPage />} />
           <Route path="contact" element={<ContactPage />} />
           <Route path="faq" element={<Faq />} />

@@ -345,38 +345,6 @@ export const STATS = [
   { value: "90", unit: "days", label: "Retention, then deleted" },
 ];
 
-export const CREDENTIALS = [
-  {
-    name: "TATA",
-    issuer: "Forage · TATA Group",
-    title: "GenAI Powered Data Analytics Job Simulation",
-    holder: "Ather Assadullah",
-    date: "June 2026",
-    status: "Completed",
-    detail: "Completed practical tasks in exploratory data analysis and risk profiling, predicting delinquency with AI, business reporting and data storytelling for collections strategy, and implementing an AI-driven collections strategy. A job simulation, not employment with TATA.",
-  },
-  {
-    name: "Hugging Face",
-    issuer: "Hugging Face Agents Course",
-    title: "Fundamentals of Agents",
-    holder: "Ather Assadullah",
-    date: "July 2026",
-    status: "Completed",
-    detail: "Successfully completed Unit 1: Foundations of Agents in the Hugging Face Agents Course - the groundwork behind our supervised, human-reviewed approach to AI agents.",
-  },
-  {
-    name: "Scaler",
-    issuer: "Scaler Topics",
-    title: "Python Course for Beginners",
-    holder: "Ather Assadullah",
-    date: "August 2025",
-    status: "Completed",
-    detail: "Certificate of Excellence for completing Python for Beginners: Mastering the Essentials - 121 video tutorials across 16 modules with 10 coding challenges.",
-  },
-];
-
-export const CREDENTIALS_COMING = ["AWS", "Deloitte"];
-
 export const TOOLS = [
   { name: "Google Sheets", brand: "sheets" },
   { name: "Square", brand: "square" },
