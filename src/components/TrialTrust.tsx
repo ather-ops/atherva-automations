@@ -84,7 +84,7 @@ export function TrustBand() {
     { icon: "check", title: "Free revision in 3 days", detail: "Not right? Tell us within three days and we revise at no cost. Completed work is yours to keep." },
     { icon: "document", title: "Everything in writing", detail: "Scope, timelines, retention and deletion agreed in writing before a single file changes hands." },
     { icon: "clock", title: "Honest timelines", detail: "Clean data: 1-3 days. Noisy data: 3-7. We say so up front and update you if that changes." },
-    { icon: "spark", title: "Proven in live demos", detail: "Four working applications - RAG support, chatbot, SQL agents and churn ML - open to try right now." },
+    { icon: "spark", title: "Work you can explore", detail: "Four project presentations are available to open on MediaFire." },
   ] as const;
 
   return (
@@ -102,7 +102,7 @@ export function TrustBand() {
         <div className="g-trust__stats">
           {[
             ["3-7", "day free trial"],
-            ["4", "live demos to try"],
+            ["4", "project presentations"],
             ["90", "days retention, then deleted"],
             ["100%", "human-reviewed output"],
           ].map(([v, l], i) => (

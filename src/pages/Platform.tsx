@@ -88,8 +88,8 @@ export function WorkIndex() {
         meta={[{ label: "Format", value: "Illustrative" }, { label: "Sectors", value: "Retail, services, hospitality" }, { label: "Named clients", value: "None published" }]}
       />
 
-      <Band title="See our project presentations" lead="Two examples of our analysis work, available as PowerPoint files. Enter your email before opening a download.">
-        <div className="project-work-grid">{PROJECT_DEMOS.map((project) => <Link key={project.id} to={`/?demo=${project.id}`} className="pg-mini-card"><span className="pg-mini-card__tag">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="pg-mini-card__meta">PPTX / {project.size}</span><span className="pg-service-card__link">Download presentation <Icon name="download" size={14} /></span></Link>)}</div>
+      <Band title="See our project presentations" lead="Four project presentations, available as PowerPoint files hosted on MediaFire.">
+        <div className="project-work-grid">{PROJECT_DEMOS.map((project) => <Link key={project.id} to={`/?demo=${project.id}`} className="pg-mini-card"><span className="pg-mini-card__tag">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="pg-mini-card__meta">POWERPOINT / MEDIAFIRE</span><span className="pg-service-card__link">Download presentation <Icon name="download" size={14} /></span></Link>)}</div>
       </Band>
 
       <div className="pg-notice">

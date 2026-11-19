@@ -340,3 +340,24 @@
   .draw-line { animation: none; stroke-dasharray: none; }
   .g-galaxy__stars, .g-galaxy__orb, .g-demos__live i { animation: none; }
 }
+
+/* A calmer, confidence-led blue treatment inspired by the supplied reference. */
+.g-hero { margin: 18px auto 0; width: min(calc(100% - 36px), 1500px); border-radius: 20px; background: linear-gradient(135deg, #087ad9, #26a5f0); }
+.g-hero__visual { opacity: .35; }
+.g-hero__visual::after { background: linear-gradient(90deg, #087ad9 0%, #087ad999 35%, transparent 100%); }
+.g-hero h1, .g-hero__symbol, .g-hero__copy > p { color: #fff; }
+.g-hero__symbol span { color: #cceeff; }
+.g-hero__copy > p { color: #e9f6ff; }
+.g-hero__art-title { display: none; }
+.g-hero__project-links button, .g-hero__project-links button span { color: #e2f3ff; }
+.g-hero__project-links button:hover { color: #fff; }
+.g-hero .button-outline { border-color: #fff; color: #fff; }
+.g-capabilities { background: #f5f8fc; }
+.g-capabilities__heading { color: #234369; }
+.capability-link, .demo-card, .g-trust__card { border-radius: 16px; }
+.g-demos { background: #fff; }
+.g-demos__live { color: #1269b8; }
+.g-final { margin: 20px auto; width: min(calc(100% - 36px), 1500px); border-radius: 20px; overflow: hidden; }
+@media (max-width: 700px) {
+  .g-hero__visual::after { background: linear-gradient(180deg, #087ad9, #087ad955 65%, transparent); }
+}

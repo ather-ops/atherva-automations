@@ -1,3 +1,4 @@
+import { PROJECT_DEMOS } from "./projectDemos";
 import { ORGANIZATION } from "./organization";
 import { CURRENT_SCOPE } from "./policy";
 
@@ -110,8 +111,6 @@ export const SERVICES: Service[] = [
     ],
     specs: [["Delivery", "Streamlit Web App (private link)"], ["Basic dashboard", "2-3 days estimated"], ["Hosted access", "Engagement duration + 90 days"], ["Ownership", "Deliverables become yours upon full payment"]],
     faqs: [{ q: "Is the link permanent?", a: "No. Dashboard and report links are deactivated after the engagement duration plus 90 days, in line with the published retention policy." }, { q: "Who owns the code?", a: "Delivered dashboards and reports become yours upon full payment. Atherva Automations retains the underlying analysis logic, code and templates." }],
-    demoUrl: "https://customer-churn-predictor-v2.streamlit.app/",
-    demoLabel: "See a live dashboard",
   },
   {
     slug: "business-reporting", name: "Business Reporting", short: "Reporting", status: "live", eta: "Available now", icon: "document",
@@ -181,14 +180,12 @@ export const SERVICES: Service[] = [
       ["Status", "Available now"],
       ["Human review", "Required by design"],
       ["Scope", "One workflow at a time"],
-      ["Live demo", "Agentic AI customer support"],
+      ["Review", "Human-supervised workflow"],
     ],
     faqs: [
       { q: "Will an agent act without me?", a: "No. A named person reviews output before it leaves your business, and every action is logged." },
       { q: "Is Alyxa one of these agents?", a: "Alyxa is our website guide with a fixed knowledge base. The agents we build for clients are separate, supervised workflows on your own data." },
     ],
-    demoUrl: "https://amazn-agentic-ai.streamlit.app/",
-    demoLabel: "Try the live agent",
   },
   {
     slug: "rag-search", name: "RAG & Semantic Search", short: "RAG Search", status: "live", eta: "Available now", icon: "search",
@@ -215,14 +212,12 @@ export const SERVICES: Service[] = [
       ["Status", "Available now"],
       ["Grounding", "Citations required on every answer"],
       ["Fallback", "Defers to a human below confidence threshold"],
-      ["Live demo", "Complete RAG chatbot"],
+      ["Review", "Human-supervised workflow"],
     ],
     faqs: [
       { q: "Does this replace my team?", a: "No. It is designed to shorten the search, not to answer on behalf of a person who is accountable." },
       { q: "What about out-of-date documents?", a: "Version and date are shown with every result, because a confident answer from an old policy is worse than no answer." },
     ],
-    demoUrl: "https://x-ai-test.streamlit.app/",
-    demoLabel: "Try the live chatbot",
   },
   {
     slug: "sql-analytics", name: "SQL Analytics", short: "SQL Analytics", status: "live", eta: "Available now", icon: "database",
@@ -233,9 +228,7 @@ export const SERVICES: Service[] = [
     deliverables: [{ title: "Structure analysis", detail: "Review the relevant database structure and the quality of the supplied data." }, { title: "CSV exports", detail: "Query-based findings in an exportable format." }, { title: "Summary PDF", detail: "Written explanations of the analysis, its findings and its limitations." }],
     process: [{ step: "01", title: "Agree the dataset", detail: "Share the structure and relevant exports, not system passwords or API keys.", days: "At kickoff" }, { step: "02", title: "Query and analyze", detail: "Explore the data against agreed questions, with timing based on data quality and scope.", days: "Clean data: 1-3 days / noisy data: 3-7 days" }, { step: "03", title: "Deliver findings", detail: "Provide CSV exports and a summary PDF.", days: "By agreed scope" }],
     specs: [["Delivery", "CSV Exports + Summary PDF"], ["Inputs", "Relevant structured-data exports"], ["Credentials", "Passwords and API keys are not collected"], ["Retention", "Engagement duration + 90 days"]],
-    faqs: [{ q: "Can I see a live example?", a: "Yes - our hospital management app combines SQL, an agent and an LLM to answer questions straight from a database. Open the live demo to try it." }, { q: "Can I send sensitive health records?", a: "Biometric and health-sensitive data are not collected unless anonymized. Share only what is relevant to the agreed scope." }],
-    demoUrl: "https://hospital-management--agent.streamlit.app/",
-    demoLabel: "Try the live SQL agent",
+    faqs: [{ q: "Can I see a live example?", a: "Our hospital management analysis presentation is available on the Work page as a PowerPoint download." }, { q: "Can I send sensitive health records?", a: "Biometric and health-sensitive data are not collected unless anonymized. Share only what is relevant to the agreed scope." }],
   },
   {
     slug: "machine-learning", name: "Machine Learning & Forecasting", short: "Machine Learning", status: "live", eta: "Available now", icon: "network",
@@ -262,51 +255,19 @@ export const SERVICES: Service[] = [
       ["Status", "Available now"],
       ["Minimum history", "Guideline: 18 months"],
       ["Output", "Ranges with confidence bands"],
-      ["Live demo", "Customer churn predictor"],
+      ["Evaluation", "Measured on held-back data"],
     ],
     faqs: [
       { q: "How accurate will it be?", a: "We measure it on your own held-back data and report that number honestly. We never quote an accuracy figure we have not measured." },
       { q: "Do I need machine learning at all?", a: "Often not. If a simpler method performs as well, we will tell you and recommend it." },
     ],
-    demoUrl: "https://customer-churn-predictor-v2.streamlit.app/",
-    demoLabel: "Try the live predictor",
   },
 ];
 
-export const DEMOS: { title: string; tag: string; desc: string; url: string; host: string; icon: string }[] = [
-  {
-    title: "RAG + Agent AI Customer Support",
-    tag: "RAG · Agents",
-    desc: "An agentic support assistant that reasons over product knowledge and resolves customer queries end to end.",
-    url: "https://amazn-agentic-ai.streamlit.app/",
-    host: "amazn-agentic-ai.streamlit.app",
-    icon: "bot",
-  },
-  {
-    title: "Complete RAG Chatbot",
-    tag: "RAG · Chat",
-    desc: "A retrieval-augmented chatbot that answers from your own documents with sourced, grounded responses.",
-    url: "https://x-ai-test.streamlit.app/",
-    host: "x-ai-test.streamlit.app",
-    icon: "search",
-  },
-  {
-    title: "SQL + Agent + LLM",
-    tag: "SQL · Agents · LLM",
-    desc: "Hospital management analytics that turns a raw database into query-driven answers and reports.",
-    url: "https://hospital-management--agent.streamlit.app/",
-    host: "hospital-management--agent.streamlit.app",
-    icon: "database",
-  },
-  {
-    title: "Machine Learning - Churn Predictor",
-    tag: "ML · Forecasting",
-    desc: "A customer churn model that flags who is likely to leave before they do, so you can act early.",
-    url: "https://customer-churn-predictor-v2.streamlit.app/",
-    host: "customer-churn-predictor-v2.streamlit.app",
-    icon: "network",
-  },
-];
+export const DEMOS = PROJECT_DEMOS.map((project) => ({
+  title: project.title, tag: project.category, desc: project.description,
+  url: project.url, host: "PowerPoint · MediaFire", icon: project.icon,
+}));
 
 export const ENGAGEMENTS = [
   {
@@ -348,11 +309,11 @@ export const SECURITY = [
 ];
 
 export const SITE_FAQS = [
-  { q: "What services are available now?", a: `All of them. Our current scope is ${CURRENT_SCOPE.map((item) => item.name).join(", ")}, and every service is live today with a working demo you can try.` },
+  { q: "What services are available now?", a: `All of them. Our current scope is ${CURRENT_SCOPE.map((item) => item.name).join(", ")}, available to discuss today.` },
   { q: "How do we start working together?", a: "Start the free 3-7 day trial: we connect one data source and show you what your data is saying. After that, agree a fixed-fee sprint or a monthly retainer." },
   { q: "How long does it take?", a: "The free trial runs 3-7 days. A full Analysis Sprint typically runs three to four weeks from the scoping call." },
   { q: "Do I need to install anything?", a: "No. You send exports; we return dashboards, reports and apps. There is no software for your staff to learn." },
-  { q: "Are the demos real?", a: "Yes. The four live demos on this site are working applications built by our team - agentic support, a RAG chatbot, a SQL agent and a churn predictor. Open them and try them." },
+  { q: "Are the demos real?", a: "The four project examples are PowerPoint presentations hosted on MediaFire. They are not interactive applications." },
   { q: "Are the case studies real clients?", a: "The engagement blueprints are illustrative structures that show how the work is run. We do not publish client outcomes without permission, and we will not invent them." },
   { q: "What is Alyxa?", a: "A website assistant with a fixed local knowledge base. It answers questions about our services, runs entirely in your browser and has no access to any business system." },
 ];
@@ -373,14 +334,14 @@ export const VALUES = [
 export const TIMELINE = [
   { year: "2026", title: "Founded in India", detail: "Atherva Automations is established with one focus: clear, honest analysis and working automations for owner-managed businesses." },
   { year: "2026", title: "Data Analysis launches", detail: "The Diagnostic and Analysis Sprint formats go live - fixed scope, written read-out, no analyst hire required." },
-  { year: "2026", title: "All services live", detail: "Marketing intelligence, AI agents, RAG search and machine learning ship with working public demos on launch day." },
+  { year: "2026", title: "All services live", detail: "Marketing intelligence, AI agents, RAG search and machine learning join the service offering." },
   { year: "Next", title: "Deeper automations", detail: "More workflows, more integrations, and longer-range forecasting as client data matures." },
 ];
 
 export const STATS = [
   { value: "3-7", unit: "days", label: "Free trial" },
   { value: "8", unit: "services", label: "Live today" },
-  { value: "4", unit: "demos", label: "Working public apps" },
+  { value: "4", unit: "projects", label: "Presentations available" },
   { value: "90", unit: "days", label: "Retention, then deleted" },
 ];
 
