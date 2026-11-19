@@ -83,3 +83,4 @@
 @keyframes alyxa-panel-enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes alyxa-message-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) { .alyxa-panel, .alyxa-message, .alyxa-typing i { animation: none !important; }.alyxa-composer, .alyxa-composer > button, .featured-project, .g-project-names > a { transition: none !important; } }
+[data-theme="dark"] .demo-card { background: linear-gradient(145deg, #1b3049 48%, #223d5c 100%); }

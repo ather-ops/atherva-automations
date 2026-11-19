@@ -36,7 +36,6 @@ const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Company",
     links: [
       { label: "About us", to: "/about" },
-      { label: "Credentials", to: "/credentials" },
       { label: "Security & data", to: "/security" },
       { label: "Contact", to: "/contact" },
     ],

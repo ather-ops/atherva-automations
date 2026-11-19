@@ -103,7 +103,7 @@ export function Sitemap() {
     { title: "Services", links: SERVICES.map((s) => [s.name, `/services/${s.slug}`] as [string, string]) },
     { title: "Blueprints", links: BLUEPRINTS.map((b) => [b.title, `/work/${b.slug}`] as [string, string]) },
     { title: "Insights", links: INSIGHTS.map((i) => [i.title, `/insights/${i.slug}`] as [string, string]) },
-    { title: "Company", links: [["Engagements", "/engagements"], ["Security & data", "/security"], ["Credentials", "/credentials"], ["Alyxa", "/alyxa"], ["Contact", "/contact"]] },
+    { title: "Company", links: [["Engagements", "/engagements"], ["Security & data", "/security"], ["Alyxa", "/alyxa"], ["Contact", "/contact"]] },
     { title: "Support", links: [["FAQ", "/faq"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap"]] },
   ];
   return (

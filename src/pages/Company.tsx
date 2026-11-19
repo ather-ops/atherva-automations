@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Photo from "../components/Photo";
 import { Icon, type IconName } from "../components/Icon";
 import { Band, CtaBand, PageHero } from "../components/Layout";
-import { COMPANY, CREDENTIALS, CREDENTIALS_COMING, ENGAGEMENTS, SECURITY, SITE_FAQS, TIMELINE, VALUES } from "../lib/site";
+import { COMPANY, ENGAGEMENTS, SECURITY, SITE_FAQS, TIMELINE, VALUES } from "../lib/site";
 
 export function About() {
   return (
@@ -153,56 +153,6 @@ export function Security() {
     </>
   );
 }
-
-export function Credentials() {
-  return (
-    <>
-      <PageHero
-        eyebrow="CREDENTIALS"
-        title={<>Training that backs<br />the way we work.</>}
-        lead="Completed programmes in AI agents, data analytics and Python — the foundations behind our supervised, human-reviewed approach."
-        meta={[{ label: "Completed", value: "3 programmes" }, { label: "Holder", value: "Ather Assadullah" }, { label: "In progress", value: "AWS · Deloitte" }]}
-      />
-
-      <Band>
-        <div className="pg-cred-grid">
-          {CREDENTIALS.map((cred) => (
-            <article key={cred.name} className="pg-cred">
-              <div className="pg-cred__head">
-                <span className="pg-cred__name">{cred.name}</span>
-                <span className="pg-cred__status"><Icon name="check" size={12} />{cred.status}</span>
-              </div>
-              <p className="pg-cred__issuer">{cred.issuer}</p>
-              <h3 className="pg-cred__title">{cred.title}</h3>
-              <dl className="pg-cred__meta">
-                <div><dt>Holder</dt><dd>{cred.holder}</dd></div>
-                <div><dt>Issued</dt><dd>{cred.date}</dd></div>
-              </dl>
-              <p>{cred.detail}</p>
-            </article>
-          ))}
-        </div>
-      </Band>
-
-      <div className="pg-notice">
-        <Icon name="info" size={16} />
-        <p><strong>Stated plainly:</strong> these are course completions and a job simulation. They are not corporate partnerships, accreditations or endorsements of Atherva Automations, and we do not present them as such.</p>
-      </div>
-
-      <Band tone="raised" title="In progress" lead="Further certifications are underway and will be listed here once completed.">
-        <div className="pg-pill-grid">
-          {CREDENTIALS_COMING.map((item) => (
-            <span key={item}><Icon name="clock" size={13} />{item} — in progress</span>
-          ))}
-        </div>
-      </Band>
-
-      <CtaBand title="Want to see what this looks like in practice?" lead="Ask about our Data Analysis service, or explore the sample dashboard." primary={{ label: "Start a project", to: "/contact" }} secondary={{ label: "About the team", to: "/about" }} />
-    </>
-  );
-}
-
-
 
 export function Faq() {
   return (
