@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
-import AlyxaRobot from "./AlyxaRobot";
 import { getAlyxaAnswer, type AlyxaAnswer } from "../lib/alyxaKnowledge";
 
 type Message = AlyxaAnswer & { id: number; from: "alyxa" | "you" };
 
 export default function Alyxa({ open, onOpen, onClose, onContact }: { open: boolean; onOpen: () => void; onClose: () => void; onContact: () => void }) {
-  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain our services, live demos, project downloads, delivery times and policies. What would you like to know?" }]);
+  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain our services, project presentations, delivery times and policies. What would you like to know?" }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const feed = useRef<HTMLDivElement>(null);
@@ -62,17 +61,17 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
     <>
       {!open && (
         <button ref={launcher} type="button" onClick={onOpen} className="alyxa-launcher" aria-label="Open Alyxa, the Atherva Automations assistant" aria-expanded={false} aria-controls="alyxa-panel">
-          <span className="alyxa-launcher__robot"><AlyxaRobot /></span>
+          <span className="alyxa-launcher__simple-icon"><Icon name="spark" size={19} /></span>
           <span className="alyxa-launcher__copy">
-            <strong>Ask Alyxa</strong>
-            <span>AI assistant · online</span>
+            <strong>Tap to ask Alyxa</strong>
+            <span>Site guide · ready</span>
           </span>
           <span className="alyxa-launcher__dot" />
         </button>
       )}
       {open && <section id="alyxa-panel" className="alyxa-panel" role="dialog" aria-modal="false" aria-label="Chat with Alyxa">
-        <header className="alyxa-header"><span className="alyxa-avatar"><AlyxaRobot size={52} active /></span><div><strong>Alyxa</strong><span>Atherva Automations assistant · online</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
-        <div className="alyxa-disclosure"><span /> Local policy guide / updated 08 Sep 2026</div>
+        <header className="alyxa-header"><span className="alyxa-avatar"><Icon name="spark" size={22} /></span><div><strong>Alyxa</strong><span>Atherva website guide · ready</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
+        <div className="alyxa-disclosure"><span /> Local guide · answers from published information</div>
         <div ref={feed} className="alyxa-feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Alyxa">
           {messages.map((message) => <div key={message.id} className={`alyxa-message alyxa-message--${message.from}`}><span className="sr-only">{message.from === "you" ? "You" : "Alyxa"}: </span><span className="alyxa-message__text">{message.text}</span>{message.link && <Link className="alyxa-citation" to={message.link.to} onClick={onClose}>{message.link.label}<Icon name="arrowUp" size={12} /></Link>}</div>)}
           {typing && <div className="alyxa-typing" role="status" aria-label="Alyxa is preparing a reply"><i /><i /><i /></div>}

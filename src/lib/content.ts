@@ -49,7 +49,7 @@ export const ABOUT = [
       title: "Start with clarity. Build from there.",
       intro: "Good AI starts with a clear question and data you understand.",
       paragraphs: [
-        "Our full scope is live: Data Analysis, Dashboard Building, Business Reporting, SQL Analytics, Marketing Intelligence, AI Agents, RAG & Semantic Search, and Machine Learning - each with a working demo you can try today.",
+        "Our full scope is live: Data Analysis, Dashboard Building, Business Reporting, SQL Analytics, Marketing Intelligence, AI Agents, RAG & Semantic Search, and Machine Learning - available to discuss today.",
         "Start with the free 3-7 day trial: we connect one data source and show you what your data is saying. Every service is delivered with a written scope, a human-reviewed read-out and honest limits.",
         "No guaranteed performance outcomes - we report what your own data supports, measured and stated plainly.",
       ],
@@ -63,9 +63,9 @@ export const FEATURES = [
   { icon: "database", title: "Data Preparation", description: "Turn scattered files into an analysis-ready foundation.", status: "Available now", detail: "Organize exports, check for missing values and remove duplicates before analysis. We agree on the scope and handling of your data before an engagement begins." },
   { icon: "dashboard", title: "Clear Dashboards", description: "The numbers that matter, without the noise.", status: "Available now", detail: "Explore focused, understandable dashboards built around your business questions. The interactive dashboard above is a sample, not a live customer workspace." },
   { icon: "target", title: "Marketing Intelligence", description: "Bring better measurement to your next campaign.", status: "Available now", detail: "Campaign spend connected to revenue outcomes, audience segmentation and a test plan you can actually run - with attribution assumptions always stated." },
-  { icon: "bot", title: "AI Agents", description: "A helping hand for repetitive business tasks.", status: "Available now", detail: "Supervised agents for routine workflows with a named human reviewer, full action logs and an off switch that belongs to you. Try the live agentic support demo." },
-  { icon: "search", title: "RAG & Semantic Search", description: "Find the right answers inside your own knowledge.", status: "Available now", detail: "Retrieval-based search and chatbots grounded in your own documents, citing the source passage on every answer. Try the live RAG chatbot demo." },
-  { icon: "network", title: "Machine Learning", description: "Explore patterns and plan with more context.", status: "Available now", detail: "Demand, stock, cash-flow and churn forecasting with confidence bands and model limitations explained. Try the live churn predictor demo." },
+  { icon: "bot", title: "AI Agents", description: "A helping hand for repetitive business tasks.", status: "Available now", detail: "Supervised agents for routine workflows with a named human reviewer, full action logs and an off switch that belongs to you." },
+  { icon: "search", title: "RAG & Semantic Search", description: "Find the right answers inside your own knowledge.", status: "Available now", detail: "Retrieval-based search and chatbots grounded in your own documents, citing the source passage on every answer." },
+  { icon: "network", title: "Machine Learning", description: "Explore patterns and plan with more context.", status: "Available now", detail: "Demand, stock, cash-flow and churn forecasting with confidence bands and model limitations explained." },
 ] as const;
 
 export const STORIES: Article[] = [

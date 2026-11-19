@@ -49,7 +49,7 @@ export function About() {
         </div>
       </Band>
 
-      <CtaBand title="Work with us." lead="We take on a small number of engagements at a time, so every client gets the full team." primary={{ label: "Start a project", to: "/contact" }} secondary={{ label: "Try the live demos", to: "/" }} />
+      <CtaBand title="Work with us." lead="We take on a small number of engagements at a time, so every client gets the full team." primary={{ label: "Start a project", to: "/contact" }} secondary={{ label: "Explore project presentations", to: "/" }} />
     </>
   );
 }
@@ -128,7 +128,7 @@ export function Security() {
               <li><Icon name="check" size={15} />Alyxa answers from a fixed local knowledge base in your browser</li>
               <li><Icon name="check" size={15} />Chat messages are not sent to an AI provider or stored on a server</li>
               <li><Icon name="check" size={15} />Contact forms prepare an email; nothing sends until you send it</li>
-              <li><Icon name="check" size={15} />Project downloads ask for an email locally before opening MediaFire</li>
+              <li><Icon name="check" size={15} />Project presentations open on MediaFire without collecting your email</li>
             </ul>
           </div>
           <aside className="pg-spec">

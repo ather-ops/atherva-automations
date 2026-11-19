@@ -9,6 +9,7 @@ import NotFound, { AlyxaPage, ContactPage, Legal, Sitemap } from "./pages/Suppor
 import "./pages.css";
 import "./home.css";
 import "./policy.css";
+import "./theme.css";
 
 export default function App() {
   return (

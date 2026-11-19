@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import ProjectDownload from "../components/ProjectDownload";
+import FeaturedProjects from "../components/FeaturedProjects";
 import { Icon, type IconName } from "../components/Icon";
 import { MiniCover, ReportPreview, ExportPreview } from "../components/StoryVisuals";
 import { COMPANY, DEMOS, MESSAGE_TEMPLATES, SITE_FAQS, TOOLS } from "../lib/site";
@@ -14,13 +15,13 @@ import cloudsArt from "../../public/images/cloudscape.svg";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName; demo?: string }[] = [
   { title: "Data Analysis", text: "Turn scattered numbers into a story you can understand and act on.", to: "/services/data-analysis", status: "Available now", icon: "chart" },
-  { title: "Dashboard Building", text: "See the whole picture in a private Streamlit web app built around your questions.", to: "/services/dashboard-building", status: "Available now", icon: "dashboard", demo: "https://customer-churn-predictor-v2.streamlit.app/" },
+  { title: "Dashboard Building", text: "See the whole picture in a private Streamlit web app built around your questions.", to: "/services/dashboard-building", status: "Available now", icon: "dashboard" },
   { title: "Business Reporting", text: "Weekly or monthly PDF reports that explain your performance and next steps.", to: "/services/business-reporting", status: "Available now", icon: "document" },
-  { title: "SQL Analytics", text: "Query-based insights from structured records, delivered as CSV exports and a summary PDF.", to: "/services/sql-analytics", status: "Available now", icon: "database", demo: "https://hospital-management--agent.streamlit.app/" },
+  { title: "SQL Analytics", text: "Query-based insights from structured records, delivered as CSV exports and a summary PDF.", to: "/services/sql-analytics", status: "Available now", icon: "database" },
   { title: "Marketing Intelligence", text: "Connect the dots between your campaigns, customers and sales.", to: "/services/marketing-intelligence", status: "Available now", icon: "target" },
-  { title: "AI Agents", text: "A helping hand for the repeatable work. More room for the work you love.", to: "/services/ai-agents", status: "Available now", icon: "bot", demo: "https://amazn-agentic-ai.streamlit.app/" },
-  { title: "RAG & Search", text: "Make your knowledge useful. Find the right passage, not another rabbit hole.", to: "/services/rag-search", status: "Available now", icon: "search", demo: "https://x-ai-test.streamlit.app/" },
-  { title: "Machine Learning", text: "Look ahead with thoughtful models and a clearer sense of possibility.", to: "/services/machine-learning", status: "Available now", icon: "network", demo: "https://customer-churn-predictor-v2.streamlit.app/" },
+  { title: "AI Agents", text: "A helping hand for the repeatable work. More room for the work you love.", to: "/services/ai-agents", status: "Available now", icon: "bot" },
+  { title: "RAG & Search", text: "Make your knowledge useful. Find the right passage, not another rabbit hole.", to: "/services/rag-search", status: "Available now", icon: "search" },
+  { title: "Machine Learning", text: "Look ahead with thoughtful models and a clearer sense of possibility.", to: "/services/machine-learning", status: "Available now", icon: "network" },
 ];
 
 function QuestionDemo() {
@@ -197,15 +198,15 @@ export default function Home() {
       <div className="g-clouds" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
     </section>
 
-    <section className="g-demos" id="demos" aria-label="Live demos by the Atherva Automations team">
+    <section className="g-demos" id="demos" aria-label="Project presentations by the Atherva Automations team">
       <div className="g-container">
         <Reveal>
           <div className="g-demos__head">
             <div>
-              <h2>Live demos, built by our team.</h2>
-              <p>Real applications the Atherva Automations team has shipped — open any of them and try them yourself, right now.</p>
+              <h2>Project presentations, built by our team.</h2>
+              <p>Explore four PowerPoint presentations of our work, hosted on MediaFire.</p>
             </div>
-            <span className="g-demos__live"><i />4 live demos · 8 services live</span>
+            <span className="g-demos__live"><i />4 project presentations</span>
           </div>
         </Reveal>
         <div className="g-demos__grid">
@@ -222,7 +223,7 @@ export default function Home() {
                   <p>{demo.desc}</p>
                   <div className="demo-card__foot">
                     <span>{demo.host}</span>
-                    <span className="demo-card__open">Open live demo <Icon name="arrowUp" size={12} /></span>
+                    <span className="demo-card__open">Open presentation <Icon name="arrowUp" size={12} /></span>
                   </div>
                 </a>
               </Reveal>
@@ -232,8 +233,10 @@ export default function Home() {
       </div>
     </section>
 
+    <FeaturedProjects />
+
     <section className="g-breathing-room">
-      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p>
+      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p><div className="g-project-names" aria-label="Featured projects"><span>Featured projects</span><a href="https://mirbuilders.tiiny.site/" target="_blank" rel="noopener noreferrer"><Icon name="dashboard" size={20} />Mirbuilders <Icon name="arrowUp" size={13} /></a><a href="https://drive.google.com/file/d/1Wvju-oDTRg-8mHirzv08eeRbXLqT59Kn/view?usp=sharing" target="_blank" rel="noopener noreferrer"><Icon name="spark" size={20} />Trust by AIM <Icon name="arrowUp" size={13} /></a></div>
         <Reveal><h2 className="g-grand-title">Big-picture thinking.<br />Small-business simple.</h2></Reveal>
       </div>
     </section>

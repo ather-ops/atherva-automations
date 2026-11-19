@@ -91,16 +91,16 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
 
   if (/live (demo|app)|try (it|the|a) (demo|app)|streamlit|agentic|churn|live apps?/.test(q)) {
     return {
-      text: `The Atherva Automations team has four live demos you can open right now: ${DEMOS.map((demo) => demo.title).join("; ")}. They are linked in the Live demos section on the home page.`,
-      link: { label: "See the live demos", to: "/" },
+      text: `The Atherva Automations team has four project presentations hosted on MediaFire: ${DEMOS.map((demo) => demo.title).join("; ")}. They are linked in the project presentations section on the home page.`,
+      link: { label: "See the presentations", to: "/" },
     };
   }
 
   if (/pptx|presentation|mediafire|download|project example|portfolio|cafe sales|hospital.{0,20}sql/.test(q)) {
     const hospital = /hospital|sql/.test(q);
     return {
-      text: "We have two downloadable project presentations: Cafe Sales Analysis and Hospital SQL Analysis. Use a hero download button, select a project and enter a valid email before opening its MediaFire file page. The page then lets you save the PPTX. The email gate runs locally in your current form; it does not automatically email you or add you to a list.",
-      link: { label: hospital ? "Get Hospital SQL Analysis" : "Explore project downloads", to: `/?demo=${hospital ? "hospital-sql" : "cafe-sales"}` },
+      text: "We have four PowerPoint presentations: Amazn AI, Atherva Portfolio, Cafe Sales Analysis and Hospital Management Analysis. Open a project to visit its MediaFire file page. No email is required on our website.",
+      link: { label: hospital ? "Get Hospital Management Analysis" : "Explore project downloads", to: `/?demo=${hospital ? "hospital-analysis" : "cafe-sales"}` },
     };
   }
 
@@ -113,7 +113,7 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   }
 
   if (/agent|rag|forecast|machine.learn|marketing|coming soon|roadmap/.test(q)) {
-    return { text: "All eight services are live today: Data Analysis, Dashboard Building, Business Reporting, SQL Analytics, Marketing Intelligence, AI Agents, RAG & Semantic Search, and Machine Learning. Four of them have public demos you can open right now from the Live demos section.", link: { label: "Explore all services", to: "/services" } };
+    return { text: "All eight services are live today: Data Analysis, Dashboard Building, Business Reporting, SQL Analytics, Marketing Intelligence, AI Agents, RAG & Semantic Search, and Machine Learning. You can explore four PowerPoint presentations in the project presentations section.", link: { label: "Explore all services", to: "/services" } };
   }
 
   if (/scope|services|available|offer|analysis|analy[sz]|dashboard|report|streamlit|\bsql\b|format/.test(q)) {
