@@ -34,7 +34,7 @@ Changes in a local working branch do not automatically update the production web
 
 ## Marketify feature requests
 
-The homepage banner opens a native accessible dialog. It sends JSON to the same-origin `POST /api/feature-requests`; `api/feature-requests.js` is a Vercel Node serverless function backed by PostgreSQL. The `pg` driver runs parameterized queries; server-side validation, same-origin checks, a 16 KB limit, a database-backed per-IP rate limit (five requests per 15 minutes), and a request UUID provide basic abuse protection and retry safety. The server stores a keyed hash of the IP address for throttling rather than the raw address. This is not a substitute for platform-level WAF/bot protection. Never render submitted text as HTML without escaping it.
+The homepage banner opens a native accessible dialog. It sends JSON to the same-origin `POST /api/feature-requests`; `api/feature-requests.js` is a Vercel Node serverless function backed by PostgreSQL. The `pg` driver runs parameterized queries; server-side validation, same-origin checks, a 16 KB limit, a database-backed per-IP rate limit (five requests per hour), and a request UUID provide basic abuse protection and retry safety. The server stores a keyed hash of the IP address for throttling rather than the raw address. This is not a substitute for platform-level WAF/bot protection. Never render submitted text as HTML without escaping it.
 
 ### Database and deployment setup
 
