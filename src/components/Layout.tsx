@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Brand from "./Brand";
 import Alyxa from "./Alyxa";
+import Marketify from "./Marketify";
 import { Icon, type IconName } from "./Icon";
 import { COMPANY, SERVICES } from "../lib/site";
 
@@ -198,6 +199,8 @@ export default function Layout() {
             </nav>
           )}
         </header>
+
+        <Marketify />
 
         <main id="main" tabIndex={-1}>
           <Outlet context={{ openAlyxa }} />

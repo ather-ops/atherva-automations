@@ -26,8 +26,25 @@ The build is written to `dist/`. Vite's single-file plugin embeds the JavaScript
 - Project presentation titles and MediaFire links: `src/lib/projectDemos.ts`. These are PowerPoint downloads, not interactive applications.
 - Services, FAQs and company content: `src/lib/site.ts` and `src/lib/content.ts`.
 - Privacy and engagement details: `src/lib/policy.ts` and `src/lib/organization.ts`. Verify claims against actual business practices before publishing.
-- Homepage layout and visual treatment: `src/pages/Home.tsx` and `src/refresh.css`.
+- Homepage layout and visual treatment: `src/pages/Home.tsx` and `src/home.css`.
 
 ## Deployment
 
 Changes in a local working branch do not automatically update the production website. Deploy `dist/` using the project's configured Vercel workflow, and check the published site after deployment. The repository does not contain Vercel project configuration; confirm the connected project and production branch in Vercel before publishing.
+
+## Marketify feature requests
+
+The homepage banner opens a native accessible dialog. It sends JSON to the same-origin `POST /api/feature-requests`; `api/feature-requests.js` is a Vercel Node serverless function backed by PostgreSQL. The `pg` driver runs parameterized queries; server-side validation, same-origin checks, a 16 KB limit, a database-backed per-IP rate limit (five requests per 15 minutes), and a request UUID provide basic abuse protection and retry safety. The server stores a keyed hash of the IP address for throttling rather than the raw address. This is not a substitute for platform-level WAF/bot protection. Never render submitted text as HTML without escaping it.
+
+### Database and deployment setup
+
+1. Provision a private PostgreSQL database. Apply `db/001_feature_requests.sql` using an authorized administrator, for example `psql "$DATABASE_URL" -f db/001_feature_requests.sql`.
+2. Configure **server-only** environment variables in Vercel: `DATABASE_URL` (a TLS-enabled PostgreSQL connection URL) and `RATE_LIMIT_SECRET` (a random secret of at least 32 characters). Do not prefix them with `VITE_` or commit them. Restrict database access, encrypt backups, and grant the application only the required table permissions.
+3. Deploy the repository as a Vercel project with its root directory set to this repo and `dist` as the build output. The `api/` directory provides the serverless endpoint. Verify that the platform passes trusted IP headers and that the database is reachable. Configure platform WAF and bot protection for public traffic.
+4. Establish and document an appropriate retention period, deletion process, and operator access controls before collecting submissions. Schedule cleanup of old entries in both `feature_requests` and `feature_request_rate_limits`; neither table automatically expires records. Ensure the published privacy policy reflects the actual data handling. No marketing subscription is created.
+
+Until both environment variables and the database schema are configured, the endpoint returns 503 and the UI shows an error instead of a success message.
+
+### Local development and tests
+
+Start `npm run api:dev` in one terminal and `npm run dev` in another. The Vite server proxies `/api` to the local Node API; set the same two environment variables for the API process to save requests. Without them the form safely reports that storage is not configured. Run `npm test` for validation and unconfigured-backend tests. A successful end-to-end submission requires a configured test PostgreSQL instance; verify the saved row, duplicate retry behavior, and 429 response in that environment before launch.

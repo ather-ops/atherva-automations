@@ -10,6 +10,7 @@ import "./pages.css";
 import "./home.css";
 import "./policy.css";
 import "./theme.css";
+import "./marketify.css";
 
 export default function App() {
   return (
