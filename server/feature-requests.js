@@ -17,6 +17,18 @@ export function validate(body) {
   if (website) { try { const url = new URL(website); if (!['http:', 'https:'].includes(url.protocol)) throw new Error(); } catch { return { error: 'Enter a valid website URL starting with http:// or https://.' }; } }
   return { data: { request_id, full_name, email, role, business_name, website, business_type, requested_features, usage_type, feature_description, additional_suggestions, consent: true } };
 }
+// Categorize common database errors for easier diagnosis.
+export function storageFailureCategory(error) {
+  const categories = {
+    '42P01': 'missing_table', '42703': 'schema_mismatch', '42P10': 'schema_mismatch',
+    '42501': 'permission_denied', '28P01': 'authentication_failed', '28000': 'authentication_failed',
+    '3D000': 'database_not_found', 'ECONNREFUSED': 'connection_refused',
+    'ENOTFOUND': 'dns_failure', 'EAI_AGAIN': 'dns_failure', 'ETIMEDOUT': 'connection_timeout',
+    'ECONNRESET': 'connection_reset', 'CERT_HAS_EXPIRED': 'tls_failure',
+    'SELF_SIGNED_CERT_IN_CHAIN': 'tls_failure', 'UNABLE_TO_VERIFY_LEAF_SIGNATURE': 'tls_failure',
+  };
+  return categories[error?.code] || 'other';
+}
 let pool;
 export async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -32,23 +44,28 @@ export async function handler(req, res) {
   if (!ip) return res.status(503).json({ error: 'Unable to process this request. Please try again later.' });
   const key = createHmac('sha256', process.env.RATE_LIMIT_SECRET).update(ip).digest('hex');
   let client;
+  let stage = 'connect';
   try {
     pool ||= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 2, idleTimeoutMillis: 10000, connectionTimeoutMillis: 5000 });
     client = await pool.connect();
+    stage = 'begin';
     await client.query('BEGIN');
+    stage = 'rate_limit';
     const rate = await client.query(`INSERT INTO feature_request_rate_limits (client_hash, window_start, count) VALUES ($1, now(), 1)
       ON CONFLICT (client_hash) DO UPDATE SET window_start = CASE WHEN feature_request_rate_limits.window_start < now() - interval '15 minutes' THEN now() ELSE feature_request_rate_limits.window_start END,
       count = CASE WHEN feature_request_rate_limits.window_start < now() - interval '15 minutes' THEN 1 ELSE feature_request_rate_limits.count + 1 END RETURNING count`, [key]);
     if (rate.rows[0].count > 5) { await client.query('COMMIT'); return res.status(429).json({ error: 'Too many requests. Please try again in 15 minutes.' }); }
     const fingerprint = createHash('sha256').update(JSON.stringify(data)).digest('hex');
+    stage = 'save';
     const saved = await client.query(`INSERT INTO feature_requests (id, full_name, email, role, business_name, website, business_type, requested_features, usage_type, feature_description, additional_suggestions, consent, request_hash)
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) ON CONFLICT (id) DO UPDATE SET id = feature_requests.id RETURNING request_hash`, [data.request_id, data.full_name, data.email, data.role, data.business_name, data.website, data.business_type, data.requested_features, data.usage_type, data.feature_description, data.additional_suggestions, data.consent, fingerprint]);
     if (saved.rows[0].request_hash !== fingerprint) { await client.query('ROLLBACK'); return res.status(409).json({ error: 'This request was already saved with different details. Submit again to send a new request.' }); }
+    stage = 'commit';
     await client.query('COMMIT');
     return res.status(200).json({ ok: true });
   } catch (err) {
     if (client) await client.query('ROLLBACK').catch(() => {});
-    console.error('Feature request storage failed.');
+    console.error(`Feature request storage failed: stage=${stage} category=${storageFailureCategory(err)}`, err);
     return res.status(503).json({ error: 'We could not save your request. Please try again later.' });
   } finally { client?.release(); }
 }
