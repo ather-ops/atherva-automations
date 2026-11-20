@@ -6,7 +6,7 @@ import { getAlyxaAnswer, type AlyxaAnswer } from "../lib/alyxaKnowledge";
 type Message = AlyxaAnswer & { id: number; from: "alyxa" | "you" };
 
 export default function Alyxa({ open, onOpen, onClose, onContact }: { open: boolean; onOpen: () => void; onClose: () => void; onContact: () => void }) {
-  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain our services, project presentations, delivery times and policies. What would you like to know?" }]);
+  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain Marketify, our services, project presentations, delivery times and policies. What would you like to know?" }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const feed = useRef<HTMLDivElement>(null);
@@ -76,7 +76,7 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
           {messages.map((message) => <div key={message.id} className={`alyxa-message alyxa-message--${message.from}`}><span className="sr-only">{message.from === "you" ? "You" : "Alyxa"}: </span><span className="alyxa-message__text">{message.text}</span>{message.link && <Link className="alyxa-citation" to={message.link.to} onClick={onClose}>{message.link.label}<Icon name="arrowUp" size={12} /></Link>}</div>)}
           {typing && <div className="alyxa-typing" role="status" aria-label="Alyxa is preparing a reply"><i /><i /><i /></div>}
         </div>
-        <div className="alyxa-questions">{["Project downloads", "Delivery times", "Data retention", "Refunds & revisions"].map((question) => <button type="button" disabled={typing} key={question} onClick={() => send(question)}>{question}</button>)}</div>
+        <div className="alyxa-questions">{["What is Marketify?", "Marketify agents", "Project downloads", "Delivery times"].map((question) => <button type="button" disabled={typing} key={question} onClick={() => send(question)}>{question}</button>)}</div>
         <form className="alyxa-composer" onSubmit={submit}><input ref={composer} aria-label="Your message to Alyxa" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask Alyxa a question..." autoComplete="off" /><button type="submit" disabled={typing || !input.trim()} aria-label="Send message"><Icon name="send" size={18} /></button></form>
         <button className="alyxa-handoff" type="button" onClick={onContact}>Talk to the team <Icon name="arrowUp" size={12} /></button>
       </section>}

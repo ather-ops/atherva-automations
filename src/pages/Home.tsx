@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useOutletContext, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useOutletContext, useSearchParams } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import ProjectDownload from "../components/ProjectDownload";
 import FeaturedProjects from "../components/FeaturedProjects";
@@ -154,6 +154,12 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
 }
 
 export default function Home() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash !== "#marketify") return;
+    const frame = requestAnimationFrame(() => document.getElementById("marketify")?.scrollIntoView());
+    return () => cancelAnimationFrame(frame);
+  }, [hash]);
   const { openAlyxa } = useOutletContext<{ openAlyxa: () => void }>();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedProject = PROJECT_DEMOS.find((project) => project.id === searchParams.get("demo"));
@@ -235,6 +241,8 @@ export default function Home() {
 
     <FeaturedProjects />
 
+    <MarketifySection />
+
     <section className="g-breathing-room">
       <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p>
         <Reveal><h2 className="g-grand-title">Big-picture thinking.<br />Small-business simple.</h2></Reveal>
@@ -282,4 +290,29 @@ export default function Home() {
     </section>
     {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeDownload} />}
   </>;
+}
+
+const MARKETIFY_AGENTS = [
+  ["01", "Marketing manager", "Coordinates tasks, agents and approvals around a shared objective."],
+  ["02", "Research & strategy", "Explore the market, audience and competitors, then shape a campaign plan."],
+  ["03", "Content creation", "Develop brand-aware posts, newsletters and content calendars."],
+  ["04", "Social & email", "Plan approved publishing and newsletters through supported integrations."],
+  ["05", "Campaign management", "Bring channels, tasks and schedules together in one workflow."],
+  ["06", "Analytics", "Learn from available performance data and suggest improvements."],
+];
+
+function MarketifySection() {
+  return <section className="marketify-story" id="marketify" aria-labelledby="marketify-story-title">
+    <div className="marketify-story__inner">
+      <div className="marketify-story__hero">
+        <div><span className="marketify-story__eyebrow"><i /> OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Marketify<span>.</span><br />Marketing, working together.</h2><p>Marketify is Atherva Automations’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Marketify <Icon name="arrow" size={16} /></button></div>
+        <div className="marketify-story__mark"><img src="/images/marketify-logo.jpg" alt="Marketify M logo" /><span>MARKETIFY<br /><small>BY ATHERVA AUTOMATIONS</small></span></div>
+      </div>
+      <div className="marketify-story__intro"><span>THE IDEA</span><h3>Less busywork.<br />More room for big ideas.</h3><p>Share your brand, audience, goals and voice. Marketify is being designed to coordinate specialized agents around the repetitive work of digital marketing—with people reviewing and approving content before execution.</p></div>
+      <div className="marketify-story__agents">{MARKETIFY_AGENTS.map(([number, title, text]) => <article key={number}><span>{number}</span><h4>{title}</h4><p>{text}</p></article>)}</div>
+      <div className="marketify-story__workflow"><div><span>THE PLANNED WORKFLOW</span><h3>From a brief to better decisions.</h3><p>Start with a goal. Research and plan, create content, review and approve, then execute through connected tools and learn from real results.</p></div><div className="marketify-story__steps" aria-label="Planned workflow">{["Brief", "Research", "Strategy", "Create", "Approve", "Execute", "Learn"].map((step, i) => <span key={step}><small>{String(i + 1).padStart(2, "0")}</small>{step}</span>)}</div></div>
+      <div className="marketify-story__details"><div><span>WHAT IT'S FOR</span><h3>Built for marketing operations.</h3><p>The vision includes brand profiles, content calendars, campaign coordination and performance reporting, with a modular, customizable open-source approach.</p></div><div><span>IMPORTANT BOUNDARIES</span><h3>Human judgment stays in the loop.</h3><p>Marketify is not intended as a CRM, lead-generation or mass-email tool. Publishing and analytics depend on platform permissions and integrations; emails are for opted-in audiences.</p></div><div><span>THE ROAD AHEAD</span><h3>Designed to grow openly.</h3><p>The proposed stack includes Python, FastAPI and PostgreSQL, with agent tools, retrieval and additional integrations planned as needed. Features, supported platforms and timelines are not yet guaranteed.</p></div></div>
+      <p className="marketify-story__note">Marketify is in development. Agent workflows, integrations and dashboard capabilities described here are plans, not claims of a currently available product.</p>
+    </div>
+  </section>;
 }

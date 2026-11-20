@@ -78,6 +78,19 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   const q = question.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
   if (!q) return { text: "Ask me about our services, project presentations, delivery times or service terms." };
 
+  // Marketify is a project in development, not the existing live services.
+  if (/marketify/.test(q)) {
+    let text = "Marketify is Atherva Automations' open-source multi-agent AI marketing project, currently in development. Its vision is to coordinate research, strategy, content, campaigns and analytics in one workflow. These are planned capabilities, not a live product guarantee.";
+    if (/agent|workflow|how.*work|orchestrat/.test(q)) text = "Marketify's planned Marketing Manager coordinates research, strategy, content, social media, email, campaign management and analytics agents. A person would review and approve content before execution; workflows and integrations are still in development.";
+    else if (/social|instagram|linkedin|facebook|publish|schedul/.test(q)) text = "Marketify aims to schedule and publish approved social content and retrieve available metrics. Instagram, LinkedIn and Facebook are potential targets, but actual support depends on platform API permissions and developer approval. It is still in development.";
+    else if (/email|newsletter|spam|lead|crm|sales/.test(q)) text = "Marketify is intended for digital marketing, including planned newsletters to opted-in audiences. It is not intended as a CRM, lead-finding platform, sales pipeline or unrestricted mass-email sender. Publishing requires approval and supported integrations.";
+    else if (/tech|stack|python|database|framework|api|llm|rag/.test(q)) text = "The proposed Marketify stack includes Python, FastAPI, PostgreSQL, Smolagents, LLM APIs, pgvector and Tavily, with scheduling and additional infrastructure as needed. These are plans, not a promise that each integration is implemented.";
+    else if (/dashboard|feature|capabilit/.test(q)) text = "The envisioned Marketify dashboard includes an overview, AI marketing manager, research and strategy centers, content studio, social and email tools, campaigns, analytics, agent control and brand settings. These capabilities are planned and in development.";
+    else if (/available|launch|price|cost|when|access|ready/.test(q)) text = "Marketify is in development; a launch date, pricing and full feature availability have not been announced. You can use the feature request form to help shape what gets built.";
+    else if (/what|problem|benefit|different/.test(q)) text = "Marketify aims to reduce repetitive marketing work by coordinating specialized agents across research, strategy, content, campaigns and analysis. Its goal is a modular open-source alternative with shared context and transparent workflows, not a claim that other tools lack these features. It is in development.";
+    return { text, link: { label: "Explore Marketify", to: "/#marketify" } };
+  }
+
   if (/delivery format|deliverable format|which formats|what format/.test(q)) {
     return policyAnswer("services", `Our delivery formats are: ${CURRENT_SCOPE.map((item) => `${item.name}: ${item.delivery}`).join("; ")}.`);
   }
