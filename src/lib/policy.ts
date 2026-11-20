@@ -103,7 +103,7 @@ export const POLICY_SECTIONS: PolicySection[] = [
   },
 ];
 
-export const WEBSITE_PRIVACY_NOTE = "Website-specific note: the sample dashboard and question demo do not process your business data. Alyxa answers from a local policy knowledge base, with chat messages kept in memory for the current page session. Project presentation links open MediaFire directly and do not ask for your email on this website. Contact and newsletter forms prepare email messages that you send yourself. Opening a project download connects you to MediaFire, whose own privacy practices and download steps apply. Fonts and some photographs are delivered by external providers.";
+export const WEBSITE_PRIVACY_NOTE = "Website-specific note: Marketify feature requests, if submitted, are stored for reviewing suggestions and contacting you about the project; submitting one does not subscribe you to a newsletter. the sample dashboard and question demo do not process your business data. Alyxa answers from a local policy knowledge base, with chat messages kept in memory for the current page session. Project presentation links open MediaFire directly and do not ask for your email on this website. Contact and newsletter forms prepare email messages that you send yourself. Opening a project download connects you to MediaFire, whose own privacy practices and download steps apply. Fonts and some photographs are delivered by external providers.";
 
 export function policyAsText() {
   return [

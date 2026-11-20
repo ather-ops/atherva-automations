@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  server: { allowedHosts: [".e2b.app"] },
+  server: { allowedHosts: [".e2b.app"], proxy: { "/api": { target: "http://127.0.0.1:3001", changeOrigin: false } } },
   plugins: [react(), tailwindcss(), viteSingleFile()],
   resolve: {
     alias: {
