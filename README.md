@@ -45,6 +45,10 @@ The homepage banner opens a native accessible dialog. It sends JSON to the same-
 
 Until both environment variables and the database schema are configured, the endpoint returns 503 and the UI shows an error instead of a success message.
 
+### Troubleshooting failed saves
+
+The public API returns a generic error to protect sensitive information. In Vercel Runtime Logs, find `Feature request storage failed: stage=... category=...` after a test submission. For temporary debugging the full error is also logged and may contain sensitive database details or submitted data. Restrict log access, avoid sharing raw logs, and remove the raw error logging after diagnosis. `missing_table` / `schema_mismatch` indicates the migration or schema needs checking; `permission_denied` indicates database role grants; `authentication_failed` indicates credentials; connection, DNS, and TLS categories indicate connectivity or TLS configuration. `other` requires further investigation. A `connect` stage failure may also be caused by a malformed URL or timeout. Verify the deployment was redeployed with the production environment variables and that the Node API's URL uses `postgresql://`, not Python's `postgresql+psycopg://`. Do not disable TLS verification to bypass certificate errors.
+
 ### Local development and tests
 
 Start `npm run api:dev` in one terminal and `npm run dev` in another. The Vite server proxies `/api` to the local Node API; set the same two environment variables for the API process to save requests. Without them the form safely reports that storage is not configured. Run `npm test` for validation and unconfigured-backend tests. A successful end-to-end submission requires a configured test PostgreSQL instance; verify the saved row, duplicate retry behavior, and 429 response in that environment before launch.
