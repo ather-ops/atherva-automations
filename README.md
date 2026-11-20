@@ -48,3 +48,21 @@ Until both environment variables and the database schema are configured, the end
 ### Local development and tests
 
 Start `npm run api:dev` in one terminal and `npm run dev` in another. The Vite server proxies `/api` to the local Node API; set the same two environment variables for the API process to save requests. Without them the form safely reports that storage is not configured. Run `npm test` for validation and unconfigured-backend tests. A successful end-to-end submission requires a configured test PostgreSQL instance; verify the saved row, duplicate retry behavior, and 429 response in that environment before launch.
+
+## Python database connection scaffold
+
+The top-level `backend/` directory contains a separate FastAPI/SQLAlchemy scaffold for a PostgreSQL connection. The existing frontend and its Node/Vercel feature-request API remain unchanged and are **not connected** to this Python service. Only `GET /health` is implemented; it checks process liveness, not database connectivity. There are no Python database models, migrations, authentication, or feature-request endpoints yet. Do not expose it publicly or use it with production data without appropriate security and migration work.
+
+For local development (Python 3.10+):
+
+```sh
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+# Edit .env with your private database URL, then:
+uvicorn main:app --reload
+```
+
+Set `DATABASE_URL` to a SQLAlchemy PostgreSQL URL using the `postgresql+psycopg` driver. Environment variables override `.env`; never commit actual credentials. The engine is initialized only when a database session is requested; starting the health endpoint does not verify the connection or create tables. The existing Node API uses its own `DATABASE_URL` format and `db/001_feature_requests.sql` migration; this Python scaffold does not run or replace it. Configure TLS and appropriate access controls for any remote database.
