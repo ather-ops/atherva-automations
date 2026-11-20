@@ -36,7 +36,7 @@ export function Platform() {
       </section>
 
       <Band title="What the handover includes" lead="A dashboard on its own is not a deliverable. The process behind it is what makes it repeatable.">
-        <div className="pg-deliverables">
+        <div className="pg-deliverables pg-deliverables--handover">
           {CAPABILITIES.map((item) => (
             <article key={item.title}>
               <span className="pg-deliverables__n"><Icon name={item.icon} size={17} /></span>

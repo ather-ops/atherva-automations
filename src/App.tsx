@@ -11,6 +11,7 @@ import "./home.css";
 import "./policy.css";
 import "./theme.css";
 import "./marketify.css";
+import "./edge-lighting.css";
 
 export default function App() {
   return (

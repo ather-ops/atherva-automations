@@ -9,14 +9,16 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
   const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain Marketify, our services, project presentations, delivery times and policies. What would you like to know?" }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
+  const [answering, setAnswering] = useState(false);
   const feed = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLInputElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const glowTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const id = useRef(1);
   const previousFocus = useRef<HTMLElement | null>(null);
 
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); if (glowTimer.current) clearTimeout(glowTimer.current); }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -46,11 +48,15 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
     if (!clean || timer.current) return;
     setMessages((current) => [...current, { id: id.current++, from: "you", text: clean }]);
     setInput("");
+    if (glowTimer.current) clearTimeout(glowTimer.current);
+    setAnswering(false);
     setTyping(true);
     timer.current = setTimeout(() => {
       const answer = getAlyxaAnswer(clean);
       setMessages((current) => [...current, { id: id.current++, from: "alyxa", ...answer }]);
       setTyping(false);
+      setAnswering(true);
+      glowTimer.current = setTimeout(() => { setAnswering(false); glowTimer.current = null; }, 2800);
       timer.current = null;
     }, 550);
   };
@@ -69,15 +75,15 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
           <span className="alyxa-launcher__dot" />
         </button>
       )}
-      {open && <section id="alyxa-panel" className="alyxa-panel" role="dialog" aria-modal="false" aria-label="Chat with Alyxa">
-        <header className="alyxa-header"><span className="alyxa-avatar"><Icon name="spark" size={22} /></span><div><strong>Alyxa</strong><span>Atherva website guide · ready</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
+      {open && <section id="alyxa-panel" className={`alyxa-panel ${typing || answering ? "alyxa-panel--answering" : ""}`} role="dialog" aria-modal="false" aria-label="Chat with Alyxa">
+        <header className="alyxa-header"><span className="alyxa-avatar"><Icon name="spark" size={22} /></span><div><strong>Alyxa</strong><span>{typing ? "Preparing your answer…" : "Atherva website guide · ready"}</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
         <div className="alyxa-disclosure"><span /> Local guide · answers from published information</div>
         <div ref={feed} className="alyxa-feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Alyxa">
-          {messages.map((message) => <div key={message.id} className={`alyxa-message alyxa-message--${message.from}`}><span className="sr-only">{message.from === "you" ? "You" : "Alyxa"}: </span><span className="alyxa-message__text">{message.text}</span>{message.link && <Link className="alyxa-citation" to={message.link.to} onClick={onClose}>{message.link.label}<Icon name="arrowUp" size={12} /></Link>}</div>)}
+          {messages.map((message) => <div key={message.id} className={`alyxa-message alyxa-message--${message.from} ${answering && message.from === "alyxa" && message.id === messages[messages.length - 1]?.id ? "alyxa-message--fresh" : ""}`}><span className="sr-only">{message.from === "you" ? "You" : "Alyxa"}: </span><span className="alyxa-message__text">{message.text}</span>{message.link && <Link className="alyxa-citation" to={message.link.to} onClick={onClose}>{message.link.label}<Icon name="arrowUp" size={12} /></Link>}</div>)}
           {typing && <div className="alyxa-typing" role="status" aria-label="Alyxa is preparing a reply"><i /><i /><i /></div>}
         </div>
-        <div className="alyxa-questions">{["What is Marketify?", "Marketify agents", "Project downloads", "Delivery times"].map((question) => <button type="button" disabled={typing} key={question} onClick={() => send(question)}>{question}</button>)}</div>
-        <form className="alyxa-composer" onSubmit={submit}><input ref={composer} aria-label="Your message to Alyxa" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask Alyxa a question..." autoComplete="off" /><button type="submit" disabled={typing || !input.trim()} aria-label="Send message"><Icon name="send" size={18} /></button></form>
+        <div className="alyxa-suggest-label">EXPLORE A TOPIC</div><div className="alyxa-questions" aria-label="Suggested questions">{["What is Marketify?", "Marketify agents", "Project downloads", "Delivery times"].map((question) => <button type="button" disabled={typing} key={question} onClick={() => send(question)}>{question}</button>)}</div>
+        <form className="alyxa-composer" onSubmit={submit}><input ref={composer} aria-label="Your message to Alyxa" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask anything about Atherva..." autoComplete="off" /><button type="submit" disabled={typing || !input.trim()} aria-label="Send message"><Icon name="send" size={18} /></button></form>
         <button className="alyxa-handoff" type="button" onClick={onContact}>Talk to the team <Icon name="arrowUp" size={12} /></button>
       </section>}
     </>
