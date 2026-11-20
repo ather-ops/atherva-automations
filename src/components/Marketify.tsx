@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
-import Brand from "./Brand";
 import "../marketify.css";
 
 const roles = ["Business Owner", "Digital Marketer", "Marketing Agency", "Developer", "Startup Founder", "Student", "Other"];
@@ -43,6 +42,12 @@ export default function Marketify() {
     return () => { if (el?.open) el.close(); document.body.style.overflow = overflow; if (trigger.current?.isConnected) trigger.current.focus(); else if (previous?.isConnected) previous.focus(); };
   }, [open]);
 
+  useEffect(() => {
+    const openFromSection = () => { trigger.current = document.activeElement instanceof HTMLButtonElement ? document.activeElement : null; setOpen(true); };
+    window.addEventListener("marketify:open", openFromSection);
+    return () => window.removeEventListener("marketify:open", openFromSection);
+  }, []);
+
   const show = (event: React.MouseEvent<HTMLButtonElement>) => { trigger.current = event.currentTarget; setOpen(true); };
   const dismiss = () => { setVisible(false); try { sessionStorage.setItem("marketify-banner-dismissed", "1"); } catch { /* optional storage */ } };
   const submit = async (event: FormEvent<HTMLFormElement>) => {
@@ -66,10 +71,10 @@ export default function Marketify() {
   };
 
   return <section className="marketify-wrap" aria-label="Marketify early access">
-    {visible ? <div className="marketify-banner"><div className="marketify-banner__icon" aria-hidden="true"><Brand markOnly /></div><div className="marketify-banner__copy"><span>AN ATHERVA PROJECT · IN DEVELOPMENT</span><h2>We're Building Marketify!</h2><p>An open-source AI marketing platform is coming. Help us decide what we should build next.</p></div><button type="button" className="marketify-banner__cta" onClick={show}>Shape Marketify <Icon name="arrow" size={15} /></button><button type="button" className="marketify-banner__dismiss" aria-label="Dismiss Marketify announcement" onClick={dismiss}><Icon name="close" size={19} /></button></div> : <div className="marketify-reopen"><button type="button" onClick={show}><Icon name="spark" size={15} /> Help shape Marketify <Icon name="arrow" size={14} /></button></div>}
+    {visible ? <div className="marketify-banner"><div className="marketify-banner__icon" aria-hidden="true"><img src="/images/marketify-logo.jpg" alt="" /></div><div className="marketify-banner__copy"><span>AN ATHERVA PROJECT · IN DEVELOPMENT</span><h2>We're Building Marketify!</h2><p>An open-source AI marketing platform is coming. Help us decide what we should build next.</p></div><button type="button" className="marketify-banner__cta" onClick={show}>Shape Marketify <Icon name="arrow" size={15} /></button><button type="button" className="marketify-banner__dismiss" aria-label="Dismiss Marketify announcement" onClick={dismiss}><Icon name="close" size={19} /></button></div> : <div className="marketify-reopen"><button type="button" onClick={show}><Icon name="spark" size={15} /> Help shape Marketify <Icon name="arrow" size={14} /></button></div>}
     {open && <dialog ref={dialog} className="marketify-modal" aria-labelledby="marketify-title" onCancel={(event) => { event.preventDefault(); setOpen(false); }} onClick={(event) => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) setOpen(false); }}>
       <button className="marketify-modal__close" type="button" aria-label="Close Marketify popup" onClick={() => setOpen(false)}><Icon name="close" size={19} /></button>
-      <div className="marketify-scroll"><div className="marketify-layout"><aside className="marketify-art"><div className="marketify-art__brand"><Brand markOnly /> <span>MARKETIFY <small>BY ATHERVA AUTOMATIONS</small></span></div><div className="marketify-art__visual"><img src="/images/marketify-reference.jpg" alt="" /></div><h2>Your Ideas. Our AI.<br /><em>Better Marketing.</em></h2><p>Marketify is an open-source multi-agent AI marketing platform. We're building tools that help businesses research, create, manage and optimize their digital marketing.</p><div className="marketify-art__footer"><span /> IN DEVELOPMENT <span className="marketify-art__dot">·</span> BUILT WITH COMMUNITY</div></aside>
+      <div className="marketify-scroll"><div className="marketify-layout"><aside className="marketify-art"><div className="marketify-art__brand"><img src="/images/marketify-logo.jpg" alt="" /> <span>MARKETIFY <small>BY ATHERVA AUTOMATIONS</small></span></div><div className="marketify-art__intro"><span>THE FUTURE OF MARKETING, TOGETHER</span><h2>Big ideas.<br /><em>Smarter marketing.</em></h2><p>Meet the open-source project imagining a more connected way to research, create and grow.</p></div><div className="marketify-art__visual" aria-hidden="true"><span>research</span><span>strategy</span><span>social media</span><span>content</span><span>campaigns</span><span>analytics</span></div><div className="marketify-art__footer"><span /> IN DEVELOPMENT <span className="marketify-art__dot">·</span> BUILT WITH COMMUNITY</div></aside>
       <div className="marketify-form-wrap">{state === "success" ? <div className="marketify-success" role="status"><span><Icon name="check" size={27} /></span><h2 id="marketify-title">Thank you for helping us build Marketify!</h2><p>Your ideas have been received. We're excited to build a better marketing automation platform with the community.</p><button type="button" className="marketify-submit" onClick={() => setOpen(false)}>Done <Icon name="arrow" size={15} /></button></div> : <><div className="marketify-form__heading"><span>EARLY ACCESS · FEATURE REQUEST</span><h2 id="marketify-title">Help Shape Marketify<span>.</span></h2><p>Tell us what you need. Your feedback will influence what we build next.</p></div>
         <form className="marketify-form" onSubmit={submit}>
           <div className="marketify-form__section"><span>01</span><strong>ABOUT YOU</strong><i /></div>
