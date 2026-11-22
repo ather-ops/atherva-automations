@@ -300,7 +300,7 @@ function MarketifySection() {
     <div className="marketify-story__inner">
       <div className="marketify-story__hero">
         <div><span className="marketify-story__eyebrow"><i /> OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Marketify<span>.</span><br />Marketing, working together.</h2><p>Marketify is Atherva Automations’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Marketify <Icon name="arrow" size={16} /></button></div>
-        <div className="marketify-story__mark"><img src="/images/marketify-logo.jpg" alt="Marketify M logo" /><span>MARKETIFY<br /><small>BY ATHERVA AUTOMATIONS</small></span></div>
+        <div className="marketify-story__mark"><img src="/images/marketify-blue-transparent.png" alt="Marketify M logo" /><span>MARKETIFY<br /><small>BY ATHERVA AUTOMATIONS</small></span></div>
       </div>
       <div className="marketify-story__intro"><span>THE IDEA</span><h3>Less busywork.<br />More room for big ideas.</h3><p>Share your brand, audience, goals and voice. Marketify is being designed to coordinate specialized agents around the repetitive work of digital marketing—with people reviewing and approving content before execution.</p></div>
       <div className="marketify-story__agents">{MARKETIFY_AGENTS.map(([number, title, text]) => <article key={number}><span>{number}</span><h4>{title}</h4><p>{text}</p></article>)}</div>
@@ -335,11 +335,22 @@ const ALERTI_FEATURES: {title: string; text: string; icon: IconName}[] = [
   { title: "Scheduled monitoring", text: "Run monitoring at configured intervals.", icon: "clock" },
 ];
 function AlertiSection() {
+  const dialog = useRef<HTMLDialogElement>(null);
   return <section className="alerti" id="alerti" aria-labelledby="alerti-title"><div className="g-container">
-    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><Link to="/contact" className="alerti__cta">Ask about Alerti <Icon name="arrow" size={15} /></Link></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
+    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><div className="alerti__actions"><button type="button" className="alerti__cta" onClick={() => dialog.current?.showModal()}>Explore Alerti <Icon name="arrow" size={15} /></button><Link to="/contact" className="alerti__contact">Ask about Alerti <Icon name="arrow" size={15} /></Link></div></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
     <div className="alerti__section-head"><div><span>THE VISION</span><h3>What Alerti aims to do.</h3></div><p>These capabilities are planned and in development; availability and a launch date have not been announced.</p></div>
     <div className="alerti__grid">{ALERTI_FEATURES.map((f,i) => <article className="alerti-feature" key={f.title}><div className="alerti-feature__top"><span><Icon name={f.icon} size={19} /></span><small>{String(i+1).padStart(2,"0")}</small></div><h4>{f.title}</h4><p>{f.text}</p></article>)}</div>
     <p className="alerti__note">Alerti Intelligence is the first step toward a broader ecosystem of intelligent business and competitive intelligence tools. It is not yet presented as a launched service.</p>
+    <dialog ref={dialog} className="alerti-popup" aria-labelledby="alerti-popup-title" onClick={(event) => { if (event.target !== event.currentTarget) return; const rect = event.currentTarget.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.current?.close(); }}>
+      <button type="button" className="alerti-popup__close" aria-label="Close Alerti popup" onClick={() => dialog.current?.close()}><Icon name="close" size={19} /></button>
+      <img src="/images/alerti-clock-transparent.png" alt="" className="alerti-popup__logo" />
+      <span className="alerti-popup__eyebrow">OUR FIRST PRODUCT · IN DEVELOPMENT</span>
+      <h2 id="alerti-popup-title">Meet Alerti Intelligence.</h2>
+      <p>Our first product is on its way. Alerti is being developed to help you monitor changes in publicly accessible Shopify product catalogs.</p>
+      <ul><li>Planned price, product and stock monitoring</li><li>Planned scheduled checks and concise summaries</li><li>Planned Telegram alerts</li></ul>
+      <p className="alerti-popup__note">Features are in development. Launch date and availability have not been announced.</p>
+      <Link to="/contact" className="alerti__cta" onClick={() => dialog.current?.close()}>Ask about Alerti <Icon name="arrow" size={15} /></Link>
+    </dialog>
   </div></section>;
 }
 const APPROACH = [["Discover", "Understand the problem and identify opportunities."], ["Design", "Plan a practical and scalable solution."], ["Build", "Develop intelligent systems and automation workflows."], ["Integrate", "Connect tools, platforms, APIs and business processes."], ["Test & Validate", "Evaluate reliability, performance and real-world usefulness."], ["Improve", "Maintain, refine and evolve the solution."]];
