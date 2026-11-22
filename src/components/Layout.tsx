@@ -220,6 +220,7 @@ export default function Layout() {
         </header>
 
         <Marketify />
+        <AlertiAnnouncement />
 
         <main id="main" tabIndex={-1}>
           <Outlet context={{ openAlyxa }} />
@@ -343,4 +344,17 @@ export function StatusPill({ status }: { status: "live" | "soon" }) {
       {status === "live" ? "Available now" : "Coming soon"}
     </span>
   );
+}
+
+
+function AlertiAnnouncement() {
+  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("alerti-announcement-dismissed") !== "1"; } catch { return true; } });
+  if (!visible) return null;
+  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("alerti-announcement-dismissed", "1"); } catch { /* optional storage */ } };
+  return <aside className="alerti-announcement" aria-label="Alerti Intelligence announcement">
+    <img src="/images/alerti-clock-transparent.png" alt="" />
+    <div className="alerti-announcement__copy"><span>OUR FIRST PRODUCT IS COMING</span><strong>Meet Alerti Intelligence</strong><p>Our Shopify catalog monitoring product is in development.</p></div>
+    <Link to="/#alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
+    <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Alerti announcement"><Icon name="close" size={18} /></button>
+  </aside>;
 }
