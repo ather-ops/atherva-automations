@@ -709,3 +709,71 @@
 .g-capabilities { padding-bottom: 32px; }
 .g-demos { padding-top: 32px; }
 @media (max-width: 700px) { .demo-card__cover { min-height: 200px; }.demo-card__cover img, .demo-card__cover--isolated img { height: 200px; }.capabilities-dots { height: 95px; }.g-demos { padding-top: 20px; } }
+/* Reference-inspired service cards with illustration, copy and clear links. */
+.g-capabilities { background-color: #eef5ff; background-image: radial-gradient(circle, #8bb5e85c 1.2px, transparent 1.6px); background-size: 13px 13px; }
+.g-capabilities__grid { gap: 20px; }
+.capability-link { display: grid; grid-template-columns: minmax(0,1fr) 43%; align-items: stretch; gap: 0; min-height: 235px; padding: 0; overflow: hidden; border-radius: 22px; border: 1px solid #dde7f3; background: #fff; }
+.capability-link__copy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 26px 0 24px 26px; text-align: left; }
+.capability-link__status, .capability-link h2, .capability-link p { width: 100%; text-align: left; overflow-wrap: break-word; }
+.capability-link__status { color: #597497; font-size: 9px; font-style: normal; letter-spacing: .08em; }
+.capability-link h2 { color: #17283e; font-size: clamp(19px,2vw,24px); line-height: 1.17; letter-spacing: -.045em; }
+.capability-link p { max-width: none; margin-top: 10px; color: #4f637b; font-size: 11px; line-height: 1.65; }
+.capability-link__more { position: static; display: inline-flex; align-items: center; justify-content: flex-start; gap: 9px; margin-top: auto; padding-top: 16px; color: #174d91; text-transform: uppercase; font-size: 10px; font-weight: 800; letter-spacing: .02em; }
+.capability-link__arrow { display: grid; place-items: center; width: 28px; height: 28px; flex: 0 0 28px; border-radius: 50%; color: #fff; background: #183962; }
+.capability-link__art { position: relative; display: grid; place-items: center; min-width: 0; overflow: hidden; padding: 14px; }
+.capability-link__art img { display: block; width: 100%; height: 185px; object-fit: contain; mix-blend-mode: multiply; filter: drop-shadow(0 10px 10px #28508629); transition: transform .3s ease; }
+.capability-link:hover .capability-link__art img { transform: scale(1.05) rotate(-2deg); }
+.capability-link--1 { background: #e7f2ff; }.capability-link--3 { background: #e9f0ff; }
+.capability-link::after { border-radius: inherit; }
+/* Keep the full mountain visible rather than cropping its peaks. */
+.g-hero__copy { padding-bottom: clamp(340px, 55vw, 740px); }
+.g-hero__visual { width: 100%; height: auto; aspect-ratio: 1568 / 882; inset: auto 0 0; }
+.g-hero__visual > img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+.hero-line { display: block; }
+@keyframes hero-type-on { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+.hero-line--first { animation: hero-type-on 1.25s steps(24,end) .2s both; }
+.hero-line--second { animation: hero-type-on 1.5s steps(30,end) 1.45s both; }
+@media (max-width: 700px) { .g-hero__copy { padding-bottom: max(210px, 55vw); }.g-hero__visual { height: auto; aspect-ratio: 1568 / 882; }.g-hero__visual > img { object-fit: contain; object-position: center bottom; }.capability-link { grid-template-columns: minmax(0,1fr) 40%; min-height: 215px; }.capability-link__copy { padding: 22px 0 22px 20px; }.capability-link__art { padding: 8px; }.capability-link__art img { height: 155px; }.capability-link h2 { font-size: 19px; } }
+@media (max-width: 360px) { .capability-link { grid-template-columns: minmax(0,1fr) 35%; }.capability-link__art img { height: 125px; } }
+@media (prefers-reduced-motion: reduce) { .hero-line--first, .hero-line--second { animation: none; }.capability-link__art img { transition: none; } }
+/* Four distinct, dimensional service cards with transparent illustrations. */
+.capability-link { min-height: 280px; grid-template-columns: minmax(0,1fr) 43%; border-color: transparent; box-shadow: inset 0 1px 0 #ffffffc9, 0 14px 30px #1c41621b; }
+.capability-link__copy { padding: 28px 0 26px 28px; }
+.capability-link h2 { font-size: clamp(23px, 2.25vw, 30px); line-height: 1.12; letter-spacing: -.055em; text-shadow: 0 2px 0 #ffffff8c, 0 4px 8px #203f6014; }
+.capability-link p { font-size: 12px; line-height: 1.65; }
+.capability-link__art { padding: 5px; }
+.capability-link__art img { height: 235px; mix-blend-mode: normal; filter: drop-shadow(0 15px 13px #0b234844); }
+.capability-link--0 { background: linear-gradient(145deg, #f5f9ff, #d6eaff); }
+.capability-link--1 { background: linear-gradient(135deg, #087e8b, #035e77 65%, #0c405d); }
+.capability-link--2 { background: linear-gradient(145deg, #fbf5ff, #e6d6f7); }
+.capability-link--3 { background: linear-gradient(135deg, #132d55, #0b1a36 67%, #1b3f6b); }
+.capability-link--1 h2, .capability-link--3 h2 { color: #fff; text-shadow: 0 2px 2px #001b3790, 0 5px 15px #00172e6b; }
+.capability-link--1 p, .capability-link--3 p { color: #e1eff9; }
+.capability-link--1 .capability-link__status, .capability-link--3 .capability-link__status { color: #c4e7f8; }
+.capability-link--1 .capability-link__more, .capability-link--3 .capability-link__more { color: #fff; }
+.capability-link--1 .capability-link__arrow, .capability-link--3 .capability-link__arrow { color: #143a5b; background: #fff; }
+@media (max-width: 700px) { .capability-link { min-height: 240px; }.capability-link__copy { padding: 24px 0 24px 21px; }.capability-link h2 { font-size: clamp(21px, 5.5vw, 26px); }.capability-link__art img { height: 185px; } }
+@media (max-width: 360px) { .capability-link__art img { height: 145px; }.capability-link h2 { font-size: 21px; } }
+/* A coordinated orange, yellow, blue and lavender palette across card groups. */
+.capability-link--0 { background: linear-gradient(140deg,#f4f9ff,#cfe5ff); }
+.capability-link--1 { background: linear-gradient(135deg,#ffca88,#f7a35f 62%,#ed905c); }
+.capability-link--2 { background: linear-gradient(140deg,#fff7c9,#f7e78a 75%,#efd77a); }
+.capability-link--3 { background: linear-gradient(135deg,#234b8c,#142c5e 68%,#0f2043); }
+.capability-link--1 h2, .capability-link--2 h2 { color: #203047; text-shadow: 0 2px 0 #ffffff6b, 0 4px 9px #6443221c; }
+.capability-link--1 p, .capability-link--2 p { color: #35445a; }
+.capability-link--1 .capability-link__status, .capability-link--2 .capability-link__status { color: #4a5464; }
+.capability-link--1 .capability-link__more, .capability-link--2 .capability-link__more { color: #17324d; }
+.capability-link--1 .capability-link__arrow, .capability-link--2 .capability-link__arrow { color: #fff; background: #213d5b; }
+/* Subtle tints keep smaller cards readable and their content the focus. */
+.g-demos__grid > :nth-child(4n + 1) .demo-card, .g-trust__grid > :nth-child(4n + 1) .g-trust__card, .pg-service-grid > :nth-child(4n + 1) .pg-service-card, .pg-card-row > .pg-mini-card:nth-child(4n + 1), .project-work-grid > .pg-mini-card:nth-child(4n + 1), .alerti__grid > :nth-child(4n + 1), .execution__grid > :nth-child(4n + 1), .marketify-story__agents > :nth-child(4n + 1), .product-roadmap > :nth-child(4n + 1) { background: #e9f3ff; border-color: #c5dbf5; }
+.g-demos__grid > :nth-child(4n + 2) .demo-card, .g-trust__grid > :nth-child(4n + 2) .g-trust__card, .pg-service-grid > :nth-child(4n + 2) .pg-service-card, .pg-card-row > .pg-mini-card:nth-child(4n + 2), .project-work-grid > .pg-mini-card:nth-child(4n + 2), .alerti__grid > :nth-child(4n + 2), .execution__grid > :nth-child(4n + 2), .marketify-story__agents > :nth-child(4n + 2), .product-roadmap > :nth-child(4n + 2) { background: #fff1e4; border-color: #f2d2b8; }
+.g-demos__grid > :nth-child(4n + 3) .demo-card, .g-trust__grid > :nth-child(4n + 3) .g-trust__card, .pg-service-grid > :nth-child(4n + 3) .pg-service-card, .pg-card-row > .pg-mini-card:nth-child(4n + 3), .project-work-grid > .pg-mini-card:nth-child(4n + 3), .alerti__grid > :nth-child(4n + 3), .execution__grid > :nth-child(4n + 3), .marketify-story__agents > :nth-child(4n + 3), .product-roadmap > :nth-child(4n + 3) { background: #fff8d9; border-color: #eadca5; }
+.g-demos__grid > :nth-child(4n) .demo-card, .g-trust__grid > :nth-child(4n) .g-trust__card, .pg-service-grid > :nth-child(4n) .pg-service-card, .pg-card-row > .pg-mini-card:nth-child(4n), .project-work-grid > .pg-mini-card:nth-child(4n), .alerti__grid > :nth-child(4n), .execution__grid > :nth-child(4n), .marketify-story__agents > :nth-child(4n), .product-roadmap > :nth-child(4n) { background: #f3edff; border-color: #dfd2f0; }
+:is(.g-trust__card, .pg-service-card, .pg-mini-card, .alerti-feature, .approach-step, .marketify-story__agents article, .product-roadmap article) p { color: #465a70; }
+/* Keep the homepage cards after the services section white. */
+.g-demos__grid > .reveal .demo-card,
+.alerti__grid > .alerti-feature,
+.marketify-story__agents > article,
+.execution__grid > .approach-step,
+.g-trust__grid > .reveal .g-trust__card { background: #fff; border-color: #dfe9f5; }
+.marketify-story__agents > article:nth-child(n) { background: #fff; border-color: #dfe9f5; }

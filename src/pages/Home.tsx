@@ -178,7 +178,7 @@ export default function Home() {
       <div className="g-container g-hero__inner">
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
-          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Beyond <em>Automation.</em><br />Into <em>Intelligent</em> Execution.</h1>
+          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span><span className="hero-line hero-line--first">Beyond <em>Automation.</em></span><span className="hero-line hero-line--second">Into <em>Intelligent</em> Execution.</span></h1>
           <p>We build AI agents, intelligent automation systems and connected digital solutions that help businesses, startups and individuals simplify complex processes and get more done.</p>
           <div className="hero-ask"><span>Have a question? Ask Alyxa.</span><button type="button" onClick={openAlyxa} aria-label="Open Alyxa assistant"><Icon name="arrow" size={17} /></button></div><div className="g-hero__actions"><button className="button button-primary" type="button" onClick={() => document.getElementById("trial")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Start 3-7 day free trial <Icon name="arrow" size={14} /></button><button className="button button-outline" type="button" onClick={() => selectProject(PROJECT_DEMOS[0].id)}><Icon name="download" size={15} />Download project demos</button></div>
           <div className="g-hero__project-links" aria-label="Choose a project presentation">{PROJECT_DEMOS.map((project) => <button type="button" key={project.id} onClick={() => selectProject(project.id)}>{project.title}<span>PPTX</span></button>)}</div>
@@ -189,7 +189,7 @@ export default function Home() {
     <section className="g-capabilities" id="capabilities" aria-label="Our services and capabilities">
       <div className="g-container">
         <div className="g-capabilities__heading"><p>What we build. Intelligence that gets to work.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
-        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><div className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><span className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></span></div></Reveal>)}</div>
+        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><article className={`capability-link capability-link--${index}`}><div className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more"><span className="capability-link__arrow"><Icon name="arrowUp" size={14} /></span>Learn more</Link></div><div className="capability-link__art" aria-hidden="true"><img src={["/images/service-agents-isolated.png", "/images/service-automation-isolated.png", "/images/service-assistant-isolated.png", "/images/service-data-isolated.png"][index]} alt="" loading="lazy" /></div></article></Reveal>)}</div>
       </div>
     </section>
 
