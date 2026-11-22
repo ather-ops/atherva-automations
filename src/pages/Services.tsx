@@ -123,7 +123,7 @@ export function ServiceDetail() {
       </Band>
 
       <Band tone="raised" title="What you receive" lead="Concrete deliverables, agreed before the engagement starts.">
-        <div className="pg-deliverables">
+        <div className="pg-deliverables pg-deliverables--service">
           {service.deliverables.map((item, i) => (
             <article key={item.title}>
               <span className="pg-deliverables__n">{String(i + 1).padStart(2, "0")}</span>

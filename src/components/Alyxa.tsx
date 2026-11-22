@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "./Icon";
+import AlyxaOrb from "./AlyxaOrb";
 import { getAlyxaAnswer, type AlyxaAnswer } from "../lib/alyxaKnowledge";
 
 type Message = AlyxaAnswer & { id: number; from: "alyxa" | "you" };
@@ -76,7 +77,7 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
         </button>
       )}
       {open && <section id="alyxa-panel" className={`alyxa-panel ${typing || answering ? "alyxa-panel--answering" : ""}`} role="dialog" aria-modal="false" aria-label="Chat with Alyxa">
-        <header className="alyxa-header"><span className="alyxa-avatar"><img src="/images/alyxa-orb-transparent.png" alt="" /></span><div><strong>Alyxa</strong><span>{typing ? "Preparing your answer…" : "Atherva website guide · ready"}</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
+        <header className="alyxa-header"><span className="alyxa-avatar"><AlyxaOrb active={typing || answering} /></span><div><strong>Alyxa</strong><span>{typing ? "Preparing your answer…" : "Atherva website guide · ready"}</span></div><button className="icon-button" type="button" onClick={onClose} aria-label="Close Alyxa"><Icon name="close" size={19} /></button></header>
         <div className="alyxa-disclosure"><span /> Local guide · answers from published information</div>
         <div ref={feed} className="alyxa-feed" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Alyxa">
           {messages.map((message) => <div key={message.id} className={`alyxa-message alyxa-message--${message.from} ${answering && message.from === "alyxa" && message.id === messages[messages.length - 1]?.id ? "alyxa-message--fresh" : ""}`}><span className="sr-only">{message.from === "you" ? "You" : "Alyxa"}: </span><span className="alyxa-message__text">{message.text}</span>{message.link && <Link className="alyxa-citation" to={message.link.to} onClick={onClose}>{message.link.label}<Icon name="arrowUp" size={12} /></Link>}</div>)}
