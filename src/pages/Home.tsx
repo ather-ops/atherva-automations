@@ -9,7 +9,6 @@ import { BLUEPRINTS } from "../lib/insights";
 import { PROJECT_DEMOS } from "../lib/projectDemos";
 import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
-import cloudsArt from "../../public/images/cloudscape.svg";
 import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake } from "simple-icons";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
@@ -175,11 +174,11 @@ export default function Home() {
 
   return <>
     <section className="g-hero" aria-labelledby="g-hero-title">
-      <div className="g-hero__visual" aria-hidden="true"><img src="/images/intelligent-orb.png" width="1024" height="1024" fetchPriority="high" alt="" /></div>
+      <div className="g-hero__visual" aria-hidden="true"><img src="/images/hero-mountain.png" width="1568" height="882" fetchPriority="high" alt="" /></div>
       <div className="g-container g-hero__inner">
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
-          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Beyond Automation.<br />Into Intelligent Execution.</h1>
+          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Beyond <em>Automation.</em><br />Into <em>Intelligent</em> Execution.</h1>
           <p>We build AI agents, intelligent automation systems and connected digital solutions that help businesses, startups and individuals simplify complex processes and get more done.</p>
           <div className="hero-ask"><span>Have a question? Ask Alyxa.</span><button type="button" onClick={openAlyxa} aria-label="Open Alyxa assistant"><Icon name="arrow" size={17} /></button></div><div className="g-hero__actions"><button className="button button-primary" type="button" onClick={() => document.getElementById("trial")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Start 3-7 day free trial <Icon name="arrow" size={14} /></button><button className="button button-outline" type="button" onClick={() => selectProject(PROJECT_DEMOS[0].id)}><Icon name="download" size={15} />Download project demos</button></div>
           <div className="g-hero__project-links" aria-label="Choose a project presentation">{PROJECT_DEMOS.map((project) => <button type="button" key={project.id} onClick={() => selectProject(project.id)}>{project.title}<span>PPTX</span></button>)}</div>
@@ -192,8 +191,9 @@ export default function Home() {
         <div className="g-capabilities__heading"><p>What we build. Intelligence that gets to work.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
         <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><div className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><span className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></span></div></Reveal>)}</div>
       </div>
-      <div className="g-clouds" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
     </section>
+
+    <div className="capabilities-dots" aria-hidden="true" />
 
     <section className="g-demos" id="demos" aria-label="Project presentations by the Atherva Automations team">
       <div className="g-container">
@@ -212,7 +212,7 @@ export default function Home() {
             return (
               <Reveal key={demo.url} delay={(i % 2) * 80}>
                 <a className="demo-card" href={demo.url} target="_blank" rel="noopener noreferrer">
-                  <div className={`demo-card__cover ${i < 3 ? "demo-card__cover--isolated" : ""}`} aria-hidden="true"><img src={["/images/demo-covers/ai-isolated.png", "/images/demo-covers/portfolio-isolated.png", "/images/demo-covers/analytics-isolated.png", "/images/demo-covers/management.jpg"][i]} alt="" loading="lazy" /><span>ATHERVA · ILLUSTRATIVE COVER</span></div><div className="demo-card__top">
+                  <div className={`demo-card__cover ${i < 4 ? "demo-card__cover--isolated" : ""}`} aria-hidden="true"><img src={["/images/demo-covers/ai-isolated.png", "/images/demo-covers/portfolio-isolated.png", "/images/demo-covers/analytics-isolated.png", "/images/demo-covers/management-isolated.png"][i]} alt="" width="240" height="230" onError={(event) => { const image = event.currentTarget; image.onerror = null; image.src = ["/images/demo-covers/ai-robot.jpg", "/images/demo-covers/portfolio.jpg", "/images/demo-covers/analytics.jpg", "/images/demo-covers/management.jpg"][i]; }} /><span>ATHERVA · ILLUSTRATIVE COVER</span></div><div className="demo-card__top">
                     <span className="demo-card__icon"><Glyph className="h-5 w-5" /></span>
                     <span className="demo-card__tag">{demo.tag}</span>
                   </div>
@@ -274,7 +274,6 @@ export default function Home() {
     <Faq />
 
     <section className="g-final">
-      <div className="g-final__sky" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
       <div className="g-final__inner"><h2>Let’s build<br />something intelligent.</h2><p>Bring us the problem. Together, we’ll explore what’s possible.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
     </section>
     {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeDownload} />}
