@@ -212,7 +212,7 @@ export default function Home() {
             return (
               <Reveal key={demo.url} delay={(i % 2) * 80}>
                 <a className="demo-card" href={demo.url} target="_blank" rel="noopener noreferrer">
-                  <div className="demo-card__cover" aria-hidden="true"><img src={["/images/demo-covers/ai-robot.jpg", "/images/demo-covers/portfolio.jpg", "/images/demo-covers/analytics.jpg", "/images/demo-covers/management.jpg"][i]} alt="" loading="lazy" /><span>ILLUSTRATIVE COVER</span></div><div className="demo-card__top">
+                  <div className={`demo-card__cover ${i < 3 ? "demo-card__cover--isolated" : ""}`} aria-hidden="true"><img src={["/images/demo-covers/ai-isolated.png", "/images/demo-covers/portfolio-isolated.png", "/images/demo-covers/analytics-isolated.png", "/images/demo-covers/management.jpg"][i]} alt="" loading="lazy" /><span>ATHERVA · ILLUSTRATIVE COVER</span></div><div className="demo-card__top">
                     <span className="demo-card__icon"><Glyph className="h-5 w-5" /></span>
                     <span className="demo-card__tag">{demo.tag}</span>
                   </div>
