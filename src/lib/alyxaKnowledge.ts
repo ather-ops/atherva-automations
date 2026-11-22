@@ -82,12 +82,12 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
     let text = "Alerti Intelligence is Atherva's first product, in development. It aims to monitor changes in publicly accessible Shopify product catalogs, including price changes, new products and stock availability, with scheduled checks, summaries and Telegram alerts. It is not yet launched.";
     if (/price|cost|launch|when|available|ready|access/.test(q)) text = "Alerti Intelligence is in development. A launch date, pricing and feature availability have not been announced. Contact the team to ask about the project.";
     else if (/how|feature|what|track|monitor|telegram/.test(q)) text = "Alerti aims to monitor public Shopify product catalogs for price changes, new products and stock changes. Planned workflows include scheduled monitoring, concise change summaries and Telegram notifications. These are planned capabilities, not a live-service guarantee.";
-    return { text, link: { label: "Explore Alerti Intelligence", to: "/#alerti" } };
+    return { text, link: { label: "Explore Alerti Intelligence", to: "/alerti" } };
   }
 
   // Marketify is a project in development, not the existing live services.
   if (/marketify/.test(q)) {
-    let text = "Marketify is Atherva Automations' open-source multi-agent AI marketing project, currently in development. Its vision is to coordinate research, strategy, content, campaigns and analytics in one workflow. These are planned capabilities, not a live product guarantee.";
+    let text = "Marketify is Atherva Automations' multi-agent AI marketing project, currently in development and intended to be open source. A public repository has not yet been announced. Its vision is to coordinate research, strategy, content, campaigns and analytics in one workflow. These are planned capabilities, not a live product guarantee.";
     if (/agent|workflow|how.*work|orchestrat/.test(q)) text = "Marketify's planned Marketing Manager coordinates research, strategy, content, social media, email, campaign management and analytics agents. A person would review and approve content before execution; workflows and integrations are still in development.";
     else if (/social|instagram|linkedin|facebook|publish|schedul/.test(q)) text = "Marketify aims to schedule and publish approved social content and retrieve available metrics. Instagram, LinkedIn and Facebook are potential targets, but actual support depends on platform API permissions and developer approval. It is still in development.";
     else if (/email|newsletter|spam|lead|crm|sales/.test(q)) text = "Marketify is intended for digital marketing, including planned newsletters to opted-in audiences. It is not intended as a CRM, lead-finding platform, sales pipeline or unrestricted mass-email sender. Publishing requires approval and supported integrations.";
@@ -95,7 +95,7 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
     else if (/dashboard|feature|capabilit/.test(q)) text = "The envisioned Marketify dashboard includes an overview, AI marketing manager, research and strategy centers, content studio, social and email tools, campaigns, analytics, agent control and brand settings. These capabilities are planned and in development.";
     else if (/available|launch|price|cost|when|access|ready/.test(q)) text = "Marketify is in development; a launch date, pricing and full feature availability have not been announced. You can use the feature request form to help shape what gets built.";
     else if (/what|problem|benefit|different/.test(q)) text = "Marketify aims to reduce repetitive marketing work by coordinating specialized agents across research, strategy, content, campaigns and analysis. Its goal is a modular open-source alternative with shared context and transparent workflows, not a claim that other tools lack these features. It is in development.";
-    return { text, link: { label: "Explore Marketify", to: "/#marketify" } };
+    return { text, link: { label: "Explore Marketify", to: "/marketify" } };
   }
 
   if (/delivery format|deliverable format|which formats|what format/.test(q)) {

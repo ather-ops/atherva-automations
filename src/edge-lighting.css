@@ -615,3 +615,36 @@
 :is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link, .footer-news__form .button):focus-visible { outline: 2px solid #1752b8; outline-offset: 4px; }
 :is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link):disabled { opacity: .6; cursor: not-allowed; box-shadow: inset 0 1px 2px #fff8; }
 @media (prefers-reduced-motion: reduce) { :is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link) { transition: none; } }
+/* Navigation, focus, and launch-readiness refinements. */
+.site-frame { overflow: clip; }
+.masthead { position: sticky; top: 0; z-index: 40; margin-top: 0; background: #ffffffeb; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+#how-it-works, #trust, #questions { scroll-margin-top: 105px; }
+:where(a,button,input,select,textarea,summary):focus-visible { outline: 3px solid #1756bd; outline-offset: 3px; }
+/* No edge-light treatment on action buttons. */
+:is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link, .footer-news__form .button):is(:hover,:focus-visible,:active) { box-shadow: inset 0 2px 3px #e4f5ffb8, inset 0 -3px 5px #002a6d88, 0 5px 12px #174d9b3b; }
+.g-faq__item summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 15px; padding: 19px 4px; color: #17365e; font-size: 15px; font-weight: 700; cursor: pointer; }
+.g-faq__item summary::-webkit-details-marker { display: none; }.g-faq__item summary svg { flex-shrink: 0; transition: transform .2s; }.g-faq__item[open] summary svg { transform: rotate(90deg); }
+.alyxa-local-note { padding: 6px 16px 0; font-size: 10px; line-height: 1.5; color: #4a607b; }
+.back-to-top { position: fixed; left: 18px; bottom: 18px; z-index: 35; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #c9d8ee; border-radius: 50%; color: #173f7e; background: #fff; box-shadow: 0 5px 18px #1b3e742c; }
+.product-detail-link { display: inline-flex; align-items: center; gap: 6px; margin: 20px 8px; color: #285ca0; font-size: 13px; font-weight: 700; }
+.product-roadmap { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; }.product-roadmap article { padding: 25px; border: 1px solid #dce7f5; border-radius: 20px; background: #f8fbff; }.product-roadmap span { color: #426ea5; font-size: 11px; font-weight: 800; }.product-roadmap h3 { margin-top: 15px; font-size: 18px; color: #14345d; }.product-roadmap p, .product-note { margin-top: 10px; font-size: 13px; line-height: 1.8; color: #536b87; }.product-note a { color: #154d9c; text-decoration: underline; }
+/* Horizontal image-and-copy presentation cards, inspired by the supplied reference. */
+.demo-card { display: grid; grid-template-columns: 42% minmax(0,1fr); grid-template-rows: auto auto 1fr auto; min-height: 225px; padding: 0; background: #f5f8ff; border-radius: 24px; }
+.demo-card__cover { grid-column: 1; grid-row: 1 / 5; height: 100%; min-height: 225px; border-radius: 23px 0 0 23px; }.demo-card__cover img { object-fit: cover; }.demo-card__cover span { font-size: 8px; }
+.demo-card__top { grid-column: 2; grid-row: 1; margin: 20px 20px 0; }.demo-card h3 { grid-column: 2; grid-row: 2; margin: 14px 20px 0; }.demo-card p { grid-column: 2; grid-row: 3; margin: 8px 20px; }.demo-card__foot { grid-column: 2; grid-row: 4; margin: 0 20px 18px; padding-top: 12px; flex-wrap: wrap; }
+@media (max-width: 1100px) { .masthead .desktop-nav { display: none; }.masthead .mobile-menu-button { display: inline-flex !important; }.masthead .mobile-nav { left: 0; right: 0; } }
+@media (max-width: 700px) { .masthead { width: calc(100% - 24px); padding: 8px 10px; }.masthead .brand-link { padding: 7px 5px; }.masthead .brand-link .brand { font-size: 16px; }.masthead-actions { gap: 2px; }.masthead .masthead-assistant { padding-inline: 7px; }.masthead .nav-cta { display: none; }.product-roadmap { grid-template-columns: 1fr; }.demo-card { grid-template-columns: 40% minmax(0,1fr); min-height: 200px; }.demo-card__cover { min-height: 200px; }.demo-card__top { margin: 16px 14px 0; }.demo-card h3 { margin: 12px 14px 0; }.demo-card p { margin: 8px 14px; }.demo-card__foot { margin: 0 14px 15px; }.demo-card__tag { font-size: 7px; } }
+@media (prefers-reduced-motion: reduce) { .g-faq__item summary svg { transition: none; } }
+/* Sticky navigation: translucent liquid glass, with flat individual links. */
+.masthead {
+  background: linear-gradient(120deg, rgba(255,255,255,.68), rgba(232,242,255,.48) 52%, rgba(242,235,255,.54));
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(30,68,112,.12), inset 0 1px 2px rgba(255,255,255,.9), inset 0 -1px 2px rgba(137,171,210,.15);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+}
+.masthead::before { display: block; opacity: .28; }
+@media (max-width: 700px) { .masthead { border-radius: 18px; } }
+/* No white rim around the liquid navigation bar. */
+.masthead { border-color: transparent; box-shadow: 0 8px 30px rgba(30,68,112,.12); }
