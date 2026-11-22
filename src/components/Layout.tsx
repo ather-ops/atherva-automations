@@ -109,7 +109,7 @@ export default function Layout() {
 
   // Touch users get a short-lived glow even on non-link cards, without changing navigation.
   useEffect(() => {
-    const selector = ".capability-link, .demo-card, .featured-project, .pg-service-card, .pg-mini-card, .pg-tier, .pg-spec, .pg-role, .pg-deliverables > article, .g-trust__card, .g-trust__stat, .g-channel, .g-trial__form, .marketify-story__agents > article";
+    const selector = ".capability-link, .demo-card, .featured-project, .pg-service-card, .pg-mini-card, .pg-tier, .pg-spec, .pg-role, .pg-deliverables > article, .g-trust__card, .g-trust__stat, .g-channel, .g-trial__form, .marketify-story__agents > article, .alerti-feature, .approach-step";
     let active: Element | null = null;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     const onPointerDown = (event: PointerEvent) => {
