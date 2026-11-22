@@ -8,6 +8,10 @@ import { COMPANY, SERVICES } from "../lib/site";
 
 const PRIMARY = [
   { label: "Services", to: "/services" },
+  { label: "Alerti", to: "/alerti" },
+  { label: "Marketify", to: "/marketify" },
+  { label: "Process", to: "/#how-it-works" },
+  { label: "Trust", to: "/#trust" },
   { label: "Demo", to: "/platform" },
   { label: "Solutions", to: "/work" },
   { label: "Insights", to: "/insights" },
@@ -15,6 +19,7 @@ const PRIMARY = [
 ];
 
 const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
+  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Marketify", to: "/marketify" }] },
   {
     title: "Services",
     links: [
@@ -53,18 +58,19 @@ const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
 ];
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     const root = document.documentElement;
     const behavior = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
-    window.scrollTo({ top: 0, behavior: "auto" });
+    if (!hash) window.scrollTo({ top: 0, behavior: "auto" });
+    else requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" }));
     root.style.scrollBehavior = behavior;
     const service = SERVICES.find((item) => pathname === `/services/${item.slug}`);
     const section = pathname.split("/").filter(Boolean)[0];
     const label = service?.name ?? (section ? section.charAt(0).toUpperCase() + section.slice(1) : "Less guesswork. More possibility.");
     document.title = `Atherva Automations | ${label}`;
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 }
 
@@ -78,7 +84,7 @@ export default function Layout() {
   const [alyxaOpen, setAlyxaOpen] = useState(false);
   const [newsEmail, setNewsEmail] = useState("");
   const [newsDone, setNewsDone] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -89,7 +95,7 @@ export default function Layout() {
   useEffect(() => {
     setMenuOpen(false);
     setServicesOpen(false);
-  }, [pathname]);
+  }, [pathname, hash]);
 
   useEffect(() => {
     if (!menuOpen && !servicesOpen) return;
@@ -173,7 +179,7 @@ export default function Layout() {
               )}
             </div>
             {PRIMARY.slice(1).map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => (isActive ? "is-active" : "")}>
+              <NavLink key={item.to} to={item.to} className={({ isActive }) => (item.to.includes("#") ? pathname === "/" && hash === item.to.slice(1) : isActive) ? "is-active" : ""}>
                 {item.label}
               </NavLink>
             ))}
@@ -262,6 +268,7 @@ export default function Layout() {
           </div>
         </footer>
       </div>
+      <BackToTop />
       <Alyxa open={alyxaOpen} onOpen={openAlyxa} onClose={closeAlyxa} onContact={contactTeam} />
     </>
   );
@@ -349,7 +356,14 @@ function AlertiAnnouncement() {
   return <aside className="alerti-announcement" aria-label="Alerti Intelligence announcement">
     <img src="/images/alerti-clock-transparent.png" alt="" />
     <div className="alerti-announcement__copy"><span>OUR FIRST PRODUCT IS COMING</span><strong>Meet Alerti Intelligence</strong><p>Our Shopify catalog monitoring product is in development.</p></div>
-    <Link to="/#alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
+    <Link to="/alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
     <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Alerti announcement"><Icon name="close" size={18} /></button>
   </aside>;
+}
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const update = () => setVisible(window.scrollY > 600); update(); window.addEventListener("scroll", update, { passive: true }); return () => window.removeEventListener("scroll", update); }, []);
+  if (!visible) return null;
+  return <button className="back-to-top" type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><Icon name="arrowUp" size={18} /></button>;
 }

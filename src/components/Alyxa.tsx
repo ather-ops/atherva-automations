@@ -85,6 +85,7 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
         </div>
         <div className="alyxa-suggest-label">EXPLORE A TOPIC</div><div className="alyxa-questions" aria-label="Suggested questions">{["What is Alerti?", "Alerti features", "What is Marketify?", "Project downloads"].map((question) => <button type="button" disabled={typing} key={question} onClick={() => send(question)}>{question}</button>)}</div>
         <form className="alyxa-composer" onSubmit={submit}><input ref={composer} aria-label="Your message to Alyxa" maxLength={1000} value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask anything about Atherva..." autoComplete="off" /><button type="submit" disabled={typing || !input.trim()} aria-label="Send message"><Icon name="send" size={18} /></button></form>
+        <p className="alyxa-local-note">Alyxa uses a fixed local knowledge base and cannot access your accounts. Please do not share sensitive data.</p>
         <button className="alyxa-handoff" type="button" onClick={onContact}>Talk to the team <Icon name="arrowUp" size={12} /></button>
       </section>}
     </>

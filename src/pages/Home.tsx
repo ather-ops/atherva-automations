@@ -50,25 +50,21 @@ function QuestionDemo() {
       <button type="submit" disabled={working} aria-label="Show a sample analysis approach"><Icon name={working ? "clock" : "arrow"} size={18} /></button>
     </form>
     <div className="question-demo__suggestions">{["Sales growth", "Repeat customers"].map((item) => <button key={item} type="button" disabled={working} onClick={() => { setQuestion(item); setResult(""); }}><Icon name={item === "Sales growth" ? "chart" : "users"} size={12} />{item}</button>)}</div>
-    <div className="question-demo__result" role="status">{result ? <><p>{result}</p><span>Illustrative approach, not an analysis of your data.</span></> : <span>Try the demo. No business data is uploaded.</span>}</div>
+    <div className="question-demo__result" role="status">{result ? <><p>{result}</p><span>Illustrative approach, not an analysis of your data.</span></> : <span>Illustrative preview with preset answers. No business data is uploaded.</span>}</div>
   </div>;
 }
 
 function Faq() {
-  const [open, setOpen] = useState<number | null>(null);
   return <section className="g-faq g-container" id="questions">
     <div className="g-faq__intro"><h2>Frequently asked<br />questions</h2><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
-    <div className="g-faq__list">{SITE_FAQS.slice(0, 8).map((faq, index) => <div className={`g-faq__item ${open === index ? "is-open" : ""}`} key={faq.q}>
-      <h3><button type="button" aria-expanded={open === index} aria-controls={`home-faq-${index}`} onClick={() => setOpen(open === index ? null : index)}>{faq.q}<Icon name="chevron" size={16} /></button></h3>
-      <div id={`home-faq-${index}`} className="g-faq__answer" hidden={open !== index}><p>{faq.a}</p></div>
-    </div>)}</div>
+    <div className="g-faq__list">{SITE_FAQS.slice(0, 8).map((faq) => <details className="g-faq__item" key={faq.q}><summary>{faq.q}<Icon name="chevron" size={16} /></summary><div className="g-faq__answer"><p>{faq.a}</p></div></details>)}</div>
   </section>;
 }
 
 function GalacticBand() {
   const stats = [
     { value: "2026", label: "Founded in India" },
-    { value: "1 day", label: "Reply, every enquiry" },
+    { value: "Human", label: "Team-led communication" },
     { value: "100%", label: "Human-reviewed read-outs" },
     { value: "0", label: "Logins your team must learn" },
   ];
@@ -126,7 +122,7 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
           <article className="g-channel">
             <span className="g-channel__icon"><Icon name="mail" size={19} /></span>
             <h3>Email us</h3>
-            <p className="g-channel__meta">{COMPANY.email} · replies in 1 business day</p>
+            <p className="g-channel__meta">{COMPANY.email} · contact the team</p>
             <p className="g-channel__template">“{template.body}”</p>
             <div className="g-channel__row">
               <a className="button button-primary" href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(template.subject)}&body=${encodeURIComponent(template.body)}`}>Write an email</a>
@@ -151,7 +147,7 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
 export default function Home() {
   const { hash } = useLocation();
   useEffect(() => {
-    if (hash !== "#marketify" && hash !== "#alerti") return;
+    if (!hash) return;
     const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, [hash]);
@@ -294,11 +290,11 @@ const MARKETIFY_AGENTS = [
   ["06", "Analytics", "Learn from available performance data and suggest improvements."],
 ];
 
-function MarketifySection() {
+export function MarketifySection() {
   return <section className="marketify-story" id="marketify" aria-labelledby="marketify-story-title">
     <div className="marketify-story__inner">
       <div className="marketify-story__hero">
-        <div><span className="marketify-story__eyebrow"><i /> OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Marketify<span>.</span><br />Marketing, working together.</h2><p>Marketify is Atherva Automations’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Marketify <Icon name="arrow" size={16} /></button></div>
+        <div><span className="marketify-story__eyebrow"><i /> PLANNED OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Marketify<span>.</span><br />Marketing, working together.</h2><p>Marketify is Atherva Automations’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Marketify <Icon name="arrow" size={16} /></button> <Link className="product-detail-link" to="/marketify">Marketify details <Icon name="arrow" size={14} /></Link></div>
         <div className="marketify-story__mark"><img src="/images/marketify-blue-transparent.png" alt="Marketify M logo" /><span>MARKETIFY<br /><small>BY ATHERVA AUTOMATIONS</small></span></div>
       </div>
       <div className="marketify-story__intro"><span>THE IDEA</span><h3>Less busywork.<br />More room for big ideas.</h3><p>Share your brand, audience, goals and voice. Marketify is being designed to coordinate specialized agents around the repetitive work of digital marketing—with people reviewing and approving content before execution.</p></div>
@@ -333,10 +329,10 @@ const ALERTI_FEATURES: {title: string; text: string; icon: IconName}[] = [
   { title: "Change summaries", text: "Review concise product and pricing updates.", icon: "document" },
   { title: "Scheduled monitoring", text: "Run monitoring at configured intervals.", icon: "clock" },
 ];
-function AlertiSection() {
+export function AlertiSection() {
   const dialog = useRef<HTMLDialogElement>(null);
   return <section className="alerti" id="alerti" aria-labelledby="alerti-title"><div className="g-container">
-    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><div className="alerti__actions"><button type="button" className="alerti__cta" onClick={() => dialog.current?.showModal()}>Explore Alerti <Icon name="arrow" size={15} /></button><Link to="/contact" className="alerti__contact">Ask about Alerti <Icon name="arrow" size={15} /></Link></div></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
+    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><div className="alerti__actions"><Link className="alerti__contact" to="/alerti">Product details <Icon name="arrow" size={15} /></Link><button type="button" className="alerti__cta" onClick={() => dialog.current?.showModal()}>Explore Alerti <Icon name="arrow" size={15} /></button><Link to="/contact" className="alerti__contact">Ask about Alerti <Icon name="arrow" size={15} /></Link></div></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
     <div className="alerti__section-head"><div><span>THE VISION</span><h3>What Alerti aims to do.</h3></div><p>These capabilities are planned and in development; availability and a launch date have not been announced.</p></div>
     <div className="alerti__grid">{ALERTI_FEATURES.map((f,i) => <article className="alerti-feature" key={f.title}><div className="alerti-feature__top"><span><Icon name={f.icon} size={19} /></span><small>{String(i+1).padStart(2,"0")}</small></div><h4>{f.title}</h4><p>{f.text}</p></article>)}</div>
     <p className="alerti__note">Alerti Intelligence is the first step toward a broader ecosystem of intelligent business and competitive intelligence tools. It is not yet presented as a launched service.</p>

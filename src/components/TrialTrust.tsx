@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Icon } from "./Icon";
+import { Link } from "react-router-dom";
 import { ORGANIZATION, TRIAL } from "../lib/organization";
 import { DEMOS } from "../lib/site";
 import Reveal from "./Reveal";
@@ -44,12 +45,12 @@ export function FreeTrial() {
                 <a className="button button-primary" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent(`Free ${TRIAL.length} trial - ${business.trim() || "new business"}`)}&body=${encodeURIComponent(prepared)}`}>
                   <Icon name="mail" size={15} /> Open email to send
                 </a>
-                <p className="g-trial__fine">Nothing is sent until you press send. We reply within one business day.</p>
+                <p className="g-trial__fine">Nothing is sent until you press send.</p>
               </div>
             ) : (
               <form onSubmit={submit}>
                 <h3>Start your free trial</h3>
-                <p>Connects by email - we reply within one business day.</p>
+                <p>Prepare an enquiry and send it using your email app.</p>
                 <div className="g-trial__fields">
                   <div className="row2">
                     <label>Your name<input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={100} placeholder="Your name" /></label>
@@ -67,7 +68,7 @@ export function FreeTrial() {
                   </label>
                 </div>
                 <button type="submit" className="button button-primary">Claim my free trial <Icon name="arrow" size={15} /></button>
-                <p className="g-trial__fine">{TRIAL.terms}</p>
+                <p className="g-trial__fine">{TRIAL.terms} Read our <Link to="/privacy">Privacy Policy</Link> and <Link to="/terms">Service Terms</Link>.</p>
               </form>
             )}
           </div>
@@ -88,7 +89,7 @@ export function TrustBand() {
   ] as const;
 
   return (
-    <section className="g-trust" aria-labelledby="trust-title">
+    <section className="g-trust" id="trust" aria-labelledby="trust-title">
       <div className="g-container">
         <Reveal>
           <div style={{ textAlign: "center", marginBottom: 34 }}>
@@ -131,7 +132,7 @@ export function TrustBand() {
           <div style={{ marginTop: 30, display: "flex", flexWrap: "wrap", gap: 10, justifyContent: "center" }}>
             {DEMOS.map((demo) => (
               <a key={demo.url} href={demo.url} target="_blank" rel="noopener noreferrer" className="btn btn-white" style={{ fontSize: 11 }}>
-                {demo.title} <Icon name="arrowUp" size={12} />
+                {demo.title} · PowerPoint <Icon name="arrowUp" size={12} />
               </a>
             ))}
           </div>

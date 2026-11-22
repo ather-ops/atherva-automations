@@ -61,7 +61,7 @@ export function Engagements() {
         eyebrow="ENGAGEMENTS"
         title={<>Three ways to work.<br />Zero surprises.</>}
         lead="Every engagement starts with a conversation about your question and your data. Scope, timing and next steps are agreed in writing before anything begins."
-        meta={[{ label: "First step", value: "Free scoping call" }, { label: "Based in", value: "India · Estd. 2026" }, { label: "Reply time", value: "1 business day" }]}
+        meta={[{ label: "First step", value: "Free scoping call" }, { label: "Based in", value: "India · Estd. 2026" }, { label: "Contact", value: "Email the team" }]}
       />
 
       <Band>
@@ -93,7 +93,7 @@ export function Engagements() {
         </div>
       </Band>
 
-      <CtaBand title="Tell us your question." lead="Share what you want to understand and roughly what data you hold. We reply within one business day." primary={{ label: "Contact the team", to: "/contact" }} secondary={{ label: "Read the FAQ", to: "/faq" }} />
+      <CtaBand title="Tell us your question." lead="Share what you want to understand and roughly what data you hold. The team will review your enquiry." primary={{ label: "Contact the team", to: "/contact" }} secondary={{ label: "Read the FAQ", to: "/faq" }} />
     </>
   );
 }

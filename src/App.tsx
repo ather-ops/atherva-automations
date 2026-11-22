@@ -1,6 +1,7 @@
-import { HashRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home from "./pages/Home";
+import Home, { AlertiSection, MarketifySection } from "./pages/Home";
+import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
 import { Platform, WorkIndex, WorkDetail } from "./pages/Platform";
 import { InsightsIndex, InsightDetail } from "./pages/Insights";
@@ -15,10 +16,12 @@ import "./edge-lighting.css";
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="alerti" element={<><h1 className="sr-only">Alerti Intelligence</h1><AlertiSection /><ProductDetails product="alerti" /></>} />
+          <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
           <Route path="services" element={<ServicesIndex />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="platform" element={<Platform />} />
@@ -38,6 +41,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

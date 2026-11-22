@@ -1,4 +1,4 @@
-import { Link, useOutletContext, useParams } from "react-router-dom";
+import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import Dashboard from "../components/Dashboard";
 import { Icon } from "../components/Icon";
 import { Band, Crumbs, CtaBand, PageHero } from "../components/Layout";
@@ -15,6 +15,7 @@ const CAPABILITIES = [
 
 export function Platform() {
   const { openAlyxa } = useOutletContext<{ openAlyxa: () => void }>();
+  const navigate = useNavigate();
   return (
     <>
       <PageHero
@@ -29,7 +30,7 @@ export function Platform() {
 
       <section className="pg-demo">
         <div className="pg-demo__frame">
-          <Dashboard onAsk={openAlyxa} onDetails={() => { window.location.hash = "#/services/data-analysis"; }} />
+          <Dashboard onAsk={openAlyxa} onDetails={() => { navigate("/services/data-analysis"); }} />
         </div>
         <p className="pg-disclaimer"><Icon name="info" size={14} /> Sample data for demonstration. Not a customer account, and not a projection of your results.</p>
       </section>
