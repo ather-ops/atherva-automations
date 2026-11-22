@@ -777,3 +777,26 @@
 .execution__grid > .approach-step,
 .g-trust__grid > .reveal .g-trust__card { background: #fff; border-color: #dfe9f5; }
 .marketify-story__agents > article:nth-child(n) { background: #fff; border-color: #dfe9f5; }
+/* Restore the original book-cover service cards with a fine animated rim. */
+.g-capabilities .capability-link { display: flex; align-items: center; gap: 26px; min-height: 205px; height: 100%; padding: 27px 30px; overflow: hidden; border: 1px solid #dce8f6; border-radius: 16px; background: #fff; box-shadow: 0 8px 24px #25528d12; }
+.g-capabilities .capability-link__cover { display: block; flex: 0 0 120px; width: 120px; padding: 0 7px; }
+.g-capabilities .capability-link__copy { flex: 1; display: flex; align-items: center; min-width: 0; padding: 0; text-align: center; }
+.g-capabilities .capability-link__status, .g-capabilities .capability-link h2, .g-capabilities .capability-link p { width: 100%; text-align: center; overflow-wrap: break-word; }
+.g-capabilities .capability-link__status { margin-bottom: 7px; color: #607a9c; font-size: 9px; font-style: italic; }
+.g-capabilities .capability-link h2 { color: #122c52; font-size: clamp(19px, 2vw, 23px); line-height: 1.25; letter-spacing: -.04em; text-shadow: none; }
+.g-capabilities .capability-link p { max-width: 290px; margin-top: 9px; color: #546b86; font-size: 12px; line-height: 1.7; }
+.g-capabilities .capability-link__more { position: static; justify-content: center; gap: 5px; margin-top: 13px; padding: 0; color: #1552a8; font-size: 11px; text-transform: none; }
+.g-capabilities .capability-link__arrow { display: inline-block; width: 16px; height: 16px; flex: 0 0 16px; color: currentColor; background: transparent; }
+.g-capabilities .capability-link::after { inset: 0; padding: 1px; border-radius: inherit; opacity: .8; animation: card-light-travel 5s linear infinite; }
+@media (max-width: 700px) { .g-capabilities .capability-link { gap: 16px; min-height: 180px; padding: 22px 19px; }.g-capabilities .capability-link__cover { flex-basis: 102px; width: 102px; padding: 0 4px; }.g-capabilities .capability-link h2 { font-size: 19px; } }
+@media (max-width: 360px) { .g-capabilities .capability-link { gap: 12px; padding: 20px 14px; }.g-capabilities .capability-link__cover { flex-basis: 88px; width: 88px; }.g-capabilities .capability-link h2 { font-size: 17px; } }
+@media (prefers-reduced-motion: reduce) { .g-capabilities .capability-link::after { animation: none; } }
+/* Give the book covers more presence while keeping copy and edges aligned. */
+.g-capabilities .capability-link { min-height: 240px; }
+.g-capabilities .capability-link__cover { flex-basis: 155px; width: 155px; }
+.g-capabilities .capability-link__cover .mini-cover { height: 170px; padding: 13px; }
+.g-capabilities .capability-link__cover .mini-cover > strong { font-size: 20px; }
+.g-capabilities .capability-link__cover .mini-cover__edition { font-size: 4.5px; }
+.g-capabilities .capability-link__cover .mini-cover__footer { font-size: 5px; }
+@media (max-width: 700px) { .g-capabilities .capability-link { min-height: 205px; }.g-capabilities .capability-link__cover { flex-basis: 120px; width: 120px; }.g-capabilities .capability-link__cover .mini-cover { height: 145px; padding: 10px; }.g-capabilities .capability-link__cover .mini-cover > strong { font-size: 17px; } }
+@media (max-width: 360px) { .g-capabilities .capability-link__cover { flex-basis: 100px; width: 100px; }.g-capabilities .capability-link__cover .mini-cover { height: 130px; }.g-capabilities .capability-link__cover .mini-cover > strong { font-size: 15px; } }
