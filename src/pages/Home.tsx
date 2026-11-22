@@ -2,26 +2,22 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useOutletContext, useSearchParams } from "react-router-dom";
 import Reveal from "../components/Reveal";
 import ProjectDownload from "../components/ProjectDownload";
-import FeaturedProjects from "../components/FeaturedProjects";
 import { Icon, type IconName } from "../components/Icon";
 import { MiniCover, ReportPreview, ExportPreview } from "../components/StoryVisuals";
-import { COMPANY, DEMOS, MESSAGE_TEMPLATES, SITE_FAQS, TOOLS } from "../lib/site";
+import { COMPANY, DEMOS, MESSAGE_TEMPLATES, SITE_FAQS } from "../lib/site";
 import { BLUEPRINTS } from "../lib/insights";
 import { PROJECT_DEMOS } from "../lib/projectDemos";
 import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
 import gardenArt from "../../public/images/sky-garden.svg";
 import cloudsArt from "../../public/images/cloudscape.svg";
+import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake } from "simple-icons";
 
-const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName; demo?: string }[] = [
-  { title: "Data Analysis", text: "Turn scattered numbers into a story you can understand and act on.", to: "/services/data-analysis", status: "Available now", icon: "chart" },
-  { title: "Dashboard Building", text: "See the whole picture in a private Streamlit web app built around your questions.", to: "/services/dashboard-building", status: "Available now", icon: "dashboard" },
-  { title: "Business Reporting", text: "Weekly or monthly PDF reports that explain your performance and next steps.", to: "/services/business-reporting", status: "Available now", icon: "document" },
-  { title: "SQL Analytics", text: "Query-based insights from structured records, delivered as CSV exports and a summary PDF.", to: "/services/sql-analytics", status: "Available now", icon: "database" },
-  { title: "Marketing Intelligence", text: "Connect the dots between your campaigns, customers and sales.", to: "/services/marketing-intelligence", status: "Available now", icon: "target" },
-  { title: "AI Agents", text: "A helping hand for the repeatable work. More room for the work you love.", to: "/services/ai-agents", status: "Available now", icon: "bot" },
-  { title: "RAG & Search", text: "Make your knowledge useful. Find the right passage, not another rabbit hole.", to: "/services/rag-search", status: "Available now", icon: "search" },
-  { title: "Machine Learning", text: "Look ahead with thoughtful models and a clearer sense of possibility.", to: "/services/machine-learning", status: "Available now", icon: "network" },
+const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
+  { title: "AI Agents & Agentic Systems", text: "Intelligent agents designed to understand tasks, use tools and execute controlled workflows.", to: "/services/ai-agents", status: "WHAT WE BUILD", icon: "bot" },
+  { title: "Business Automation", text: "Connected systems that streamline repetitive processes and integrate applications.", to: "/contact", status: "WHAT WE BUILD", icon: "network" },
+  { title: "AI Assistants & Knowledge Systems", text: "Context-aware assistants that help organize information and find relevant knowledge.", to: "/services/rag-search", status: "WHAT WE BUILD", icon: "search" },
+  { title: "AI & Data Intelligence", text: "Machine learning, predictive analytics and data-driven insights for practical decisions.", to: "/services/machine-learning", status: "WHAT WE BUILD", icon: "chart" },
 ];
 
 function QuestionDemo() {
@@ -156,8 +152,8 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
 export default function Home() {
   const { hash } = useLocation();
   useEffect(() => {
-    if (hash !== "#marketify") return;
-    const frame = requestAnimationFrame(() => document.getElementById("marketify")?.scrollIntoView());
+    if (hash !== "#marketify" && hash !== "#alerti") return;
+    const frame = requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
     return () => cancelAnimationFrame(frame);
   }, [hash]);
   const { openAlyxa } = useOutletContext<{ openAlyxa: () => void }>();
@@ -188,8 +184,8 @@ export default function Home() {
       <div className="g-container g-hero__inner">
         <div className="g-hero__copy">
           <span className="g-hero__symbol" aria-hidden="true">a<span>.</span></span>
-          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Less guesswork.<br />More possibility.</h1>
-          <p>Your data has a story. The Atherva Automations team turns it into clear insights, working automations and practical next steps, so you can get back to growing your business.</p>
+          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span>Beyond Automation.<br />Into Intelligent Execution.</h1>
+          <p>We build AI agents, intelligent automation systems and connected digital solutions that help businesses, startups and individuals simplify complex processes and get more done.</p>
           <div className="g-hero__actions"><button className="button button-primary" type="button" onClick={() => document.getElementById("trial")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Start 3-7 day free trial <Icon name="arrow" size={14} /></button><button className="button button-outline" type="button" onClick={() => selectProject(PROJECT_DEMOS[0].id)}><Icon name="download" size={15} />Download project demos</button></div>
           <div className="g-hero__project-links" aria-label="Choose a project presentation">{PROJECT_DEMOS.map((project) => <button type="button" key={project.id} onClick={() => selectProject(project.id)}>{project.title}<span>PPTX</span></button>)}</div>
         </div>
@@ -198,8 +194,8 @@ export default function Home() {
 
     <section className="g-capabilities" id="capabilities" aria-label="Our services and capabilities">
       <div className="g-container">
-        <div className="g-capabilities__heading"><p>A little clarity. A world of possibilities.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
-        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><div className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><span className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p>{item.demo && <a className="capability-link__demo" href={item.demo} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>Try live demo <Icon name="arrowUp" size={12} /></a>}<Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></span></div></Reveal>)}</div>
+        <div className="g-capabilities__heading"><p>What we build. Intelligence that gets to work.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
+        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><div className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><span className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></span></div></Reveal>)}</div>
       </div>
       <div className="g-clouds" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
     </section>
@@ -239,15 +235,13 @@ export default function Home() {
       </div>
     </section>
 
-    <FeaturedProjects />
+    <AlertiSection />
 
     <MarketifySection />
 
-    <section className="g-breathing-room">
-      <div className="g-container"><p className="g-tool-intro">A fresh perspective on the tools you already use.</p><div className="g-tool-logos">{TOOLS.map((tool, index) => <span key={tool.brand}><Icon name={(["sheet", "box", "clock", "mail", "target", "chart", "network", "network", "network", "bot", "database", "bot", "users"] as IconName[])[index]} size={22} />{tool.name}</span>)}</div><p className="g-tool-note">Analysis starts with your exports. No platform migration required.</p>
-        <Reveal><h2 className="g-grand-title">Big-picture thinking.<br />Small-business simple.</h2></Reveal>
-      </div>
-    </section>
+    <ToolsSection />
+
+    <ApproachSection />
 
     <section className="g-process g-container" id="how-it-works">
       <div className="g-process__row">
@@ -286,7 +280,7 @@ export default function Home() {
 
     <section className="g-final">
       <div className="g-final__sky" aria-hidden="true"><img src={cloudsArt} width="1600" height="600" loading="lazy" alt="" /></div>
-      <div className="g-final__inner"><h2>Your next big idea<br />deserves a clearer picture.</h2><p>Start with your data. See where it takes you.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
+      <div className="g-final__inner"><h2>Let’s build<br />something intelligent.</h2><p>Bring us the problem. Together, we’ll explore what’s possible.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
     </section>
     {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeDownload} />}
   </>;
@@ -315,4 +309,45 @@ function MarketifySection() {
       <p className="marketify-story__note">Marketify is in development. Agent workflows, integrations and dashboard capabilities described here are plans, not claims of a currently available product.</p>
     </div>
   </section>;
+}
+
+
+const BRAND_TOOLS = [
+  { name: "Google Sheets", logo: siGooglesheets }, { name: "Square", logo: siSquare },
+  { name: "Calendly", logo: siCalendly }, { name: "Gmail", logo: siGmail },
+  { name: "Meta Ads", logo: siMeta }, { name: "QuickBooks", logo: siQuickbooks },
+  { name: "n8n", logo: siN8n }, { name: "Zapier", logo: siZapier }, { name: "Make", logo: siMake },
+];
+function ToolsSection() {
+  return <section className="tool-wall" aria-labelledby="tool-wall-title"><div className="g-container">
+    <div className="tool-wall__head"><div><span>THE TOOLS BEHIND THE WORK</span><h2 id="tool-wall-title">Connected to the tools<br />you already use.</h2></div><p>We design around your workflow, choosing the right tools and integrations for the work. Availability and access depend on your project and each platform.</p></div>
+    <div className="tool-wall__grid">{BRAND_TOOLS.map(({name, logo}) => <div className="tool-wall__brand" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={logo.path} /></svg><span>{name}</span></div>)}</div>
+    <div className="tool-wall__footer"><p>Examples of technologies we work with—not claims of partnership or endorsement. Logos are trademarks of their respective owners.</p><span>Agentic AI · FAISS · Code agents · Multi-agent systems</span></div>
+  </div></section>;
+}
+const ALERTI_FEATURES: {title: string; text: string; icon: IconName}[] = [
+  { title: "Price monitoring", text: "Spot product price increases and decreases.", icon: "chart" },
+  { title: "New product detection", text: "Identify newly discovered products in monitored catalogs.", icon: "plus" },
+  { title: "Stock monitoring", text: "Detect out-of-stock and back-in-stock changes.", icon: "box" },
+  { title: "Competitor tracking", text: "Monitor publicly accessible Shopify product catalogs.", icon: "search" },
+  { title: "Telegram alerts", text: "Receive notifications about detected changes.", icon: "send" },
+  { title: "Change summaries", text: "Review concise product and pricing updates.", icon: "document" },
+  { title: "Scheduled monitoring", text: "Run monitoring at configured intervals.", icon: "clock" },
+];
+function AlertiSection() {
+  return <section className="alerti" id="alerti" aria-labelledby="alerti-title"><div className="g-container">
+    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><Link to="/contact" className="alerti__cta">Ask about Alerti <Icon name="arrow" size={15} /></Link></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
+    <div className="alerti__section-head"><div><span>THE VISION</span><h3>What Alerti aims to do.</h3></div><p>These capabilities are planned and in development; availability and a launch date have not been announced.</p></div>
+    <div className="alerti__grid">{ALERTI_FEATURES.map((f,i) => <article className="alerti-feature" key={f.title}><div className="alerti-feature__top"><span><Icon name={f.icon} size={19} /></span><small>{String(i+1).padStart(2,"0")}</small></div><h4>{f.title}</h4><p>{f.text}</p></article>)}</div>
+    <p className="alerti__note">Alerti Intelligence is the first step toward a broader ecosystem of intelligent business and competitive intelligence tools. It is not yet presented as a launched service.</p>
+  </div></section>;
+}
+const APPROACH = [["Discover", "Understand the problem and identify opportunities."], ["Design", "Plan a practical and scalable solution."], ["Build", "Develop intelligent systems and automation workflows."], ["Integrate", "Connect tools, platforms, APIs and business processes."], ["Test & Validate", "Evaluate reliability, performance and real-world usefulness."], ["Improve", "Maintain, refine and evolve the solution."]];
+function ApproachSection() {
+  return <section className="execution" aria-labelledby="execution-title"><div className="g-container">
+    <div className="execution__intro"><div><span>FROM IDEAS TO INTELLIGENT SYSTEMS</span><h2 id="execution-title">Built for real-world work.</h2></div><p>Every business has processes that can work better. We design practical solutions around real needs—going beyond isolated chatbots and automations to connected systems that use tools and perform useful work with appropriate controls.</p></div>
+    <div className="execution__heading"><span>OUR APPROACH</span><h3>Thoughtful from start to finish.</h3></div>
+    <div className="execution__grid">{APPROACH.map(([title,text],i) => <article className="approach-step" key={title}><span>{String(i+1).padStart(2,"0")}</span><h4>{title}</h4><p>{text}</p></article>)}</div>
+    <div className="execution__end"><div><span>WHO WE BUILD FOR</span><h3>Technology made practical.</h3><p>We work with businesses, startups, entrepreneurs and individuals to turn complex ideas into useful solutions.</p></div><div><span>BUILDING BEYOND SERVICES</span><h3>Products with a purpose.</h3><p>Alongside project work, we aim to build useful products, reusable systems and intelligent tools. Alerti is our first step in that direction.</p></div></div>
+  </div></section>;
 }

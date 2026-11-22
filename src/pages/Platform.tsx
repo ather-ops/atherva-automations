@@ -1,6 +1,5 @@
 import { Link, useOutletContext, useParams } from "react-router-dom";
 import Dashboard from "../components/Dashboard";
-import FeaturedProjects from "../components/FeaturedProjects";
 import { Icon } from "../components/Icon";
 import { Band, Crumbs, CtaBand, PageHero } from "../components/Layout";
 import { BLUEPRINTS } from "../lib/insights";
@@ -92,8 +91,6 @@ export function WorkIndex() {
       <Band title="See our project presentations" lead="Four project presentations, available as PowerPoint files hosted on MediaFire.">
         <div className="project-work-grid">{PROJECT_DEMOS.map((project) => <Link key={project.id} to={`/?demo=${project.id}`} className="pg-mini-card"><span className="pg-mini-card__tag">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="pg-mini-card__meta">POWERPOINT / MEDIAFIRE</span><span className="pg-service-card__link">Download presentation <Icon name="download" size={14} /></span></Link>)}</div>
       </Band>
-
-      <FeaturedProjects />
 
       <div className="pg-notice">
         <Icon name="info" size={16} />
