@@ -69,14 +69,10 @@ function ScrollToTop() {
 }
 
 export default function Layout() {
-  const [theme, setTheme] = useState<"light" | "dark">(() => {
-    try { const saved = localStorage.getItem("atherva-theme"); if (saved === "light" || saved === "dark") return saved; } catch { /* storage is optional */ }
-    return "light";
-  });
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem("atherva-theme", theme); } catch { /* theme still works for this session */ }
-  }, [theme]);
+    document.documentElement.dataset.theme = "light";
+    try { localStorage.removeItem("atherva-theme"); } catch { /* storage is optional */ }
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [alyxaOpen, setAlyxaOpen] = useState(false);
@@ -184,7 +180,6 @@ export default function Layout() {
           </nav>
 
           <div className="masthead-actions">
-            <button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`} title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}><span aria-hidden="true">{theme === "light" ? "☾" : "☀"}</span><span className="theme-toggle__label">{theme === "light" ? "Dark" : "Light"}</span></button>
             <button type="button" className="masthead-assistant" onClick={openAlyxa}>
               <Icon name="bot" size={16} /> Ask Alyxa
             </button>

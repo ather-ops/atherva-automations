@@ -112,3 +112,10 @@
 .marketify-banner__icon img, .marketify-art__brand img, .marketify-story__mark img { object-fit: contain; background: #071006; }
 .marketify-banner__icon { overflow: visible; background: transparent; }
 .marketify-banner__icon img, .marketify-art__brand img, .marketify-story__mark img { background: transparent; object-fit: contain; }
+/* Celebration is rendered only after the server confirms the request was saved. */
+.marketify-success { position: relative; isolation: isolate; overflow: hidden; }
+.marketify-celebration { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.marketify-celebration i { position: absolute; top: 8%; left: calc(8% + var(--piece) * 4.8%); display: block; width: 7px; height: 12px; color: #73c879; background: #8ed9a0; border-radius: 2px; opacity: 0; animation: marketify-celebrate 2.4s calc(var(--piece) * .07s) ease-out forwards; }
+.marketify-celebration i:nth-child(3n) { width: auto; height: auto; background: none; font-size: 21px; color: #efbf4c; }.marketify-celebration i:nth-child(3n + 1) { background: #8daef2; }.marketify-celebration i:nth-child(4n) { background: #e7a9c4; }
+@keyframes marketify-celebrate { 0% { opacity: 0; transform: translateY(-40px) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(380px) rotate(330deg); } }
+@media (prefers-reduced-motion: reduce) { .marketify-celebration i { animation: none; } }
