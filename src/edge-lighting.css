@@ -800,3 +800,39 @@
 .g-capabilities .capability-link__cover .mini-cover__footer { font-size: 5px; }
 @media (max-width: 700px) { .g-capabilities .capability-link { min-height: 205px; }.g-capabilities .capability-link__cover { flex-basis: 120px; width: 120px; }.g-capabilities .capability-link__cover .mini-cover { height: 145px; padding: 10px; }.g-capabilities .capability-link__cover .mini-cover > strong { font-size: 17px; } }
 @media (max-width: 360px) { .g-capabilities .capability-link__cover { flex-basis: 100px; width: 100px; }.g-capabilities .capability-link__cover .mini-cover { height: 130px; }.g-capabilities .capability-link__cover .mini-cover > strong { font-size: 15px; } }
+/* Original garden hero with the current content and functional actions. */
+.g-hero { min-height: 645px; background: #fff; }
+.g-hero__inner { min-height: inherit; align-items: center; }
+.g-hero__copy { width: 48%; max-width: none; padding: 48px 34px 65px 0; }
+.g-hero h1 { color: #122c52; font-family: Manrope,sans-serif; font-style: normal; font-size: clamp(36px,3.45vw,51px); line-height: 1.11; letter-spacing: -.052em; }
+.g-hero h1 em { color: inherit; font-family: inherit; font-size: 1em; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+.g-hero__name { margin-bottom: 12px; color: #122c52; font-family: inherit; font-size: .8em; letter-spacing: -.04em; text-transform: none; }
+.g-hero__copy > p { max-width: 400px; font-size: 15px; color: #586b80; }
+.g-hero__visual { z-index: 0; width: auto; height: auto; aspect-ratio: auto; inset: 0 0 0 43%; background: #aadaff; }
+.g-hero__visual::after { display: block; background: linear-gradient(90deg,#fff 0%,#ffffffb3 9%,#ffffff00 27%),linear-gradient(0deg,#ffffff77,transparent 15%); }
+.g-hero__visual > img { width: 100%; height: 100%; object-fit: cover; object-position: 66% 56%; }
+.g-hero__art-title { z-index: 1; }
+.hero-line--first, .hero-line--second { animation: none; }
+/* Simple white presentation cards with a fine rounded animated edge. */
+.g-demos__grid > .reveal .demo-card { display: flex; flex-direction: column; gap: 0; min-height: 205px; height: 100%; padding: 24px; border: 1px solid #dce8f6; border-radius: 18px; background: #fff; }
+.g-demos__grid .demo-card__top, .g-demos__grid .demo-card h3, .g-demos__grid .demo-card p, .g-demos__grid .demo-card__foot { margin-left: 0; margin-right: 0; }
+.g-demos__grid .demo-card__top { margin-top: 0; }.g-demos__grid .demo-card h3 { margin-top: 16px; }.g-demos__grid .demo-card p { margin-top: 9px; }.g-demos__grid .demo-card__foot { width: 100%; margin-top: auto; margin-bottom: 0; padding-top: 18px; }
+.g-demos__grid .demo-card::after { inset: 0; padding: 1px; border-radius: inherit; opacity: .8; animation: card-light-travel 5s linear infinite; }
+/* Flat action buttons, without the glossy 3D bevel. */
+:is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link, .footer-news__form .button) { color: #fff; background: #1552bd; border: 1px solid #1552bd; border-radius: 8px; box-shadow: none; text-shadow: none; }
+:is(.button:not(.nav-cta), .marketify-banner__cta, .marketify-submit, .alerti__cta, .alerti-announcement__link, .footer-news__form .button):is(:hover,:focus-visible,:active) { color: #fff; background: #10418f; border-color: #10418f; box-shadow: none; text-shadow: none; }
+:is(.button-outline,.button-ghost,.button-quiet,.button-outline-cyan,.button-neutral) { color: #164c9c; background: #fff; border-color: #bdd0ea; }
+:is(.button-outline,.button-ghost,.button-quiet,.button-outline-cyan,.button-neutral):is(:hover,:focus-visible,:active) { color: #103d80; background: #edf5ff; border-color: #7ea7d9; }
+@media (max-width: 700px) {
+ .g-hero { min-height: 0; }.g-hero__inner { min-height: 0; align-items: start; }.g-hero__copy { width: 100%; max-width: 490px; padding: 35px 0 315px; }.g-hero h1 { font-size: clamp(33px,8vw,40px); }.g-hero__name { font-size: .8em; }.g-hero__copy > p { font-size: 13px; }.g-hero__visual { width: auto; height: 320px; inset: auto 0 0; }.g-hero__visual::after { background: linear-gradient(180deg,#fff,#ffffff00 40%); }.g-hero__visual > img { object-position: 50% 27%; }.g-hero__art-title { left: 9%; top: 51%; font-size: 43px; }
+}
+@media (prefers-reduced-motion: reduce) { .g-demos__grid .demo-card::after { animation: none; } }
+/* A discreet welcome, triggered only when the Marketify dialog is closed. */
+.alyxa-welcome { position: fixed; z-index: 44; right: 24px; bottom: 100px; display: flex; align-items: flex-start; gap: 13px; width: min(325px, calc(100vw - 32px)); padding: 18px 42px 18px 16px; border: 1px solid #cadcf8; border-radius: 20px; background: linear-gradient(140deg,#fff,#f1f5ff); color: #18355b; box-shadow: 0 16px 42px #183d7926, 0 0 18px #a3beff35; animation: alyxa-welcome-in .35s ease both; }
+.alyxa-welcome__avatar { width: 48px; height: 48px; flex: 0 0 48px; object-fit: contain; filter: drop-shadow(0 4px 8px #5b44d941); }
+.alyxa-welcome__content { min-width: 0; }.alyxa-welcome__content > span { display: block; color: #627ba5; font-size: 9px; font-weight: 800; letter-spacing: .1em; }.alyxa-welcome__content strong { display: block; margin-top: 7px; font-size: 15px; line-height: 1.3; }.alyxa-welcome__content p { margin-top: 5px; color: #516b8a; font-size: 12px; line-height: 1.5; }.alyxa-welcome__content button { display: inline-flex; gap: 6px; align-items: center; margin-top: 12px; padding: 8px 12px; border-radius: 8px; color: #fff; background: #1552bd; font-size: 11px; font-weight: 700; }.alyxa-welcome__content button:hover { background: #10418f; }
+.alyxa-welcome__close { position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #506b8c; background: #e8effb; }.alyxa-welcome__close:hover { background: #d8e5f8; }
+.alyxa-welcome button:focus-visible { outline: 3px solid #1552bd; outline-offset: 3px; }
+@keyframes alyxa-welcome-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 480px) { .alyxa-welcome { right: 12px; bottom: 85px; width: min(325px,calc(100vw - 24px)); } }
+@media (prefers-reduced-motion: reduce) { .alyxa-welcome { animation: none; } }
