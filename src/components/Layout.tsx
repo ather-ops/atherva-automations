@@ -82,13 +82,19 @@ export default function Layout() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [alyxaOpen, setAlyxaOpen] = useState(false);
+  const [showWelcome, setShowWelcome] = useState(false);
   const [newsEmail, setNewsEmail] = useState("");
   const [newsDone, setNewsDone] = useState(false);
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const openAlyxa = useCallback(() => setAlyxaOpen(true), []);
+  const openAlyxa = useCallback(() => { setShowWelcome(false); setAlyxaOpen(true); }, []);
+  useEffect(() => {
+    const welcome = () => setShowWelcome(true);
+    window.addEventListener("marketify:closed", welcome);
+    return () => window.removeEventListener("marketify:closed", welcome);
+  }, []);
   const closeAlyxa = useCallback(() => setAlyxaOpen(false), []);
   const contactTeam = useCallback(() => { setAlyxaOpen(false); navigate("/contact"); }, [navigate]);
 
@@ -269,6 +275,11 @@ export default function Layout() {
         </footer>
       </div>
       <BackToTop />
+      {showWelcome && !alyxaOpen && <div className="alyxa-welcome" role="status" aria-live="polite">
+        <img className="alyxa-welcome__avatar" src="/images/alyxa-orb-transparent.png" alt="" />
+        <div className="alyxa-welcome__content"><span>ALYXA · WEBSITE GUIDE</span><strong>Welcome to Atherva!</strong><p>What would you like to know?</p><button type="button" onClick={openAlyxa}>Ask Alyxa <Icon name="arrow" size={14} /></button></div>
+        <button className="alyxa-welcome__close" type="button" onClick={() => setShowWelcome(false)} aria-label="Dismiss Alyxa welcome"><Icon name="close" size={16} /></button>
+      </div>}
       <Alyxa open={alyxaOpen} onOpen={openAlyxa} onClose={closeAlyxa} onContact={contactTeam} />
     </>
   );

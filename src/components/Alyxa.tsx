@@ -7,7 +7,7 @@ import { getAlyxaAnswer, type AlyxaAnswer } from "../lib/alyxaKnowledge";
 type Message = AlyxaAnswer & { id: number; from: "alyxa" | "you" };
 
 export default function Alyxa({ open, onOpen, onClose, onContact }: { open: boolean; onOpen: () => void; onClose: () => void; onContact: () => void }) {
-  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Hi, I'm Alyxa from the Atherva Automations team. I can explain Alerti, Marketify, our services, project presentations, delivery times and policies. What would you like to know?" }]);
+  const [messages, setMessages] = useState<Message[]>([{ id: 0, from: "alyxa", text: "Welcome to Atherva Automations! I'm Alyxa, your website guide. What would you like to know? I can help with our services, Alerti, Marketify and more." }]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [answering, setAnswering] = useState(false);

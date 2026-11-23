@@ -174,7 +174,7 @@ export default function Home() {
 
   return <>
     <section className="g-hero" aria-labelledby="g-hero-title">
-      <div className="g-hero__visual" aria-hidden="true"><img src="/images/hero-mountain.png" width="1568" height="882" fetchPriority="high" alt="" /></div>
+      <div className="g-hero__visual" aria-hidden="true"><img src="/images/sky-garden.svg" width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>
       <div className="g-container g-hero__inner">
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
@@ -212,7 +212,7 @@ export default function Home() {
             return (
               <Reveal key={demo.url} delay={(i % 2) * 80}>
                 <a className="demo-card" href={demo.url} target="_blank" rel="noopener noreferrer">
-                  <div className={`demo-card__cover ${i < 4 ? "demo-card__cover--isolated" : ""}`} aria-hidden="true"><img src={["/images/demo-covers/ai-isolated.png", "/images/demo-covers/portfolio-isolated.png", "/images/demo-covers/analytics-isolated.png", "/images/demo-covers/management-isolated.png"][i]} alt="" width="240" height="230" onError={(event) => { const image = event.currentTarget; image.onerror = null; image.src = ["/images/demo-covers/ai-robot.jpg", "/images/demo-covers/portfolio.jpg", "/images/demo-covers/analytics.jpg", "/images/demo-covers/management.jpg"][i]; }} /><span>ATHERVA · ILLUSTRATIVE COVER</span></div><div className="demo-card__top">
+                  <div className="demo-card__top">
                     <span className="demo-card__icon"><Glyph className="h-5 w-5" /></span>
                     <span className="demo-card__tag">{demo.tag}</span>
                   </div>
