@@ -14,3 +14,8 @@ test('crew refuses actual actions instead of pretending to do them', () => {
     assert.equal(getDemoResponse(request), PREVIEW_ACTION_RESPONSE);
   }
 });
+test('crew guidance is honest about privacy, availability and new products', () => {
+  assert.match(getDemoResponse('What about passwords and privacy?'), /do not share/i);
+  assert.match(getDemoResponse('When will Alerti launch?'), /not been announced/i);
+  assert.match(getDemoResponse('How do new products work?'), /no catalogs are monitored/i);
+});
