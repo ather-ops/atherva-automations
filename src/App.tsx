@@ -1,6 +1,11 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
-import Home, { AlertiSection, MarketifySection } from "./pages/Home";
+import EdgeTouch from "./components/EdgeTouch";
+import AlertiLanding from "./alerti/AlertiLanding";
+import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
+import CrewChat from "./alerti/CrewChat";
+import "./alerti/alerti-experience.css";
+import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
 import { Platform, WorkIndex, WorkDetail } from "./pages/Platform";
@@ -17,10 +22,16 @@ import "./edge-lighting.css";
 export default function App() {
   return (
     <BrowserRouter>
+      <EdgeTouch />
       <Routes>
+        <Route path="/alerti" element={<AlertiLanding />} />
+        <Route path="/alerti/app" element={<Workspace />}>
+          <Route index element={<WorkspacePlaceholder />} />
+          <Route path="crew" element={<CrewChat />} />
+          {["stores", "products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="alerti" element={<><h1 className="sr-only">Alerti Intelligence</h1><AlertiSection /><ProductDetails product="alerti" /></>} />
           <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
           <Route path="services" element={<ServicesIndex />} />
           <Route path="services/:slug" element={<ServiceDetail />} />

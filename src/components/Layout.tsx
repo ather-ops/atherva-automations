@@ -115,25 +115,6 @@ export default function Layout() {
     return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen, servicesOpen]);
 
-  // Touch users get a short-lived glow even on non-link cards, without changing navigation.
-  useEffect(() => {
-    const selector = ".capability-link, .demo-card, .featured-project, .pg-service-card, .pg-mini-card, .pg-tier, .pg-spec, .pg-role, .pg-deliverables > article, .g-trust__card, .g-trust__stat, .g-channel, .g-trial__form, .marketify-story__agents > article, .alerti-feature, .approach-step";
-    let active: Element | null = null;
-    let timeout: ReturnType<typeof setTimeout> | undefined;
-    const onPointerDown = (event: PointerEvent) => {
-      if (event.pointerType !== "touch" || !(event.target instanceof Element)) return;
-      const card = event.target.closest(selector);
-      if (!card) return;
-      active?.classList.remove("edge-touched");
-      if (timeout) clearTimeout(timeout);
-      active = card;
-      card.classList.add("edge-touched");
-      timeout = setTimeout(() => { card.classList.remove("edge-touched"); active = null; }, 1200);
-    };
-    document.addEventListener("pointerdown", onPointerDown, { passive: true });
-    return () => { document.removeEventListener("pointerdown", onPointerDown); if (timeout) clearTimeout(timeout); active?.classList.remove("edge-touched"); };
-  }, []);
-
   useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
 
   const hoverOpen = () => {
