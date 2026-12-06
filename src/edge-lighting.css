@@ -856,3 +856,6 @@
 @media(hover:hover) { .tool-wall__brand:hover { transform:translateY(-4px);box-shadow:0 16px 30px #35587820; } }
 @media(max-width:700px) { .tool-wall__grid { gap:10px; }.tool-wall__brand { min-height:105px; }.tool-wall__brand svg { width:32px;height:32px;flex-basis:32px; } }
 @media(prefers-reduced-motion:reduce) { .tool-wall__brand { transition:none; }.tool-wall__brand.edge-touched { transform:none; } }
+/* Subtle interaction polish on existing Atherva cards, without changing their content. */
+@media (hover:hover) { .g-demos .demo-card,.g-capabilities .capability-link { transition:transform .25s ease,box-shadow .25s ease; }.g-demos .demo-card:hover,.g-capabilities .capability-link:hover { transform:translateY(-3px);box-shadow:0 12px 30px #315d8a18; } }
+@media (prefers-reduced-motion:reduce) { .g-demos .demo-card,.g-capabilities .capability-link { transition:none; } }
