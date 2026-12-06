@@ -5,14 +5,10 @@
 .alerti-exp__features article::after,.alerti-photo-story__images figure::after,.alerti-exp__mock::after,.alerti-strip__card::after,.alerti-visual-showcase::after,.alerti-topic-note::after,.alerti-topic-next>a::after,.awork-cards article::after,.awork-empty::after { display:none!important;animation:none!important; }
 .alerti-exp__features article:is(.edge-touched,:active,:focus-visible),.alerti-photo-story__images figure:is(.edge-touched,:active),.alerti-strip__card:is(.edge-touched,:active,:focus-visible),.awork-cards article:is(.edge-touched,:active) { box-shadow:0 12px 28px #75a7c431; }
 /* Shared translucent island. Main navigation remains flat and unchanged. */
-.glass-island-wrap { position:fixed;z-index:80;top:14px;left:0;right:0;display:flex;justify-content:center;padding:0 10px;pointer-events:none;animation:island-arrive .28s ease both; }.glass-island { display:flex;align-items:center;gap:8px;max-width:100%;padding:6px;border:1px solid #ffffffdb;border-radius:999px;background:#ffffffdf;box-shadow:0 12px 35px #1f405629,inset 0 1px #fff;backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);pointer-events:auto; }.glass-island__mark { display:grid;place-items:center;width:30px;height:30px;flex:none;border-radius:50%;background:#193c55;color:#fff; }.glass-island__links { display:flex;align-items:center;gap:2px; }.glass-island__links a { padding:8px 10px;color:#5c7180;font-size:11px;font-weight:650;white-space:nowrap; }.glass-island__links a:hover,.glass-island__links a[aria-current] { color:#183d59;text-decoration:underline;text-underline-offset:5px; }.glass-island :is(a,button):focus-visible { outline:2px solid #1769ad;outline-offset:3px; }
-@keyframes island-arrive { from { opacity:0;transform:translateY(-12px); } to { opacity:1;transform:translateY(0); } }
 /* crew remains a preview; messages animate without implying a live model. */
 .crew-message { animation:chat-arrive .3s ease both; }.crew-typing i { animation:chat-dot 1s ease-in-out infinite alternate; }.crew-typing i:nth-of-type(2) { animation-delay:.15s; }.crew-typing i:nth-of-type(3) { animation-delay:.3s; }
 @keyframes chat-arrive { from { opacity:0;transform:translateY(6px); } to { opacity:1;transform:translateY(0); } }@keyframes chat-dot { to { opacity:.35;transform:translateY(-3px); } }
-@media(max-width:700px) { .glass-island { gap:3px; }.glass-island__links a { padding:8px 7px;font-size:10px; } }
-@media(max-width:360px) { .glass-island__links a { padding:8px 5px;font-size:9px; } }
-@media(prefers-reduced-motion:reduce) { .glass-island-wrap,.crew-message,.crew-typing i { animation:none!important; } }
+@media(prefers-reduced-motion:reduce) { .crew-message,.crew-typing i { animation:none!important; } }
 /* Handhold-inspired Alerti hero: centered copy and airy ribbon on a white canvas. */
 .alerti-exp__hero { min-height:670px;background:#fff;padding:62px 24px 190px; }
 .alerti-exp__hero::before { content:"";display:block;position:absolute;z-index:-1;inset:auto 0 75px;height:265px;background:url('/images/atherva-ribbon.png') center/cover no-repeat;opacity:.85;filter:none;pointer-events:none; }

@@ -1,7 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import EdgeTouch from "./components/EdgeTouch";
-import GlassIsland from "./components/GlassIsland";
 import AlertiLanding from "./alerti/AlertiLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
@@ -44,7 +43,6 @@ export default function App() {
     <BrowserRouter>
       <MotionRoot />
       <EdgeTouch />
-      <GlassIsland />
       <Routes>
         <Route path="/alerti" element={<AlertiLanding />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
