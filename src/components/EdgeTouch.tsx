@@ -3,7 +3,7 @@ import { useEffect } from "react";
 /** Temporary, non-blocking touch feedback for card surfaces across routes. */
 export default function EdgeTouch() {
   useEffect(() => {
-    const selector = ".capability-link, .demo-card, .featured-project, .pg-service-card, .pg-mini-card, .pg-tier, .pg-spec, .pg-role, .pg-deliverables > article, .g-trust__card, .g-trust__stat, .g-channel, .g-trial__form, .marketify-story__agents > article, .alerti-feature, .approach-step, .tool-wall__brand, .alerti-exp__features article, .alerti-photo-story__images figure, .alerti-exp__mock, .alerti-visual-showcase, .alerti-strip__card, .alerti-topic-note, .alerti-topic-next > a, .awork-cards article, .awork-empty";
+    const selector = ".capability-link, .demo-card, .featured-project, .pg-service-card, .pg-mini-card, .pg-tier, .pg-spec, .pg-role, .pg-deliverables > article, .g-trust__card, .g-trust__stat, .g-channel, .g-trial__form, .marketify-story__agents > article, .alerti-feature, .approach-step, .tool-wall__brand, .alerti-exp__features article, .alerti-photo-story__images figure, .alerti-exp__mock, .alerti-visual-showcase, .alerti-strip__card, .alerti-topic-note, .alerti-topic-next > a, .alerti-topic-photo, .alerti-topic-trust__cards article, .awork-cards article, .awork-empty";
     let active: Element | null = null;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const handle = (event: PointerEvent) => {
