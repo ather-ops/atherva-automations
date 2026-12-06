@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ALERTI_TOPICS } from "./topics";
 import MotionText from "../components/MotionText";
+import Wordmark from "./Wordmark";
 import { useScrollMotion } from "../components/Motion";
 
 /*
@@ -64,7 +65,7 @@ export default function FeaturePage() {
     return (
       <main className="alerti-topic-notfound">
         <h1>Page not found.</h1>
-        <Link to="/alerti">Return to alerti</Link>
+        <Link to="/alerti">Return to <Wordmark round={false} /></Link>
       </main>
     );
   }
@@ -76,7 +77,7 @@ export default function FeaturePage() {
   return (
     <div className="alerti-topic-page">
       <header className="alerti-topic-nav">
-        <Link className="alerti-topic-brand" to="/alerti">alerti <small>BY ATHERVA</small></Link>
+        <Link className="alerti-topic-brand" to="/alerti"><Wordmark round={false} /> <small>BY ATHERVA</small></Link>
         <nav aria-label="Alerti navigation">
           <Link to="/alerti#alerti-features">Features</Link>
           <Link to="/alerti/app/crew">crew</Link>

@@ -1,3 +1,15 @@
+/* ── the modular wordmark face ──────────────────────────────────────────
+   Gridular in spirit: a pixel grid with softened corners. Monocraft supplies
+   the grid; the SVG filter in Wordmark.tsx softens the corners, since
+   Monocraft ships square. Self-hosted so the wordmark never waits on a CDN. */
+@font-face {
+  font-family: "Alerti Grid";
+  src: url("/fonts/monocraft-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ─────────────────────────────────────────────────────────────────────
    Alerti landing — near-white paper, sand panels, mesh-gradient scenes,
    one serif italic accent per headline. The reference's structure:
@@ -515,3 +527,45 @@
   .al-island__links a, .al-island__actions > * { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
   .al-island__links a::before { transition: none; }
 }
+
+/* ── wordmark type ──────────────────────────────────────────────────────
+   The modular face sits on a grid, so it needs tight tracking and slightly
+   more line-height than the sans it replaces. Display sizes only. */
+.wordmark {
+  font-family: "Alerti Grid", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: lowercase;
+  font-feature-settings: "kern" 0;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* the nav mark: small enough that the filter costs more than it gives */
+.al-brand .wordmark { font-size: 22px; letter-spacing: -0.01em; }
+.al-footer__brand .al-brand .wordmark { font-size: 20px; }
+
+/* the workspace sidebar keeps its stacked lockup */
+.awork-brand .wordmark { font-size: 23px; }
+.awork-brand small { letter-spacing: .14em; }
+
+/* headlines set in the grid face read as a system, not a logo */
+.al-hero h1 .wordmark,
+.al-hero__title .wordmark { font-size: 1.06em; letter-spacing: -0.03em; }
+
+/* ── the grid face, where it belongs ────────────────────────────────────
+   The reference sets its specimen in uppercase bold on a tight grid. At
+   label scale that reads as a system; at headline scale the monospaced
+   advance tears the words apart. So: labels and the mark, never the h2s. */
+.al-kicker,
+.al-deploy__kicker,
+.al-journey__eyebrow,
+.al-steps__label,
+.al-trust__label {
+  font-family: "Alerti Grid", ui-monospace, monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 10px;
+}
+.al-deploy__kicker { font-size: 9.5px; }

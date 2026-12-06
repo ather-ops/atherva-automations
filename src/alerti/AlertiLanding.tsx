@@ -5,6 +5,7 @@ import { ALERTI_TOPICS } from "./topics";
 import { crewWelcome } from "./crewKnowledge";
 import { useScrollMotion, useParallax } from "../components/Motion";
 import MotionText from "../components/MotionText";
+import Wordmark from "./Wordmark";
 
 /* ── the page's own copy ─────────────────────────────────────────────── */
 
@@ -167,8 +168,8 @@ export default function AlertiLanding() {
       {/* nav */}
       <header className="al-nav">
         <Link className="al-brand" to="/alerti">
-          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="M4 7h8M4 12h5M4 17h7" /><circle cx="16" cy="9" r="3.2" /><path d="M13 18a4 4 0 0 1 7 0" /></svg>
-          alerti
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true"><path d="M4 7h8M4 12h5M4 17h7" /><circle cx="16" cy="9" r="3.2" /><path d="M13 18a4 4 0 0 1 7 0" /></svg>
+          <Wordmark round={false} />
         </Link>
         <nav className="al-nav__links" aria-label="Alerti">
           <a href="#alerti-features">Features</a>
@@ -399,7 +400,7 @@ export default function AlertiLanding() {
       <footer className="al-footer">
         <div className="al-footer__top">
           <div className="al-footer__brand">
-            <Link className="al-brand" to="/alerti">alerti</Link>
+            <Link className="al-brand" to="/alerti" aria-label="Alerti home"><Wordmark round={false} /></Link>
             <p>Alerti (“Alerti”) is a concept preview by Atherva Automations. Planned capabilities are in development; nothing on this site performs live monitoring, sends alerts or processes personal data.</p>
             <p>Photography is illustrative and licensed from Pexels. Illustrations do not depict Alerti customers or product screens.</p>
           </div>
