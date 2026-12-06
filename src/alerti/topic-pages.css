@@ -314,3 +314,16 @@
 /* give single-line section headings room so descenders are never cut */
 .alerti-topic-steps h2, .alerti-topic-next h2, .alerti-topic-detail h2,
 .alerti-topic-trust h2, .alerti-topic-board__head h2 { padding-bottom: 2px; }
+
+/* real photography on the feature cards, with the same fade under the copy */
+.at-art--photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 38%;
+  transition: transform 1s cubic-bezier(.16,1,.3,1);
+}
+.at-card:hover .at-art--photo img { transform: scale(1.045); }
+/* a light veil keeps the card face consistent with the paper around it */
+.at-art--photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(244,243,240,.94) 0%, rgba(244,243,240,.62) 30%, rgba(244,243,240,.08) 62%, rgba(244,243,240,0) 100%);
+}

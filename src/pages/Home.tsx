@@ -55,8 +55,8 @@ function QuestionDemo() {
 
 function Faq() {
   return <section className="g-faq g-container" id="questions">
-    <div className="g-faq__intro"><h2>Frequently asked<br />questions</h2><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
-    <div className="g-faq__list">{SITE_FAQS.slice(0, 8).map((faq) => <details className="g-faq__item" key={faq.q}><summary>{faq.q}<Icon name="chevron" size={16} /></summary><div className="g-faq__answer"><p>{faq.a}</p></div></details>)}</div>
+    <div className="g-faq__intro" data-motion="rise"><h2>Frequently asked<br />questions</h2><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
+    <div className="g-faq__list" data-motion="stagger">{SITE_FAQS.slice(0, 8).map((faq) => <details className="g-faq__item" key={faq.q}><summary>{faq.q}<Icon name="chevron" size={16} /></summary><div className="g-faq__answer"><p>{faq.a}</p></div></details>)}</div>
   </section>;
 }
 
@@ -78,7 +78,7 @@ function GalacticBand() {
           <h2>A galactic view<br />of your business.</h2>
           <p className="g-galaxy__lede">One clear picture built from everything you already collect — then a written read-out that says what it means and what to do next.</p>
         </Reveal>
-        <div className="g-galaxy__stats">
+        <div className="g-galaxy__stats" data-motion="stagger">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 70}>
               <div className="g-galaxy__stat">
@@ -116,7 +116,7 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
         <h2>Talk to a human<br />in one tap.</h2>
         <p className="g-channels__intro">No forms that vanish, no sales maze. Pick a channel — the message is already written for you.</p>
       </Reveal>
-      <div className="g-channels__grid g-channels__grid--two">
+      <div className="g-channels__grid g-channels__grid--two" data-motion="stagger">
         <Reveal delay={0}>
           <article className="g-channel">
             <span className="g-channel__icon"><Icon name="mail" size={19} /></span>

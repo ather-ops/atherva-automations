@@ -404,3 +404,70 @@ h1, h2, h3, h4, p { margin: 0; }
   .dashboard-panels { grid-template-columns: 1fr; }
   .workspace-photo { display: none; }
 }
+/* ─────────────────────────────────────────────────────────────────────
+   Scroll motion. One vocabulary, used by both the Atherva pages and the
+   Alerti routes: elements opt in with data-motion and a data-delay, and a
+   single observer toggles .is-in. Nothing moves when motion is reduced.
+   ───────────────────────────────────────────────────────────────────── */
+[data-motion] {
+  --motion-shift: 0px;
+  will-change: opacity, transform;
+  transition:
+    opacity .72s cubic-bezier(.22, 1, .36, 1),
+    transform .72s cubic-bezier(.22, 1, .36, 1),
+    clip-path .8s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--motion-delay, 0ms));
+}
+[data-motion="rise"]   { opacity: 0; transform: translate3d(0, 22px, 0); }
+[data-motion="fade"]   { opacity: 0; }
+[data-motion="scale"]  { opacity: 0; transform: scale(.965); }
+[data-motion="left"]   { opacity: 0; transform: translate3d(-26px, 0, 0); }
+[data-motion="right"]  { opacity: 0; transform: translate3d(26px, 0, 0); }
+/* the mask variant: the headline rises and unblurs into place. It carries no
+   structural requirement (no overflow box, no child wrapper), so it cannot be
+   left invisible by a missing child or a clip-path that fails to start. */
+[data-motion="mask"] {
+  display: block;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity .85s cubic-bezier(.22, 1, .36, 1),
+    transform .95s cubic-bezier(.22, 1, .36, 1),
+    filter .75s ease;
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+[data-motion="mask"].is-in { opacity: 1; filter: blur(0); transform: none; }
+[data-motion].is-in { opacity: 1; transform: none; }
+
+[data-motion="stagger"] > * { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+[data-motion="parallax"] { transform: translate3d(0, var(--motion-shift), 0); transition: transform .1s linear; }
+
+[data-motion].is-in { opacity: 1; transform: none; }
+[data-motion="stagger"].is-in > * { opacity: 1; transform: none; }
+[data-motion="stagger"].is-in > *:nth-child(1) { transition-delay: .04s; }
+[data-motion="stagger"].is-in > *:nth-child(2) { transition-delay: .1s; }
+[data-motion="stagger"].is-in > *:nth-child(3) { transition-delay: .16s; }
+[data-motion="stagger"].is-in > *:nth-child(4) { transition-delay: .22s; }
+[data-motion="stagger"].is-in > *:nth-child(5) { transition-delay: .28s; }
+[data-motion="stagger"].is-in > *:nth-child(6) { transition-delay: .34s; }
+[data-motion="stagger"].is-in > *:nth-child(7) { transition-delay: .4s; }
+[data-motion="stagger"].is-in > *:nth-child(8) { transition-delay: .46s; }
+[data-motion].is-in[data-motion="parallax"] { opacity: 1; }
+
+/* a slow drift for hero artwork, so the page breathes even at rest */
+@keyframes atherva-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(0, -10px, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.drift { animation: atherva-drift 14s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion], [data-motion="stagger"] > * {
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+    transition: none !important;
+  }
+  .drift { animation: none; }
+}

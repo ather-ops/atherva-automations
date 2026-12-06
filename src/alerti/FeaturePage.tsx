@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ALERTI_TOPICS } from "./topics";
+import { useScrollMotion } from "../components/Motion";
 
 /*
  * The seven feature pages, in the portfolio's card language: warm paper,
@@ -30,92 +31,30 @@ const TITLE: Record<string, [string, string]> = {
   schedules: ["Checks that fit", "your rhythm."],
 };
 
-/* the gradient scenes, cycled so the row never repeats an art twice */
-const ART = ["panes", "orb", "window", "slabs", "hill", "tote", "panes"] as const;
+/* a real photograph per card — sharp, on-topic, and never repeated */
+const CARD_PHOTO: Record<string, { src: string; alt: string }> = {
+  stores: { src: "/images/owner-laptop.jpg", alt: "A shop owner reading her sales dashboard" },
+  products: { src: "/images/alerti/product-shelves.jpg", alt: "Products arranged on shop shelves" },
+  prices: { src: "/images/alerti/laptop-notebook.jpg", alt: "A laptop showing a price chart" },
+  stock: { src: "/images/owner-cafe.jpg", alt: "A shop owner standing behind her counter" },
+  insights: { src: "/images/alerti/packing-orders.jpg", alt: "Two people packing a customer order" },
+  alerts: { src: "/images/alerti/online-order.jpg", alt: "Someone preparing an online order" },
+  schedules: { src: "/images/art-direction.jpg", alt: "A shop owner reviewing her store on a tablet" },
+};
 
 /* the reference board's fan: pink at the foot, climbing to electric blue, then mint */
-const PANE_COLORS = [
-  "linear-gradient(196deg, #ffd0dc, #ff9fb8 54%, #ffd8bc)",
-  "linear-gradient(196deg, #ffe0e8, #ffb3c8 54%, #ffd0b4)",
-  "linear-gradient(196deg, #dcd3ff, #b9c9ff 54%, #ffc9de)",
-  "linear-gradient(196deg, #94c5ff, #2b8ef5 54%, #0573e5)",
-  "linear-gradient(196deg, #48a2ff, #0573e5 54%, #2f7de0)",
-  "linear-gradient(196deg, #7fc4ff, #2b8ef5 54%, #7ee7cf)",
-  "linear-gradient(196deg, #cdeaff, #9fe8d8 54%, #e9f8bf)",
-];
-
-function Scene({ kind }: { kind: (typeof ART)[number] }) {
-  if (kind === "tote")
-    return (
-      <span className="at-art at-art--tote" aria-hidden="true">
-        <svg viewBox="0 0 220 220" preserveAspectRatio="xMaxYMax meet">
-          <defs>
-            <linearGradient id="atTote" x1=".06" y1=".1" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffa8c6" />
-              <stop offset=".3" stopColor="#ffbed6" />
-              <stop offset=".55" stopColor="#f3d3f3" />
-              <stop offset=".78" stopColor="#d5ddff" />
-              <stop offset="1" stopColor="#b9e8fb" />
-            </linearGradient>
-            <linearGradient id="atToteH" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stopColor="#ffb5cd" />
-              <stop offset=".5" stopColor="#e8d8ff" />
-              <stop offset="1" stopColor="#c3e9fc" />
-            </linearGradient>
-          </defs>
-          <path d="M78 96V74a36 36 0 0 1 72 0v22" fill="none" stroke="url(#atToteH)" strokeWidth="10" strokeLinecap="round" opacity=".95" />
-          <path d="M36 96c0-5 4-9 9-9h140c5 0 9 4 9 9l-9 92c-.6 6-5.6 10-11.6 10H58.6c-6 0-11-4-11.6-10z" fill="url(#atTote)" />
-          <path d="M74 96c3 34 4 66 2 100" stroke="#fff" strokeOpacity=".3" strokeWidth="3" fill="none" strokeLinecap="round" />
-          <path d="M150 96c-2 34-1 66 2 100" stroke="#fff" strokeOpacity=".22" strokeWidth="3" fill="none" strokeLinecap="round" />
-        </svg>
-      </span>
-    );
-  if (kind === "orb")
-    return (
-      <span className="at-art at-art--orb" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <defs>
-            <radialGradient id="atOrb" cx=".38" cy=".3" r=".82">
-              <stop offset="0" stopColor="#fff" />
-              <stop offset=".32" stopColor="#f6e9ff" />
-              <stop offset=".58" stopColor="#e6b7e8" />
-              <stop offset=".8" stopColor="#cfa6f5" />
-              <stop offset="1" stopColor="#a8bcff" />
-            </radialGradient>
-          </defs>
-          <circle cx="60" cy="60" r="58" fill="url(#atOrb)" />
-          <ellipse cx="40" cy="27" rx="17" ry="10" fill="#fff" opacity=".9" transform="rotate(-20 40 27)" />
-          <ellipse cx="36" cy="25" rx="7" ry="4" fill="#fff" transform="rotate(-20 36 25)" />
-          <circle cx="60" cy="60" r="57" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="1.6" />
-          <path d="M104 78a52 52 0 0 1-30 22" stroke="#fff" strokeOpacity=".45" strokeWidth="2.4" fill="none" strokeLinecap="round" />
-        </svg>
-      </span>
-    );
-  if (kind === "slabs")
-    return (
-      <span className="at-art at-art--slabs" aria-hidden="true">
-        <i /><i /><i />
-      </span>
-    );
-  if (kind === "hill")
-    return (
-      <span className="at-art at-art--hill" aria-hidden="true">
-        <i /><b />
-      </span>
-    );
-  if (kind === "panes")
-    return (
-      <span className="at-art at-art--panes" aria-hidden="true">
-        {PANE_COLORS.map((colors, i) => (
-          <i key={i} style={{ background: colors, right: `calc(-14% + ${i * 6.4}%)`, top: `calc(2% + ${i * 6.2}%)`, opacity: 0.5 + i * 0.075 }} />
-        ))}
-      </span>
-    );
-  return <span className={`at-art at-art--${kind}`} aria-hidden="true" />;
+function Scene({ slug }: { slug: string }) {
+  const photo = CARD_PHOTO[slug];
+  return (
+    <span className="at-art at-art--photo" aria-hidden="true">
+      <img src={photo.src} alt="" loading="lazy" decoding="async" />
+    </span>
+  );
 }
 
 export default function FeaturePage() {
   const { slug } = useParams();
+  useScrollMotion([slug]);
   const index = ALERTI_TOPICS.findIndex((topic) => topic.slug === slug);
   const topic = index >= 0 ? ALERTI_TOPICS[index] : undefined;
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [slug]);
@@ -148,7 +87,7 @@ export default function FeaturePage() {
       <main>
         {/* ── hero: index, editorial title, lead, actions ───────────── */}
         <section className="alerti-topic-hero">
-          <div className="alerti-topic-hero__copy">
+          <div className="alerti-topic-hero__copy" data-motion="rise">
             <Link to="/alerti#alerti-features" className="alerti-topic-crumb">← ALL FEATURES</Link>
             <p className="alerti-topic-index">
               <span>{String(index + 1).padStart(2, "0")}</span>
@@ -171,7 +110,7 @@ export default function FeaturePage() {
             <p className="alerti-topic-disclaimer">In development · no live monitoring or actions are connected.</p>
           </div>
 
-          <figure className="alerti-topic-photo">
+          <figure className="alerti-topic-photo" data-motion="scale">
             <img src={photo.src} alt={photo.alt} />
             <figcaption>Illustrative stock photo · <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit} / Pexels ↗</a></figcaption>
           </figure>
@@ -179,14 +118,14 @@ export default function FeaturePage() {
 
         {/* ── the seven features as gradient-art cards ──────────────── */}
         <section className="alerti-topic-board" aria-labelledby="alerti-topic-board-title">
-          <div className="alerti-topic-board__head">
+          <div className="alerti-topic-board__head" data-motion="rise">
             <div>
               <span className="alerti-topic-kicker">The Alerti vision · 7 planned features</span>
               <h2 id="alerti-topic-board-title">One product.<br /><em>Every angle.</em></h2>
             </div>
             <p>Seven planned capabilities, each with its own page: what it is, how it is intended to work and what is not connected yet.</p>
           </div>
-          <div className="alerti-topic-grid">
+          <div className="alerti-topic-grid" data-motion="stagger">
             {ALERTI_TOPICS.map((item, i) => (
               <Link
                 to={`/alerti/features/${item.slug}`}
@@ -194,7 +133,7 @@ export default function FeaturePage() {
                 className={`at-card${item.slug === topic.slug ? " is-current" : ""}`}
                 aria-current={item.slug === topic.slug ? "page" : undefined}
               >
-                <Scene kind={ART[i % ART.length]} />
+                <Scene slug={item.slug} />
                 <div className="at-card__body">
                   <span className="at-card__index">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="at-card__title">{TITLE[item.slug]?.[0]} <em>{TITLE[item.slug]?.[1]}</em></h3>
@@ -209,7 +148,7 @@ export default function FeaturePage() {
         </section>
 
         {/* ── the idea ─────────────────────────────────────────────── */}
-        <section className="alerti-topic-detail">
+        <section className="alerti-topic-detail" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">The idea</span>
             <h2>A little more clarity,<br /><em>by design.</em></h2>
@@ -224,7 +163,7 @@ export default function FeaturePage() {
         </section>
 
         {/* ── how it is meant to work ──────────────────────────────── */}
-        <section className="alerti-topic-steps">
+        <section className="alerti-topic-steps" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">Looking ahead</span>
             <h2>How it’s intended to work.</h2>
@@ -238,7 +177,7 @@ export default function FeaturePage() {
         </section>
 
         {/* ── honesty ──────────────────────────────────────────────── */}
-        <section className="alerti-topic-trust" aria-labelledby="alerti-topic-trust-title">
+        <section className="alerti-topic-trust" aria-labelledby="alerti-topic-trust-title" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">Open about the details</span>
             <h2 id="alerti-topic-trust-title">A clear picture of<br /><em>where things stand.</em></h2>
@@ -265,7 +204,7 @@ export default function FeaturePage() {
         </section>
 
         {/* ── next feature ─────────────────────────────────────────── */}
-        <section className="alerti-topic-next">
+        <section className="alerti-topic-next" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">Keep exploring</span>
             <h2>{next.label}.</h2>

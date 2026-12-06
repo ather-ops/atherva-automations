@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { ALERTI_TOPICS } from "./topics";
 import { crewWelcome } from "./crewKnowledge";
+import { useScrollMotion, useParallax } from "../components/Motion";
 
 /* ── the page's own copy ─────────────────────────────────────────────── */
 
@@ -13,8 +14,8 @@ const STATS = [
 
 const QUOTE = {
   body: "Alerti is being designed to answer the question every merchant asks on a Monday morning: what changed while I was away? Every planned capability follows from that one idea.",
-  name: "Ather Assadullah Peer",
-  role: "Founder, Atherva Automations",
+  name: "Atherva Automations",
+  role: "Product team · concept preview",
 };
 
 const STAGES = [
@@ -92,17 +93,22 @@ const FOOTER_GROUPS = [
   { title: "Company", links: [["Atherva", "/"], ["Contact", "/contact"], ["Privacy", "/policy/privacy"]] },
 ];
 
-/* ── a mesh-gradient scene, in the reference's four tones ────────────── */
+/* ── the stage photographs: sharp, real images ────────────────────────── */
 
-function Mesh({ tone }: { tone: "blue" | "gold" | "green" | "orange" }) {
-  return <span className={`al-mesh al-mesh--${tone}`} aria-hidden="true" />;
-}
+const STAGE_PHOTO: Record<string, { src: string; alt: string }> = {
+  stores: { src: "/images/owner-laptop.jpg", alt: "A shop owner reviewing sales figures on a laptop at her counter" },
+  products: { src: "/images/alerti/product-shelves.jpg", alt: "An assortment of products arranged on shop shelves" },
+  prices: { src: "/images/alerti/laptop-notebook.jpg", alt: "A laptop showing a price chart beside a notebook" },
+  insights: { src: "/images/art-direction.jpg", alt: "A shop owner checking a tablet in her store" },
+};
 
 /* the chat mock that sits on the mesh, as in the reference */
-function ChatDemo({ tone }: { tone: "blue" | "gold" | "green" | "orange" }) {
+function ChatDemo({ slug }: { slug: string }) {
+  const photo = STAGE_PHOTO[slug];
   return (
-    <div className="al-meshwrap">
-      <Mesh tone={tone} />
+    <div className="al-shotwrap" data-motion="scale">
+      <img className="al-shot" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+      <span className="al-shot__veil" aria-hidden="true" />
       <div className="al-chat" aria-hidden="true">
         <div className="al-chat__row al-chat__row--in">Are you monitoring Shopify storefronts already?</div>
         <div className="al-chat__row al-chat__row--out">Yes — two public catalogs.</div>
@@ -118,8 +124,9 @@ function ChatDemo({ tone }: { tone: "blue" | "gold" | "green" | "orange" }) {
 
 function InsightDemo() {
   return (
-    <div className="al-meshwrap">
-      <Mesh tone="orange" />
+    <div className="al-shotwrap" data-motion="scale">
+      <img className="al-shot" src="/images/alerti/packing-orders.jpg" alt="Two people packing a customer order in a small shop" loading="lazy" decoding="async" />
+      <span className="al-shot__veil" aria-hidden="true" />
       <div className="al-insight" aria-hidden="true">
         <span className="al-insight__tag">Planned insight</span>
         <strong>3 products changed</strong>
@@ -139,6 +146,9 @@ export default function AlertiLanding() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [crewDraft, setCrewDraft] = useState("");
   const [crewReply, setCrewReply] = useState<string | null>(null);
+
+  useScrollMotion([hash]);
+  useParallax();
 
   useEffect(() => {
     if (hash) requestAnimationFrame(() => document.getElementById(hash.slice(1))?.scrollIntoView());
@@ -172,14 +182,14 @@ export default function AlertiLanding() {
 
       {/* ── hero ──────────────────────────────────────────────────── */}
       <section className="al-hero">
-        <h1>A clearer view<br />of every <em>change</em></h1>
-        <p>Monitoring planned for the public Shopify catalogs that matter to you.</p>
-        <div className="al-hero__actions">
+        <h1 data-motion="mask">A clearer view<br />of every <em>change</em></h1>
+        <p data-motion="rise" data-delay="90">Monitoring planned for the public Shopify catalogs that matter to you.</p>
+        <div className="al-hero__actions" data-motion="rise" data-delay="160">
           <Link to="/alerti/app" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
           <a href="#alerti-features" className="al-soft al-soft--lg">See the plan</a>
         </div>
-        <span className="al-hero__note">Frontend preview only · no live monitoring</span>
-        <div className="al-wave" aria-hidden="true">
+        <span className="al-hero__note" data-motion="fade" data-delay="230">Frontend preview only · no live monitoring</span>
+        <div className="al-wave" aria-hidden="true" data-motion="parallax" data-speed="0.14">
           <svg viewBox="0 0 1440 260" preserveAspectRatio="none" focusable="false">
             <defs>
               <linearGradient id="alWaveBlue" x1="0" y1="0" x2="1" y2="0">
@@ -218,7 +228,7 @@ export default function AlertiLanding() {
       </section>
 
       {/* ── the seven, as a logo-style strip ──────────────────────── */}
-      <section className="al-strip" aria-label="Planned Alerti features">
+      <section className="al-strip" aria-label="Planned Alerti features" data-motion="stagger">
         {ALERTI_TOPICS.map((topic) => (
           <Link key={topic.slug} to={`/alerti/features/${topic.slug}`} className="al-strip__item">
             <Icon name={topic.icon} size={17} />
@@ -228,7 +238,7 @@ export default function AlertiLanding() {
       </section>
 
       {/* ── stats + quote ─────────────────────────────────────────── */}
-      <section className="al-stats">
+      <section className="al-stats" data-motion="rise">
         <div className="al-stats__numbers">
           {STATS.map((stat) => (
             <div key={stat.value} className="al-stat">
@@ -240,14 +250,14 @@ export default function AlertiLanding() {
         <blockquote className="al-quote">
           <p>“{QUOTE.body}”</p>
           <footer>
-            <span className="al-quote__mark" aria-hidden="true">AP</span>
+            <span className="al-quote__mark" aria-hidden="true">A</span>
             <span><b>{QUOTE.name}</b><small>{QUOTE.role}</small></span>
           </footer>
         </blockquote>
       </section>
 
       {/* ── the large sand panel ──────────────────────────────────── */}
-      <section className="al-panel">
+      <section className="al-panel" data-motion="scale">
         <div className="al-panel__orbs" aria-hidden="true"><i /><i /><i /><i /></div>
         <span className="al-panel__tag">Concept preview</span>
         <h2>See Alerti in <em>perspective</em></h2>
@@ -257,18 +267,18 @@ export default function AlertiLanding() {
 
       {/* ── the journey ───────────────────────────────────────────── */}
       <section className="al-journey" id="alerti-features">
-        <div className="al-journey__head">
+        <div className="al-journey__head" data-motion="rise">
           <h2>Four stages of<br />the <em>journey</em></h2>
           <p>Most catalog work is full of small blind spots. Alerti is being designed to watch the places you would otherwise have to check by hand — from storefront to alert.</p>
         </div>
 
         {STAGES.map((stage, i) => (
           <article key={stage.slug} className={`al-stage ${i % 2 ? "al-stage--flip" : ""}`}>
-            <div className="al-stage__copy">
+            <div className="al-stage__copy" data-motion={i % 2 ? "right" : "left"}>
               <span className="al-tag">{stage.tag}</span>
               <h3>{stage.title[0]}<br /><em>{stage.title[1]}</em></h3>
               <p className="al-stage__lead">{stage.body}</p>
-              <ul className="al-stage__points">
+              <ul className="al-stage__points" data-motion="stagger">
                 {stage.points.map((point, n) => (
                   <li key={point.strong} className={n === 1 ? "is-open" : ""}>
                     <span className="al-point__strong">{point.strong}</span>
@@ -280,15 +290,15 @@ export default function AlertiLanding() {
                 Read the full page <Icon name="arrow" size={13} />
               </Link>
             </div>
-            {stage.demo === "summary" ? <InsightDemo /> : <ChatDemo tone={stage.tone as "blue" | "gold" | "green"} />}
+            {stage.demo === "summary" ? <InsightDemo /> : <ChatDemo slug={stage.slug} />}
           </article>
         ))}
       </section>
 
       {/* ── getting started ───────────────────────────────────────── */}
       <section className="al-steps" id="alerti-how">
-        <h2>How it’s planned<br />to <em>work</em></h2>
-        <div className="al-steps__grid">
+        <h2 data-motion="mask">How it’s planned<br />to <em>work</em></h2>
+        <div className="al-steps__grid" data-motion="rise">
           <ol className="al-steps__list">
             {["Add a public Shopify catalog", "Choose what matters to you", "Review the changes that appear"].map((step, i) => (
               <li key={step}>
@@ -323,9 +333,9 @@ export default function AlertiLanding() {
 
       {/* ── scale ─────────────────────────────────────────────────── */}
       <section className="al-scale">
-        <h2>Scale your attention<br />without growing <em>it</em></h2>
+        <h2 data-motion="mask">Scale your attention<br />without growing <em>it</em></h2>
         <p>A monitored catalog moves quickly. Alerti is being designed to keep the useful signal in front of you, and to say plainly when it is not happening yet.</p>
-        <div className="al-scale__grid">
+        <div className="al-scale__grid" data-motion="rise">
           <div className="al-generate">
             <span className="al-generate__kicker">Illustrative preview</span>
             <div className="al-orbs" aria-hidden="true"><i /><i /><i /></div>
@@ -349,17 +359,17 @@ export default function AlertiLanding() {
       </section>
 
       {/* ── quote ─────────────────────────────────────────────────── */}
-      <section className="al-bigquote">
+      <section className="al-bigquote" data-motion="rise">
         <span className="al-kicker">What this preview is for</span>
         <p>“{QUOTE.body}”</p>
         <footer>
-          <span className="al-quote__mark" aria-hidden="true">AP</span>
+          <span className="al-quote__mark" aria-hidden="true">A</span>
           <span><b>{QUOTE.name}</b><small>{QUOTE.role}</small></span>
         </footer>
       </section>
 
       {/* ── faq ───────────────────────────────────────────────────── */}
-      <section className="al-faq" id="alerti-faq">
+      <section className="al-faq" id="alerti-faq" data-motion="rise">
         <span className="al-kicker">Frequently asked</span>
         <div className="al-faq__list">
           {FAQ.map((item, i) => (
@@ -375,7 +385,7 @@ export default function AlertiLanding() {
       </section>
 
       {/* ── closing cta ───────────────────────────────────────────── */}
-      <section className="al-cta">
+      <section className="al-cta" data-motion="rise">
         <h2>Give every catalog<br />a <em>second look</em></h2>
         <p>Ask crew anything, or read the seven planned capabilities in full.</p>
         <div className="al-cta__actions">
@@ -406,19 +416,6 @@ export default function AlertiLanding() {
           <span>Concept preview · in development</span>
         </div>
       </footer>
-
-      {/* ── the docked crew prompt, as on the reference ───────────── */}
-      <div className="al-dock">
-        <Link to="/alerti/app/crew" className="al-dock__ask">
-          <span className="al-dock__orb" aria-hidden="true" />
-          <span>What does Alerti do?</span>
-          <i aria-hidden="true"><Icon name="arrow" size={13} /></i>
-        </Link>
-        <Link to="/alerti/app/crew" className="al-dock__cta">
-          <Icon name="spark" size={14} />
-          Meet crew
-        </Link>
-      </div>
 
       <p className="sr-only">{crewWelcome}</p>
     </div>
