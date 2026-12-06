@@ -4,6 +4,7 @@ import { Icon } from "../components/Icon";
 import { ALERTI_TOPICS } from "./topics";
 import { crewWelcome } from "./crewKnowledge";
 import { useScrollMotion, useParallax } from "../components/Motion";
+import MotionText from "../components/MotionText";
 
 /* ── the page's own copy ─────────────────────────────────────────────── */
 
@@ -182,7 +183,7 @@ export default function AlertiLanding() {
 
       {/* ── hero ──────────────────────────────────────────────────── */}
       <section className="al-hero">
-        <h1 data-motion="mask">A clearer view<br />of every <em>change</em></h1>
+        <MotionText as="h1" step={46}>A clearer view<br />of every <em>change</em></MotionText>
         <p data-motion="rise" data-delay="90">Monitoring planned for the public Shopify catalogs that matter to you.</p>
         <div className="al-hero__actions" data-motion="rise" data-delay="160">
           <Link to="/alerti/app" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
@@ -260,7 +261,7 @@ export default function AlertiLanding() {
       <section className="al-panel" data-motion="scale">
         <div className="al-panel__orbs" aria-hidden="true"><i /><i /><i /><i /></div>
         <span className="al-panel__tag">Concept preview</span>
-        <h2>See Alerti in <em>perspective</em></h2>
+        <MotionText as="h2" step={40}>See Alerti in <em>perspective</em></MotionText>
         <p>Let the preview walk you through the intended product.</p>
         <Link to="/alerti/app" className="al-solid">Open the workspace <Icon name="arrow" size={14} /></Link>
       </section>
@@ -268,7 +269,7 @@ export default function AlertiLanding() {
       {/* ── the journey ───────────────────────────────────────────── */}
       <section className="al-journey" id="alerti-features">
         <div className="al-journey__head" data-motion="rise">
-          <h2>Four stages of<br />the <em>journey</em></h2>
+          <MotionText as="h2" step={40}>Four stages of<br />the <em>journey</em></MotionText>
           <p>Most catalog work is full of small blind spots. Alerti is being designed to watch the places you would otherwise have to check by hand — from storefront to alert.</p>
         </div>
 
@@ -297,7 +298,7 @@ export default function AlertiLanding() {
 
       {/* ── getting started ───────────────────────────────────────── */}
       <section className="al-steps" id="alerti-how">
-        <h2 data-motion="mask">How it’s planned<br />to <em>work</em></h2>
+        <MotionText as="h2" step={40}>How it’s planned<br />to <em>work</em></MotionText>
         <div className="al-steps__grid" data-motion="rise">
           <ol className="al-steps__list">
             {["Add a public Shopify catalog", "Choose what matters to you", "Review the changes that appear"].map((step, i) => (
@@ -333,7 +334,7 @@ export default function AlertiLanding() {
 
       {/* ── scale ─────────────────────────────────────────────────── */}
       <section className="al-scale">
-        <h2 data-motion="mask">Scale your attention<br />without growing <em>it</em></h2>
+        <MotionText as="h2" step={40}>Scale your attention<br />without growing <em>it</em></MotionText>
         <p>A monitored catalog moves quickly. Alerti is being designed to keep the useful signal in front of you, and to say plainly when it is not happening yet.</p>
         <div className="al-scale__grid" data-motion="rise">
           <div className="al-generate">
@@ -386,7 +387,7 @@ export default function AlertiLanding() {
 
       {/* ── closing cta ───────────────────────────────────────────── */}
       <section className="al-cta" data-motion="rise">
-        <h2>Give every catalog<br />a <em>second look</em></h2>
+        <MotionText as="h2" step={40}>Give every catalog<br />a <em>second look</em></MotionText>
         <p>Ask crew anything, or read the seven planned capabilities in full.</p>
         <div className="al-cta__actions">
           <Link to="/alerti/app/crew" className="al-solid">Meet crew <Icon name="arrow" size={14} /></Link>

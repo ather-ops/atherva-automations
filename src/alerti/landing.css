@@ -446,3 +446,72 @@
   .al-island__crew span { display: none; }
   .al-island__crew { width: 30px; justify-content: center; padding: 0; }
 }
+
+/* ── the island's own motion ──────────────────────────────────────────
+   It drops in, its parts follow in sequence, the active link slides between
+   items, and it folds to a compact pill once you are deep in the page. */
+.al-island { transition: padding .34s cubic-bezier(.22,1,.36,1), gap .34s cubic-bezier(.22,1,.36,1), box-shadow .3s ease; }
+.al-island-wrap[data-shown="true"] .al-island { animation: al-island-in .5s cubic-bezier(.22,1,.36,1) both; }
+@keyframes al-island-in {
+  from { opacity: 0; transform: translate3d(0,-10px,0) scale(.94); filter: blur(6px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* the mark breathes a touch, and spins its ring on hover */
+.al-island__brand svg { transition: transform .45s cubic-bezier(.22,1,.36,1); }
+.al-island__brand:hover svg { transform: rotate(-14deg) scale(1.08); }
+.al-island__brand { position: relative; }
+.al-island__brand::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 999px;
+  border: 1px solid rgba(13,13,13,.16); opacity: 0; transform: scale(.86);
+  transition: opacity .3s ease, transform .4s cubic-bezier(.22,1,.36,1);
+}
+.al-island__brand:hover::after { opacity: 1; transform: scale(1); }
+
+/* link labels rise in one after another as the pill arrives */
+.al-island__links a {
+  opacity: 0; transform: translate3d(0, 6px, 0);
+  animation: al-island-item .44s cubic-bezier(.22,1,.36,1) forwards;
+}
+.al-island-wrap[data-shown="true"] .al-island__links a:nth-child(1) { animation-delay: .06s; }
+.al-island-wrap[data-shown="true"] .al-island__links a:nth-child(2) { animation-delay: .12s; }
+.al-island-wrap[data-shown="true"] .al-island__links a:nth-child(3) { animation-delay: .18s; }
+@keyframes al-island-item { to { opacity: 1; transform: none; } }
+
+/* the active pill: its background slides rather than swaps */
+.al-island__links a { position: relative; }
+.al-island__links a::before {
+  content: ""; position: absolute; inset: 0; border-radius: 999px;
+  background: #f4f1ee; opacity: 0;
+  transform: scale(.9);
+  transition: opacity .28s ease, transform .34s cubic-bezier(.22,1,.36,1);
+  z-index: -1;
+}
+.al-island__links a.is-active::before { opacity: 1; transform: none; }
+.al-island__links a.is-active {
+  background: transparent;
+  box-shadow: none;
+}
+.al-island__links a { z-index: 0; }
+
+/* the crew and preview buttons settle in last */
+.al-island__actions > * {
+  opacity: 0; transform: translate3d(0, 5px, 0);
+  animation: al-island-item .4s cubic-bezier(.22,1,.36,1) forwards;
+}
+.al-island-wrap[data-shown="true"] .al-island__actions > *:nth-child(1) { animation-delay: .22s; }
+.al-island-wrap[data-shown="true"] .al-island__actions > *:nth-child(2) { animation-delay: .28s; }
+
+/* the compact state: labels fold away and the pill narrows */
+.al-island-wrap[data-compact="true"] .al-island__links { display: none; }
+.al-island-wrap[data-compact="true"] .al-island__divider:first-of-type { display: none; }
+
+/* the preview button's arrow nudges forward on hover */
+.al-island__cta svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.al-island__cta:hover svg { transform: translateX(3px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .al-island-wrap[data-shown="true"] .al-island,
+  .al-island__links a, .al-island__actions > * { animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .al-island__links a::before { transition: none; }
+}

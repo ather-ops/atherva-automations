@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ALERTI_TOPICS } from "./topics";
+import MotionText from "../components/MotionText";
 import { useScrollMotion } from "../components/Motion";
 
 /*
@@ -93,10 +94,10 @@ export default function FeaturePage() {
               <span>{String(index + 1).padStart(2, "0")}</span>
               {topic.label} · planned
             </p>
-            <h1>
+            <MotionText as="h1" step={44}>
               {line1}{" "}
               <em>{line2}</em>
-            </h1>
+            </MotionText>
             <p className="alerti-topic-lead">{topic.summary}</p>
             <div className="alerti-topic-actions">
               <Link to="/alerti/app" className="alerti-topic-button">
@@ -121,7 +122,7 @@ export default function FeaturePage() {
           <div className="alerti-topic-board__head" data-motion="rise">
             <div>
               <span className="alerti-topic-kicker">The Alerti vision · 7 planned features</span>
-              <h2 id="alerti-topic-board-title">One product.<br /><em>Every angle.</em></h2>
+              <MotionText as="h2" step={40}>One product.<br /><em>Every angle.</em></MotionText>
             </div>
             <p>Seven planned capabilities, each with its own page: what it is, how it is intended to work and what is not connected yet.</p>
           </div>
@@ -151,7 +152,7 @@ export default function FeaturePage() {
         <section className="alerti-topic-detail" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">The idea</span>
-            <h2>A little more clarity,<br /><em>by design.</em></h2>
+            <MotionText as="h2" step={40}>A little more clarity,<br /><em>by design.</em></MotionText>
           </div>
           <div>
             <p>{topic.detail}</p>
@@ -166,7 +167,7 @@ export default function FeaturePage() {
         <section className="alerti-topic-steps" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">Looking ahead</span>
-            <h2>How it’s intended to work.</h2>
+            <MotionText as="h2" step={36}>How it’s intended to work.</MotionText>
             <p>These steps describe the planned experience, not functionality available today.</p>
           </div>
           <ol>
@@ -180,7 +181,7 @@ export default function FeaturePage() {
         <section className="alerti-topic-trust" aria-labelledby="alerti-topic-trust-title" data-motion="rise">
           <div>
             <span className="alerti-topic-kicker">Open about the details</span>
-            <h2 id="alerti-topic-trust-title">A clear picture of<br /><em>where things stand.</em></h2>
+            <MotionText as="h2" step={40}>A clear picture of<br /><em>where things stand.</em></MotionText>
             <p>Alerti is in development. This page describes an intended experience, not a service that is already monitoring stores.</p>
           </div>
           <div className="alerti-topic-trust__cards">

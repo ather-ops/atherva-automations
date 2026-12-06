@@ -20,7 +20,14 @@ import { useEffect, useRef, useState, type ElementType, type ReactNode } from "r
 export function useScrollMotion(deps: unknown[] = []) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-motion]"));
+    const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-motion], [data-mtext]"));
+
+    /* word-level text reveals share the same observer */
+    const textNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-mtext]"));
+    textNodes.forEach((node) => {
+      if (node.closest("[data-motion]")) return;   // the parent already drives it
+      node.setAttribute("data-motion", "fade");
+    });
 
     if (reduce || !("IntersectionObserver" in window)) {
       nodes.forEach((node) => node.classList.add("is-in"));

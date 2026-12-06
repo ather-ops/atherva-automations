@@ -20,6 +20,7 @@ const LANDING_LINKS = [
 export default function AlertiIsland() {
   const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
+  const [compact, setCompact] = useState(false);
   const [active, setActive] = useState<string>("");
   const lastY = useRef(0);
 
@@ -40,28 +41,50 @@ export default function AlertiIsland() {
     return () => window.removeEventListener("scroll", onScroll);
   }, [pathname]);
 
+  /* Section tracking and the shrink both come from one measurement, so the
+     island never hides the links while they still have somewhere to go.
+     It folds down only once the last section is behind you — the visitor has
+     finished the page and all that is left is the closing call to action. */
   useEffect(() => {
     const ids = LANDING_LINKS.map((link) => link.id);
-    const onScroll = () => {
+
+    const measure = () => {
       let current = "";
-      for (const id of ids) {
+      let lastEntered = false;
+
+      ids.forEach((id, i) => {
         const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= 200) current = id;
-      }
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= 200) current = id;
+        /* the final section is short, so "behind you" means it has arrived on
+           screen rather than scrolled past */
+        if (i === ids.length - 1 && rect.top <= window.innerHeight * 0.7) lastEntered = true;
+      });
+
       setActive(current);
+      setCompact(lastEntered);
     };
-    if (!onLanding) return;
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [onLanding]);
+
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, [pathname, onLanding]);
+
+  /* the fold-down is a landing-page idea only: on the feature and workspace
+     routes those links are the only navigation the page has */
+  const folded = onLanding && compact;
 
   if (!onLanding && !onFeature && !onWorkspace) return null;
 
   return (
-    <div className="al-island-wrap" data-shown={visible ? "true" : "false"}>
+    <div className="al-island-wrap" data-shown={visible ? "true" : "false"} data-compact={folded ? "true" : "false"}>
       <nav className="al-island" aria-label="Quick navigation">
-        <Link to="/alerti" className="al-island__brand" aria-label="Alerti home">
+        <Link to="/alerti" className="al-island__brand" aria-label="Alerti home" data-island-mark>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
             <path d="M4 7h8M4 12h5M4 17h7" />
             <circle cx="16" cy="9" r="3.2" />
