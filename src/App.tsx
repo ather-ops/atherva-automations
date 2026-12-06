@@ -21,6 +21,8 @@ import "./theme.css";
 import "./marketify.css";
 import "./edge-lighting.css";
 import "./handhold-direction.css";
+import "./alerti/topic-pages.css";
+import "./alerti/crew-chat.css";
 
 export default function App() {
   return (
