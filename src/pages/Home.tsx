@@ -314,8 +314,8 @@ const BRAND_TOOLS = [
 ];
 function ToolsSection() {
   return <section className="tool-wall" aria-labelledby="tool-wall-title"><div className="g-container">
-    <div className="tool-wall__head"><div><span>THE TOOLS BEHIND THE WORK</span><h2 id="tool-wall-title">Connected to the tools<br />you already use.</h2></div><p>We design around your workflow, choosing the right tools and integrations for the work. Availability and access depend on your project and each platform.</p></div>
-    <div className="tool-wall__grid">{BRAND_TOOLS.map(({name, logo}) => <div className="tool-wall__brand" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={logo.path} /></svg><span>{name}</span></div>)}</div>
+    <div className="tool-wall__head"><div><span>THE TOOLS BEHIND THE WORK</span><h2 id="tool-wall-title">Tools we work with,<br />built around your workflow.</h2></div><p>We design around your workflow, choosing the right tools and integrations for the work. Availability and access depend on your project and each platform.</p></div>
+    <div className="tool-wall__grid">{BRAND_TOOLS.map(({name, logo}) => <div className="tool-wall__brand" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ color: `#${logo.hex}` }}><path d={logo.path} /></svg><span>{name}</span></div>)}</div>
     <div className="tool-wall__footer"><p>Examples of technologies we work with—not claims of partnership or endorsement. Logos are trademarks of their respective owners.</p><span>Agentic AI · FAISS · Code agents · Multi-agent systems</span></div>
   </div></section>;
 }
