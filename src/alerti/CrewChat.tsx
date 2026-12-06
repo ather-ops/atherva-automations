@@ -22,10 +22,16 @@ export default function CrewChat() {
   const [typing, setTyping] = useState(false);
   const nextId = useRef(1);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stream = useRef<ReturnType<typeof setInterval> | null>(null);
+  /* the message currently being typed out, and how much of it is visible */
+  const [reveal, setReveal] = useState<{ id: number; upto: number } | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
 
-  useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => () => {
+    if (timer.current) clearTimeout(timer.current);
+    if (stream.current) clearInterval(stream.current);
+  }, []);
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [messages, typing]);
@@ -38,19 +44,39 @@ export default function CrewChat() {
     setTyping(true);
     timer.current = setTimeout(() => {
       const reply = askCrew(text);
+      const id = nextId.current++;
       setMessages((items) => [
         ...items,
-        { id: nextId.current++, role: "crew", text: reply.text, scope: reply.scope, links: reply.links, chips: reply.chips },
+        { id, role: "crew", text: reply.text, scope: reply.scope, links: reply.links, chips: reply.chips },
       ]);
       setTyping(false);
       timer.current = null;
-    }, 480);
+
+      /* reveal the answer the way a person would read it out — fast enough
+         to feel alive, slow enough to show that something is being said */
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) { setReveal(null); return; }
+      const total = reply.text.length;
+      setReveal({ id, upto: 0 });
+      const step = Math.max(2, Math.round(total / 90));
+      stream.current = setInterval(() => {
+        setReveal((current) => {
+          if (!current || current.id !== id) { if (stream.current) clearInterval(stream.current); return null; }
+          const next = current.upto + step;
+          if (next >= total) { if (stream.current) clearInterval(stream.current); stream.current = null; return null; }
+          return { id, upto: next };
+        });
+      }, 16);
+    }, 520);
     return true;
   }
 
   function reset() {
     if (timer.current) clearTimeout(timer.current);
+    if (stream.current) clearInterval(stream.current);
     timer.current = null;
+    stream.current = null;
+    setReveal(null);
     setTyping(false);
     setDraft("");
     setMessages([{ id: 0, role: "crew", text: crewWelcome, scope: "Crew · your Alerti guide", chips: crewChips }]);
@@ -58,6 +84,7 @@ export default function CrewChat() {
   }
 
   const lastChips = [...messages].reverse().find((m) => m.role === "crew" && m.chips?.length)?.chips ?? crewChips;
+  const streaming = reveal !== null;
 
   return (
     <div className="crew-page">
@@ -85,9 +112,12 @@ export default function CrewChat() {
             )}
             <div className="crew-bubble-wrap">
               {message.role === "crew" && message.scope && <span className="crew-scope">{message.scope}</span>}
-              <div className="crew-bubble">
-                <p>{message.text}</p>
-                {message.links?.length ? (
+              <div className={`crew-bubble${reveal?.id === message.id ? " is-streaming" : ""}`}>
+                <p>
+                  {reveal?.id === message.id ? message.text.slice(0, reveal.upto) : message.text}
+                  {reveal?.id === message.id && <span className="crew-caret" aria-hidden="true" />}
+                </p>
+                {message.links?.length && reveal?.id !== message.id ? (
                   <div className="crew-links">
                     {message.links.map((link) => (
                       <Link key={link.href + link.label} to={link.href} className="crew-link">
@@ -144,7 +174,7 @@ export default function CrewChat() {
 
         <div className="crew-prompts" aria-label="Suggested questions">
           {lastChips.map((chip) => (
-            <button type="button" key={chip} disabled={typing} onClick={() => send(chip)}>{chip}</button>
+            <button type="button" key={chip} disabled={typing || streaming} onClick={() => send(chip)}>{chip}</button>
           ))}
         </div>
       </div>

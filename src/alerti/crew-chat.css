@@ -256,3 +256,50 @@
 .alerti-exp .alerti-exp__primary:hover, .alerti-exp .awork-cta:hover { background: #26272a !important; }
 .alerti-strip__header span { color: #9b9c9f; }
 .alerti-strip__header button { background: #fff; color: #101112; }
+
+/* ── crew output animation ────────────────────────────────────────────
+   The thinking dots while the answer is prepared, then a typed reveal,
+   then the links and chips settle in. All of it respects reduced motion. */
+.crew-message { animation: crew-in .42s cubic-bezier(.16,1,.3,1) both; }
+@keyframes crew-in {
+  from { opacity: 0; transform: translateY(8px) scale(.995); }
+  to { opacity: 1; transform: none; }
+}
+.crew-message--user { animation-duration: .3s; }
+
+.crew-caret {
+  display: inline-block; width: 2px; height: .95em; margin-left: 2px;
+  transform: translateY(2px); background: #101112;
+  animation: crew-blink .9s steps(2, start) infinite;
+}
+@keyframes crew-blink { to { visibility: hidden; } }
+
+.crew-bubble.is-streaming { box-shadow: inset 0 0 0 1px rgba(16,17,18,.12), 0 16px 30px -26px rgba(16,17,18,.5); }
+
+/* links and chips ease in rather than popping */
+.crew-links, .crew-prompts { animation: crew-rise .4s cubic-bezier(.16,1,.3,1) both; }
+@keyframes crew-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* the thinking dots breathe a little more visibly */
+.crew-bubble--typing i { animation: crew-pulse 1s infinite alternate, crew-fade .5s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .crew-message, .crew-links, .crew-prompts, .crew-bubble--typing i { animation: none; }
+  .crew-caret { animation: none; }
+}
+
+/* the composer already shows focus through its ring; kill the native boxes */
+.crew-input textarea:focus, .crew-input textarea:focus-visible { outline: none !important; box-shadow: none !important; }
+.crew-input:focus-within { outline: none !important; }
+.crew-message .crew-bubble,
+.crew-message--user .crew-bubble { border-radius: 16px 16px 16px 4px; }
+.crew-message--user .crew-bubble { border-radius: 16px 16px 4px 16px; }
+.crew-page :is(a, button):focus-visible { outline: 2px solid #101112; outline-offset: 3px; border-radius: 6px; }
+
+/* legacy rules put a light-blue border and shadow on the inner paragraph,
+   which read as a stray rectangle inside the bubble */
+.crew-message .crew-bubble p,
+.crew-message--user .crew-bubble p {
+  border: 0 !important; box-shadow: none !important;
+  background: transparent !important; border-radius: 0 !important;
+}

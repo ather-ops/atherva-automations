@@ -23,6 +23,7 @@ import "./edge-lighting.css";
 import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
 import "./alerti/crew-chat.css";
+import "./alerti/landing.css";
 
 export default function App() {
   return (
