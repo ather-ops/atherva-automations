@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import EdgeTouch from "./components/EdgeTouch";
 import AlertiLanding from "./alerti/AlertiLanding";
+import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
 import CrewChat from "./alerti/CrewChat";
 import "./alerti/alerti-experience.css";
@@ -25,6 +26,7 @@ export default function App() {
       <EdgeTouch />
       <Routes>
         <Route path="/alerti" element={<AlertiLanding />} />
+        <Route path="/alerti/features/:slug" element={<FeaturePage />} />
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
           <Route path="crew" element={<CrewChat />} />
