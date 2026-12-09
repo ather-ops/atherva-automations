@@ -31,7 +31,7 @@ function installPool(query) {
   const client = {
     async query(sql, params) {
       calls.push({ sql, params });
-      return query ? query(sql, params, calls) : { rows: [], rowCount: 0 };
+      if (query) return query(sql, params, calls);\n      if (sql.includes("alerti_session_rate_limits AS")) return { rows: [{ count: 1 }], rowCount: 1 };\n      return { rows: [], rowCount: 0 };
     },
     release() { calls.push({ sql: "RELEASE" }); },
   };
@@ -51,7 +51,7 @@ test("creates a new isolated anonymous workspace and stores only a token hash", 
   const pool = installPool();
   try {
     const res = response();
-    await handler(request(), res);
+    await handler({ ...request(), socket: { remoteAddress: "127.0.0.1" } }, res);
     assert.equal(res.statusCode, 201);
     assert.equal(res.body.ok, true);
     assert.equal(res.body.resumed, false);
@@ -66,7 +66,7 @@ test("creates a new isolated anonymous workspace and stores only a token hash", 
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
-    if (oldNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = oldNodeEnv;
+    if (oldNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = oldNodeEnv;\n    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
   }
 });
 
