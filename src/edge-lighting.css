@@ -859,3 +859,10 @@
 /* Subtle interaction polish on existing Atherva cards, without changing their content. */
 @media (hover:hover) { .g-demos .demo-card,.g-capabilities .capability-link { transition:transform .25s ease,box-shadow .25s ease; }.g-demos .demo-card:hover,.g-capabilities .capability-link:hover { transform:translateY(-3px);box-shadow:0 12px 30px #315d8a18; } }
 @media (prefers-reduced-motion:reduce) { .g-demos .demo-card,.g-capabilities .capability-link { transition:none; } }
+/* Reveal the homepage Alerti title in reading order. */
+.alerti-heading__first, .alerti-heading__second { display:block; width:fit-content; }
+@media (prefers-reduced-motion: no-preference) {
+  .alerti-heading--animate .alerti-heading__first { animation: alerti-title-type .65s steps(11,end) both; }
+  .alerti-heading--animate .alerti-heading__second { animation: alerti-title-type .75s steps(13,end) .65s both; }
+}
+@keyframes alerti-title-type { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
