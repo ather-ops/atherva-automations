@@ -20,7 +20,7 @@ async function requestSession(force = false): Promise<AlertiSession> {
     cachedSession = null;
     sessionRequest = null;
   }
-  if (cachedSession) return payload as AlertiSession;
+  if (cachedSession) return cachedSession;
   if (!sessionRequest) {
     sessionRequest = fetch("/api/alerti/session", {
       method: "POST",
