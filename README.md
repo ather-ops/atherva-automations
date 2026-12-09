@@ -67,7 +67,7 @@ psql "$DATABASE_URL" -f db/002_alerti_anonymous_workspaces.sql
 
 Keep `DATABASE_URL` server-side in Vercel. Do not expose it through a `VITE_` variable or connect the browser directly to these tables. The migration enables RLS and revokes browser-facing Supabase role access.
 
-### Session behavior
+Apply `RATE_LIMIT_SECRET` (the existing server-only secret used by the feature-request endpoint, at least 32 characters) in Vercel. New workspace creation is limited to 30 per IP hash per hour; existing valid sessions can resume without consuming this creation quota. Raw IP addresses are not stored in the rate-limit table. Vercel deployments use the platform-provided `x-vercel-forwarded-for` header; local development uses the socket address.\n\n### Session behavior
 
 - `POST /api/alerti/session` creates a workspace or resumes the one associated with the browser cookie.
 - The cookie is host-only, `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
