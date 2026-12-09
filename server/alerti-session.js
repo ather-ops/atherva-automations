@@ -1,4 +1,4 @@
-import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { createHash, createHmac, randomBytes, randomUUID } from "node:crypto";
 import pg from "pg";
 
 const SESSION_COOKIE = "alerti_session";
@@ -21,10 +21,6 @@ function readCookie(header, name) {
 
 function cookie(token, maxAge, secure) {
   return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
-}
-
-function clearCookie(secure) {
-  return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`;
 }
 
 function isSameOrigin(req) {
@@ -113,13 +109,44 @@ export async function handler(req, res) {
       }
     }
 
+    const rateLimitSecret = process.env.RATE_LIMIT_SECRET;
+    if (!rateLimitSecret || rateLimitSecret.length < 32) {
+      return send(res, 503, { error: "Alerti workspace is not configured yet." });
+    }
+    const clientIp = process.env.VERCEL
+      ? String(req.headers["x-vercel-forwarded-for"] || "").split(",")[0].trim()
+      : req.socket?.remoteAddress;
+    if (!clientIp) return send(res, 503, { error: "Unable to create a workspace right now." });
+    const clientHash = createHmac("sha256", rateLimitSecret).update(clientIp).digest("hex");
+
+    await client.query("BEGIN");
+    const rate = await client.query(
+      `INSERT INTO public.alerti_session_rate_limits AS limits
+        (client_hash, window_start, count)
+       VALUES ($1, now(), 1)
+       ON CONFLICT (client_hash) DO UPDATE SET
+         window_start = CASE
+           WHEN limits.window_start < now() - interval '1 hour' THEN now()
+           ELSE limits.window_start
+         END,
+         count = CASE
+           WHEN limits.window_start < now() - interval '1 hour' THEN 1
+           ELSE limits.count + 1
+         END
+       RETURNING count`,
+      [clientHash],
+    );
+    if (rate.rows[0].count > 30) {
+      await client.query("COMMIT");
+      return send(res, 429, { error: "Too many new workspaces from this network. Please try again later." });
+    }
+
     const token = randomBytes(32).toString("base64url");
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const workspaceId = randomUUID();
     const sessionId = randomUUID();
     const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
 
-    await client.query("BEGIN");
     await client.query(
       "INSERT INTO public.alerti_anonymous_workspaces (id, expires_at) VALUES ($1, $2)",
       [workspaceId, expiresAt],
