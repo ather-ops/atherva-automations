@@ -10,6 +10,7 @@ import { PROJECT_DEMOS } from "../lib/projectDemos";
 import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
 import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake } from "simple-icons";
+import MotionText from "../components/MotionText";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
   { title: "AI Agents & Agentic Systems", text: "Intelligent agents designed to understand tasks, use tools and execute controlled workflows.", to: "/services/ai-agents", status: "WHAT WE BUILD", icon: "bot" },
@@ -55,8 +56,8 @@ function QuestionDemo() {
 
 function Faq() {
   return <section className="g-faq g-container" id="questions">
-    <div className="g-faq__intro"><h2>Frequently asked<br />questions</h2><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
-    <div className="g-faq__list">{SITE_FAQS.slice(0, 8).map((faq) => <details className="g-faq__item" key={faq.q}><summary>{faq.q}<Icon name="chevron" size={16} /></summary><div className="g-faq__answer"><p>{faq.a}</p></div></details>)}</div>
+    <div className="g-faq__intro" data-motion="rise"><MotionText as="h2" step={38}>Frequently asked<br />questions</MotionText><p>Something else on your mind?<br />We're at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>.</p></div>
+    <div className="g-faq__list" data-motion="stagger">{SITE_FAQS.slice(0, 8).map((faq) => <details className="g-faq__item" key={faq.q}><summary>{faq.q}<Icon name="chevron" size={16} /></summary><div className="g-faq__answer"><p>{faq.a}</p></div></details>)}</div>
   </section>;
 }
 
@@ -75,10 +76,10 @@ function GalacticBand() {
       <div className="g-container g-galaxy__inner">
         <Reveal>
           <p className="g-galaxy__eyebrow">From India to everywhere</p>
-          <h2>A galactic view<br />of your business.</h2>
+          <MotionText as="h2" step={40}>A galactic view<br />of your business.</MotionText>
           <p className="g-galaxy__lede">One clear picture built from everything you already collect — then a written read-out that says what it means and what to do next.</p>
         </Reveal>
-        <div className="g-galaxy__stats">
+        <div className="g-galaxy__stats" data-motion="stagger">
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 70}>
               <div className="g-galaxy__stat">
@@ -113,10 +114,10 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
   return (
     <section className="g-channels g-container" aria-label="Ways to reach the team">
       <Reveal>
-        <h2>Talk to a human<br />in one tap.</h2>
+        <MotionText as="h2" step={38}>Talk to a human<br />in one tap.</MotionText>
         <p className="g-channels__intro">No forms that vanish, no sales maze. Pick a channel — the message is already written for you.</p>
       </Reveal>
-      <div className="g-channels__grid g-channels__grid--two">
+      <div className="g-channels__grid g-channels__grid--two" data-motion="stagger">
         <Reveal delay={0}>
           <article className="g-channel">
             <span className="g-channel__icon"><Icon name="mail" size={19} /></span>
@@ -200,7 +201,7 @@ export default function Home() {
         <Reveal>
           <div className="g-demos__head">
             <div>
-              <h2>Project presentations, built by our team.</h2>
+              <MotionText as="h2" step={34}>Project presentations, built by our team.</MotionText>
               <p>Explore four PowerPoint presentations of our work, hosted on MediaFire.</p>
             </div>
             <span className="g-demos__live"><i />4 project presentations</span>
@@ -241,17 +242,17 @@ export default function Home() {
     <section className="g-process g-container" id="how-it-works">
       <div className="g-process__row">
         <Reveal className="g-process__visual g-process__visual--question"><QuestionDemo /></Reveal>
-        <Reveal className="g-process__copy"><span className="g-stage-label"><Icon name="spark" size={13} />DISCOVER</span><h2>Skip the spreadsheet maze.<br />Find your starting point.</h2><ul><li><Icon name="sheet" size={17} />Start with the data you already have</li><li><Icon name="target" size={17} />Focus on one question that matters</li><li><Icon name="users" size={17} />A real analyst, not another tool to learn</li></ul><Link to="/services/data-analysis" className="button button-primary">Explore Data Analysis <Icon name="arrow" size={14} /></Link></Reveal>
+        <Reveal className="g-process__copy"><span className="g-stage-label"><Icon name="spark" size={13} />DISCOVER</span><MotionText as="h2" step={36}>Skip the spreadsheet maze.<br />Find your starting point.</MotionText><ul><li><Icon name="sheet" size={17} />Start with the data you already have</li><li><Icon name="target" size={17} />Focus on one question that matters</li><li><Icon name="users" size={17} />A real analyst, not another tool to learn</li></ul><Link to="/services/data-analysis" className="button button-primary">Explore Data Analysis <Icon name="arrow" size={14} /></Link></Reveal>
       </div>
 
       <div className="g-process__row g-process__row--reverse">
-        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--orange"><Icon name="chart" size={13} />UNDERSTAND</span><h2>A clearer view,<br />in every direction.</h2><p>Not just more charts. The right ones, with the story behind them.</p><ul><li><Icon name="chart" size={17} />Explore trends, customers and performance</li><li><Icon name="document" size={17} />Get findings explained in plain English</li><li><Icon name="shield" size={17} />Know the limits as well as the opportunities</li></ul><Link to="/platform" className="button button-orange">See the dashboard <Icon name="arrow" size={14} /></Link></Reveal>
+        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--orange"><Icon name="chart" size={13} />UNDERSTAND</span><MotionText as="h2" step={36}>A clearer view,<br />in every direction.</MotionText><p>Not just more charts. The right ones, with the story behind them.</p><ul><li><Icon name="chart" size={17} />Explore trends, customers and performance</li><li><Icon name="document" size={17} />Get findings explained in plain English</li><li><Icon name="shield" size={17} />Know the limits as well as the opportunities</li></ul><Link to="/platform" className="button button-orange">See the dashboard <Icon name="arrow" size={14} /></Link></Reveal>
         <Reveal className="g-process__visual g-process__visual--report"><div className="report-period" role="group" aria-label="Sample report period">{["This month", "This quarter"].map((label, index) => <button key={label} aria-pressed={period === index} type="button" onClick={() => setPeriod(index)}>{label}</button>)}</div><ReportPreview period={period} /></Reveal>
       </div>
 
       <div className="g-process__row">
         <Reveal className="g-process__visual g-process__visual--export"><ExportPreview downloaded={downloaded} onDownload={exportSample} /></Reveal>
-        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--pink"><Icon name="send" size={13} />PUT IT TO WORK</span><h2>Useful answers.<br />Wherever you need them.</h2><ul><li><Icon name="download" size={17} />A dashboard and read-out you can keep</li><li><Icon name="users" size={17} />A walkthrough for you and your team</li><li><Icon name="document" size={17} />A documented process, not a black box</li></ul><button type="button" className="button button-pink" onClick={exportSample}>{downloaded ? "Download again" : "Try a sample export"}<Icon name={downloaded ? "check" : "download"} size={14} /></button></Reveal>
+        <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--pink"><Icon name="send" size={13} />PUT IT TO WORK</span><MotionText as="h2" step={36}>Useful answers.<br />Wherever you need them.</MotionText><ul><li><Icon name="download" size={17} />A dashboard and read-out you can keep</li><li><Icon name="users" size={17} />A walkthrough for you and your team</li><li><Icon name="document" size={17} />A documented process, not a black box</li></ul><button type="button" className="button button-pink" onClick={exportSample}>{downloaded ? "Download again" : "Try a sample export"}<Icon name={downloaded ? "check" : "download"} size={14} /></button></Reveal>
       </div>
     </section>
 
@@ -259,7 +260,7 @@ export default function Home() {
 
     <section className="g-perspectives">
       <div className="g-perspectives__wordmark" aria-hidden="true">atherva automations</div>
-      <div className="g-container"><Reveal><h2>Every business has a story.<br />Let's understand yours.</h2><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
+      <div className="g-container"><Reveal><MotionText as="h2" step={38}>Every business has a story.<br />Let's understand yours.</MotionText><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
         <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__cover" aria-hidden="true"><MiniCover variant={story} /></div><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
         <div className="blueprint-controls"><button type="button" onClick={() => setStory((value) => (value + BLUEPRINTS.length - 1) % BLUEPRINTS.length)} aria-label="Previous business blueprint"><Icon name="left" size={17} /></button><span>{String(story + 1).padStart(2, "0")} / {String(BLUEPRINTS.length).padStart(2, "0")}</span><button type="button" onClick={() => setStory((value) => (value + 1) % BLUEPRINTS.length)} aria-label="Next business blueprint"><Icon name="arrow" size={17} /></button></div>
       </div>
@@ -274,7 +275,7 @@ export default function Home() {
     <Faq />
 
     <section className="g-final">
-      <div className="g-final__inner"><h2>Let’s build<br />something intelligent.</h2><p>Bring us the problem. Together, we’ll explore what’s possible.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
+      <div className="g-final__inner"><MotionText as="h2" step={38}>Let’s build<br />something intelligent.</MotionText><p>Bring us the problem. Together, we’ll explore what’s possible.</p><Link to="/contact" className="button button-white">Let's find out <Icon name="arrow" size={15} /></Link><button type="button" className="g-final__alyxa" onClick={openAlyxa}><Icon name="bot" size={17} />Or ask Alyxa where to start</button></div>
     </section>
     {selectedProject && <ProjectDownload key={selectedProject.id} project={selectedProject} onSelect={selectProject} onClose={closeDownload} />}
   </>;

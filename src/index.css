@@ -1,23 +1,34 @@
+@import "@fontsource/plus-jakarta-sans/latin-400.css";
+@import "@fontsource/plus-jakarta-sans/latin-500.css";
+@import "@fontsource/plus-jakarta-sans/latin-600.css";
+@import "@fontsource/plus-jakarta-sans/latin-700.css";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
 @import "tailwindcss";
 
 @theme {
   --color-accent: #1754bd;
   --color-ink: #10254b;
   --color-surface: #f0f5ff;
-  --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
 }
 
 :root {
-  --navy: #10254b;
-  --blue: #1552bd;
-  --muted: #707e95;
-  --line: #e0e7f2;
-  --paper: #fff;
-  --pale: #f0f5ff;
+  --navy: #101112;
+  --blue: #101112;
+  --muted: #6f7074;
+  --line: rgba(16, 17, 18, 0.1);
+  --paper: #f9f8f4;
+  --pale: #f4f3f0;
+  --ink: #101112;
+  --ink-soft: #26272a;
+  --faint: #9b9c9f;
+  --face: #fff;
   font-family: var(--font-sans);
   color: var(--navy);
-  background: #fff;
+  background: #f9f8f4;
   color-scheme: light;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -34,24 +45,24 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 svg { flex-shrink: 0; }
 h1, h2, h3, h4, p { margin: 0; }
-::selection { background: #c2ddff; color: #10254b; }
-:focus-visible { outline: 2px solid #2a66c6; outline-offset: 4px; }
-.site-frame { width: 100%; margin: 0; background: #fff; overflow: clip; }
-.section-inner { width: min(calc(100% - 96px), 1180px); margin-inline: auto; }
-.skip-link { position: fixed; left: 20px; top: -100px; z-index: 100; padding: 12px 18px; background: var(--blue); color: #fff; border-radius: 5px; }
+::selection { background: #ffe0ea; color: #101112; }
+:focus-visible { outline: 2px solid #101112; outline-offset: 4px; }
+.site-frame { width: 100%; margin: 0; background: #f9f8f4; overflow: clip; }
+.section-inner { width: min(calc(100% - 96px), 1260px); margin-inline: auto; }
+.skip-link { position: fixed; left: 20px; top: -100px; z-index: 100; padding: 12px 18px; background: #101112; color: #fff; border-radius: 999px; }
 .skip-link:focus { top: 12px; }
 
-.brand { display: inline-flex; align-items: center; gap: 7px; color: var(--navy); font-size: 24px; font-weight: 800; letter-spacing: -1.05px; white-space: nowrap; }
-.brand__mark { width: 25px; height: 25px; color: var(--blue); }
+.brand { display: inline-flex; align-items: center; gap: 7px; color: #101112; font-size: 24px; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
+.brand__mark { width: 25px; height: 25px; color: #101112; }
 .brand__domain { font-weight: 600; }
-.masthead { min-height: 76px; display: flex; align-items: center; gap: 43px; padding: 17px 0; width: min(calc(100% - 104px), 1320px); margin-inline: auto; position: relative; z-index: 10; background: #fff; }
+.masthead { min-height: 76px; display: flex; align-items: center; gap: 43px; padding: 17px 0; width: min(calc(100% - 104px), 1260px); margin-inline: auto; position: relative; z-index: 10; background: transparent; }
 .desktop-nav { display: flex; align-items: center; gap: 27px; font-size: 12px; font-weight: 550; }
-.desktop-nav a, .nav-drop__trigger { color: #314361; transition: color .2s; }
-.desktop-nav a:hover, .desktop-nav a.is-active, .nav-drop__trigger.is-active, .nav-drop__trigger:hover { color: var(--blue); }
+.desktop-nav a, .nav-drop__trigger { color: rgba(16,17,18,.62); transition: color .2s; }
+.desktop-nav a:hover, .desktop-nav a.is-active, .nav-drop__trigger.is-active, .nav-drop__trigger:hover { color: #101112; }
 .masthead-actions { margin-left: auto; display: flex; gap: 14px; align-items: center; }
 .masthead-actions .button { min-height: 34px; font-size: 11px; padding: 10px 19px; }
-.masthead-assistant { display: flex; align-items: center; gap: 6px; background: transparent; color: #42618c; font-size: 11px; }
-.masthead-assistant:hover { color: #103f97; }
+.masthead-assistant { display: flex; align-items: center; gap: 6px; background: transparent; color: rgba(16,17,18,.6); font-size: 11px; }
+.masthead-assistant:hover { color: #101112; }
 .mobile-menu-button { display: none !important; }
 .mobile-nav { position: absolute; top: 100%; left: -20px; right: -20px; padding: 16px 27px 27px; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 13px 20px #13335e10; max-height: calc(100svh - 75px); overflow-y: auto; }
 .mobile-nav a { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; padding: 12px 0; color: #314c75; border-bottom: 1px solid #e9eff7; }
@@ -74,10 +85,10 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 40px; padding: 12px 21px; font-size: 12px; font-weight: 650; border-radius: 999px; border: 1px solid transparent; line-height: 1.2; transition: background .2s, transform .2s, box-shadow .2s; }
 .button:hover { transform: translateY(-2px); }
-.button-primary, .button-cyan, .button-black { color: #fff; background: var(--blue); }
-.button-primary:hover, .button-cyan:hover, .button-black:hover { background: #0e3d94; box-shadow: 0 5px 16px #1552bd24; }
-.button-outline, .button-ghost, .button-quiet, .button-outline-cyan, .button-neutral { border-color: #dce4f2; color: #2f4568; background: #fff; }
-.button-outline:hover, .button-ghost:hover, .button-quiet:hover, .button-outline-cyan:hover, .button-neutral:hover { background: #eef5ff; }
+.button-primary, .button-cyan, .button-black { color: #fff; background: #101112; }
+.button-primary:hover, .button-cyan:hover, .button-black:hover { background: #26272a; box-shadow: 0 8px 20px -8px rgba(16,17,18,.45); }
+.button-outline, .button-ghost, .button-quiet, .button-outline-cyan, .button-neutral { border-color: rgba(16,17,18,.14); color: #26272a; background: #fff; }
+.button-outline:hover, .button-ghost:hover, .button-quiet:hover, .button-outline-cyan:hover, .button-neutral:hover { background: #f4f3f0; }
 .button-orange { color: #fff; background: #ef793c; }
 .button-orange:hover { background: #d86124; }
 .button-pink { color: #fff; background: #d94c9c; }
@@ -392,4 +403,110 @@ h1, h2, h3, h4, p { margin: 0; }
   .dashboard-top-actions .workspace-avatar { display: none; }
   .dashboard-panels { grid-template-columns: 1fr; }
   .workspace-photo { display: none; }
+}
+/* ─────────────────────────────────────────────────────────────────────
+   Scroll motion. One vocabulary, used by both the Atherva pages and the
+   Alerti routes: elements opt in with data-motion and a data-delay, and a
+   single observer toggles .is-in. Nothing moves when motion is reduced.
+   ───────────────────────────────────────────────────────────────────── */
+[data-motion] {
+  --motion-shift: 0px;
+  will-change: opacity, transform;
+  transition:
+    opacity .72s cubic-bezier(.22, 1, .36, 1),
+    transform .72s cubic-bezier(.22, 1, .36, 1),
+    clip-path .8s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--motion-delay, 0ms));
+}
+[data-motion="rise"]   { opacity: 0; transform: translate3d(0, 22px, 0); }
+[data-motion="fade"]   { opacity: 0; }
+[data-motion="scale"]  { opacity: 0; transform: scale(.965); }
+[data-motion="left"]   { opacity: 0; transform: translate3d(-26px, 0, 0); }
+[data-motion="right"]  { opacity: 0; transform: translate3d(26px, 0, 0); }
+/* the mask variant: the headline rises and unblurs into place. It carries no
+   structural requirement (no overflow box, no child wrapper), so it cannot be
+   left invisible by a missing child or a clip-path that fails to start. */
+[data-motion="mask"] {
+  display: block;
+  opacity: 0;
+  filter: blur(7px);
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity .85s cubic-bezier(.22, 1, .36, 1),
+    transform .95s cubic-bezier(.22, 1, .36, 1),
+    filter .75s ease;
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform, filter;
+}
+[data-motion="mask"].is-in { opacity: 1; filter: blur(0); transform: none; }
+[data-motion].is-in { opacity: 1; transform: none; }
+
+[data-motion="stagger"] > * { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .6s cubic-bezier(.22,1,.36,1), transform .6s cubic-bezier(.22,1,.36,1); }
+[data-motion="parallax"] { transform: translate3d(0, var(--motion-shift), 0); transition: transform .1s linear; }
+
+[data-motion].is-in { opacity: 1; transform: none; }
+[data-motion="stagger"].is-in > * { opacity: 1; transform: none; }
+[data-motion="stagger"].is-in > *:nth-child(1) { transition-delay: .04s; }
+[data-motion="stagger"].is-in > *:nth-child(2) { transition-delay: .1s; }
+[data-motion="stagger"].is-in > *:nth-child(3) { transition-delay: .16s; }
+[data-motion="stagger"].is-in > *:nth-child(4) { transition-delay: .22s; }
+[data-motion="stagger"].is-in > *:nth-child(5) { transition-delay: .28s; }
+[data-motion="stagger"].is-in > *:nth-child(6) { transition-delay: .34s; }
+[data-motion="stagger"].is-in > *:nth-child(7) { transition-delay: .4s; }
+[data-motion="stagger"].is-in > *:nth-child(8) { transition-delay: .46s; }
+[data-motion].is-in[data-motion="parallax"] { opacity: 1; }
+
+/* a slow drift for hero artwork, so the page breathes even at rest */
+@keyframes atherva-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(0, -10px, 0) scale(1.012); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+.drift { animation: atherva-drift 14s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-motion], [data-motion="stagger"] > * {
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+    transition: none !important;
+  }
+  .drift { animation: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   Word-by-word text. Each word is clipped by its own wrapper and rises out
+   of it as the line is revealed; the stagger is per-word via --mi.
+   ───────────────────────────────────────────────────────────────────── */
+.mtext { display: inline; }
+.mtext__word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;   /* room for descenders inside the clip */
+  margin-bottom: -0.06em;
+}
+.mtext__inner {
+  display: inline-block;
+  transform: translate3d(0, 108%, 0) rotate(2deg);
+  opacity: 0;
+  transition:
+    transform .82s cubic-bezier(.22, 1, .36, 1),
+    opacity .55s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--mdelay, 0ms) + var(--mi, 0) * var(--mstep, 42ms));
+  will-change: transform, opacity;
+}
+/* the italic run keeps its own warmer timing so the accent lands last */
+.mtext__inner--italic { transition-duration: .95s, .6s; }
+.mtext__space { display: inline; }
+
+.mtext.is-in .mtext__inner,
+.mtext[data-motion].is-in .mtext__inner,
+[data-motion].is-in .mtext__inner,
+.is-in .mtext__inner,
+.is-in > .mtext .mtext__inner {
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mtext__inner { transform: none !important; opacity: 1 !important; transition: none !important; }
 }

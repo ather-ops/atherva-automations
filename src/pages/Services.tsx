@@ -43,7 +43,7 @@ export function ServicesIndex() {
       </Band>
 
       <Band tone="raised" title="Service detail" lead="Each service page lists deliverables, process, timings and the limits of what we will claim.">
-        <div className="pg-service-grid">
+        <div className="pg-service-grid" data-motion="stagger">
           {SERVICES.map((service, index) => (
             <Reveal key={service.slug} delay={index * 50}>
               <Link to={`/services/${service.slug}`} className={`pg-service-card ${service.status === "live" ? "is-live" : ""}`}>
