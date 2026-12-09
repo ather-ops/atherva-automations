@@ -37,3 +37,15 @@ COMMENT ON TABLE public.alerti_anonymous_workspaces IS
   'Temporary, isolated workspaces for no-login Alerti beta visitors.';
 COMMENT ON TABLE public.alerti_anonymous_sessions IS
   'Hashed opaque session tokens. Raw bearer tokens exist only in HttpOnly browser cookies.';
+
+CREATE TABLE IF NOT EXISTS public.alerti_session_rate_limits (
+  client_hash char(64) PRIMARY KEY,
+  window_start timestamptz NOT NULL,
+  count integer NOT NULL CHECK (count >= 0)
+);
+
+ALTER TABLE public.alerti_session_rate_limits ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.alerti_session_rate_limits FROM anon, authenticated;
+
+COMMENT ON TABLE public.alerti_session_rate_limits IS
+  'Hourly rate limits for anonymous workspace creation. Stores keyed IP hashes, never raw IP addresses.';
