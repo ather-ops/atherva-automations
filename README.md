@@ -53,6 +53,37 @@ The public API returns a generic error to protect sensitive information. In Verc
 
 Start `npm run api:dev` in one terminal and `npm run dev` in another. The Vite server proxies `/api` to the local Node API; set the same two environment variables for the API process to save requests. Without them the form safely reports that storage is not configured. Run `npm test` for validation and unconfigured-backend tests. A successful end-to-end submission requires a configured test PostgreSQL instance; verify the saved row, duplicate retry behavior, and 429 response in that environment before launch.
 
+## Alerti anonymous beta foundation
+
+The Alerti workspace uses a server-created anonymous session rather than a signup flow. The browser receives an opaque, `HttpOnly`, `SameSite=Lax` cookie; the database stores only its SHA-256 hash. The server resolves the workspace from that cookie, so API callers must never be allowed to choose a `workspace_id` for reads or writes.
+
+### Database setup
+
+Apply the migration to the same private PostgreSQL database used by the existing Vercel API:
+
+```sh
+psql "$DATABASE_URL" -f db/002_alerti_anonymous_workspaces.sql
+```
+
+Keep `DATABASE_URL` server-side in Vercel. Do not expose it through a `VITE_` variable or connect the browser directly to these tables. The migration enables RLS and revokes browser-facing Supabase role access.
+
+### Session behavior
+
+- `POST /api/alerti/session` creates a workspace or resumes the one associated with the browser cookie.
+- The cookie is host-only, `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
+- Sessions and their anonymous workspaces expire after 14 days.
+- No email, password, login, or logout is required.
+- Clearing browser cookies or using another browser/device loses access to that anonymous workspace. There is no account recovery in this beta.
+- A workspace ID returned to the frontend is an identifier, not an authorization credential. Every future Alerti endpoint must authenticate the cookie and derive the workspace ID server-side.
+
+### Local development
+
+Run `npm run api:dev` and `npm run dev` in separate terminals. The local API server routes both feature requests and Alerti session requests. Set `DATABASE_URL` in the API process and apply the migration before testing the session flow.
+
+### Public beta safety gate
+
+This session endpoint is only the identity/isolation foundation. It does not yet make competitor monitoring, product history, alerts, reports, or CREW production-ready. Do not expose those operations until every database query is scoped to the server-derived workspace, authorization and rate limits are tested, retention/cleanup is configured, and concurrent-user tests pass. Add Vercel platform-level rate limiting/WAF protection before inviting public traffic. Anonymous sessions are not suitable for storing personal or sensitive information.
+
 ## Python database connection scaffold
 
 The top-level `backend/` directory contains a separate FastAPI/SQLAlchemy scaffold for a PostgreSQL connection. The existing frontend and its Node/Vercel feature-request API remain unchanged and are **not connected** to this Python service. Only `GET /health` is implemented; it checks process liveness, not database connectivity. There are no Python database models, migrations, authentication, or feature-request endpoints yet. Do not expose it publicly or use it with production data without appropriate security and migration work.
