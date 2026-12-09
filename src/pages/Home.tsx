@@ -330,8 +330,18 @@ const ALERTI_FEATURES: {title: string; text: string; icon: IconName}[] = [
 ];
 export function AlertiSection() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [headingVisible, setHeadingVisible] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setHeadingVisible(true); observer.disconnect(); }
+    }, { threshold: 0.1 });
+    if (heading.current) observer.observe(heading.current);
+    return () => observer.disconnect();
+  }, []);
   return <section className="alerti" id="alerti" aria-labelledby="alerti-title"><div className="g-container">
-    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title">Meet Alerti<br /><em>Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><div className="alerti__actions"><Link className="alerti__contact" to="/alerti">Product details <Icon name="arrow" size={15} /></Link><button type="button" className="alerti__cta" onClick={() => dialog.current?.showModal()}>Explore Alerti <Icon name="arrow" size={15} /></button><Link to="/contact" className="alerti__contact">Ask about Alerti <Icon name="arrow" size={15} /></Link></div></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
+    <div className="alerti__head"><div><span className="alerti__eyebrow"><i /> OUR FIRST PRODUCT · IN DEVELOPMENT</span><h2 id="alerti-title" ref={heading} className={headingVisible ? "alerti-heading--animate" : ""}><span className="alerti-heading__first">Meet Alerti</span><em className="alerti-heading__second">Intelligence.</em></h2><p className="alerti__sub">Our first product is on its way.</p><p>Alerti is being developed to help businesses monitor changes across publicly accessible Shopify product catalogs—without manually checking competitor stores.</p><div className="alerti__actions"><Link className="alerti__contact" to="/alerti">Product details <Icon name="arrow" size={15} /></Link><button type="button" className="alerti__cta" onClick={() => dialog.current?.showModal()}>Explore Alerti <Icon name="arrow" size={15} /></button><Link to="/contact" className="alerti__contact">Ask about Alerti <Icon name="arrow" size={15} /></Link></div></div><div className="alerti__visual" aria-hidden="true"><div className="alerti__orb"><img src="/images/alerti-clock-transparent.png" alt="" /></div><span>PRODUCT INTELLIGENCE</span><strong>Stay informed.<br />Stay focused.</strong><small>Designed for useful change alerts.</small></div></div>
     <div className="alerti__section-head"><div><span>THE VISION</span><h3>What Alerti aims to do.</h3></div><p>These capabilities are planned and in development; availability and a launch date have not been announced.</p></div>
     <div className="alerti__grid">{ALERTI_FEATURES.map((f,i) => <article className="alerti-feature" key={f.title}><div className="alerti-feature__top"><span><Icon name={f.icon} size={19} /></span><small>{String(i+1).padStart(2,"0")}</small></div><h4>{f.title}</h4><p>{f.text}</p></article>)}</div>
     <p className="alerti__note">Alerti Intelligence is the first step toward a broader ecosystem of intelligent business and competitive intelligence tools. It is not yet presented as a launched service.</p>
