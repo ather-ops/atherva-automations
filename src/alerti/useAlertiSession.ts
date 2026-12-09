@@ -41,7 +41,7 @@ async function requestSession(force = false): Promise<AlertiSession> {
         throw error;
       });
   }
-  return sessionRequest;
+  return sessionRequest!;
 }
 
 export function useAlertiSession() {
