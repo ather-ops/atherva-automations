@@ -34,7 +34,7 @@ async function requestSession(force = false): Promise<AlertiSession> {
           throw new Error(payload?.error || "Unable to open your Alerti workspace.");
         }
         cachedSession = payload as AlertiSession;
-        return cachedSession;
+        return payload as AlertiSession;
       })
       .catch((error: unknown) => {
         sessionRequest = null;
