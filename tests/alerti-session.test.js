@@ -22,6 +22,7 @@ function request(overrides = {}) {
       "content-type": "application/json",
       ...overrides,
     },
+    socket: { remoteAddress: "127.0.0.1" },
     body: {},
   };
 }
@@ -31,27 +32,36 @@ function installPool(query) {
   const client = {
     async query(sql, params) {
       calls.push({ sql, params });
-      if (query) return query(sql, params, calls);\n      if (sql.includes("alerti_session_rate_limits AS")) return { rows: [{ count: 1 }], rowCount: 1 };\n      return { rows: [], rowCount: 0 };
+      if (query) return query(sql, params, calls);
+      if (sql.includes("alerti_session_rate_limits AS")) return { rows: [{ count: 1 }], rowCount: 1 };
+      return { rows: [], rowCount: 0 };
     },
     release() { calls.push({ sql: "RELEASE" }); },
   };
   const previous = globalThis.__alertiSessionPool;
   globalThis.__alertiSessionPool = { connect: async () => client };
-  return { calls, restore() {
-    if (previous === undefined) delete globalThis.__alertiSessionPool;
-    else globalThis.__alertiSessionPool = previous;
-  } };
+  return {
+    calls,
+    restore() {
+      if (previous === undefined) delete globalThis.__alertiSessionPool;
+      else globalThis.__alertiSessionPool = previous;
+    },
+  };
 }
 
 test("creates a new isolated anonymous workspace and stores only a token hash", async () => {
   const oldDb = process.env.DATABASE_URL;
   const oldNodeEnv = process.env.NODE_ENV;
+  const oldSecret = process.env.RATE_LIMIT_SECRET;
+  const oldVercel = process.env.VERCEL;
   process.env.DATABASE_URL = "postgresql://test";
   process.env.NODE_ENV = "production";
+  process.env.RATE_LIMIT_SECRET = "test-secret-that-is-at-least-32-characters";
+  delete process.env.VERCEL;
   const pool = installPool();
   try {
     const res = response();
-    await handler({ ...request(), socket: { remoteAddress: "127.0.0.1" } }, res);
+    await handler(request(), res);
     assert.equal(res.statusCode, 201);
     assert.equal(res.body.ok, true);
     assert.equal(res.body.resumed, false);
@@ -66,7 +76,9 @@ test("creates a new isolated anonymous workspace and stores only a token hash", 
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
-    if (oldNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = oldNodeEnv;\n    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
+    if (oldNodeEnv === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = oldNodeEnv;
+    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
+    if (oldVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = oldVercel;
   }
 });
 
@@ -81,16 +93,37 @@ test("resumes an existing workspace from its HttpOnly cookie", async () => {
     : { rows: [], rowCount: 0 });
   try {
     const res = response();
-    await handler(request({ cookie: `other=value; alerti_session=${token}` }), res);
+    await handler(request({ cookie: "other=value; alerti_session=" + token }), res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.workspace_id, workspaceId);
     assert.equal(res.body.resumed, true);
-    assert.ok(res.headers["Set-Cookie"].includes(`alerti_session=${token}`));
+    assert.ok(res.headers["Set-Cookie"].includes("alerti_session=" + token));
     assert.ok(pool.calls.some(call => call.sql.includes("SET last_seen_at")));
     assert.ok(!pool.calls.some(call => call.sql === "BEGIN"));
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
+test("limits anonymous workspace creation after 30 per network per hour", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  const oldSecret = process.env.RATE_LIMIT_SECRET;
+  process.env.DATABASE_URL = "postgresql://test";
+  process.env.RATE_LIMIT_SECRET = "test-secret-that-is-at-least-32-characters";
+  const pool = installPool((sql) => sql.includes("alerti_session_rate_limits AS")
+    ? { rows: [{ count: 31 }], rowCount: 1 }
+    : { rows: [], rowCount: 0 });
+  try {
+    const res = response();
+    await handler(request(), res);
+    assert.equal(res.statusCode, 429);
+    assert.ok(!pool.calls.some(call => call.sql.includes("INSERT INTO public.alerti_anonymous_workspaces")));
+    assert.ok(pool.calls.some(call => call.sql === "COMMIT"));
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
   }
 });
 
