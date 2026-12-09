@@ -56,7 +56,7 @@ test("creates a new isolated anonymous workspace and stores only a token hash", 
     assert.equal(res.body.ok, true);
     assert.equal(res.body.resumed, false);
     assert.match(res.body.workspace_id, /^[0-9a-f-]{36}$/i);
-    assert.match(res.headers["Set-Cookie"], /^alerti_session=[A-Za-z0-9_-]+; Path=\/alerti; HttpOnly; SameSite=Lax; Max-Age=1209600; Secure$/);
+    assert.match(res.headers["Set-Cookie"], /^alerti_session=[A-Za-z0-9_-]+; Path=\/; HttpOnly; SameSite=Lax; Max-Age=1209600; Secure$/);
     const insert = pool.calls.find(call => call.sql.includes("INSERT INTO public.alerti_anonymous_sessions"));
     assert.ok(insert);
     const rawToken = res.headers["Set-Cookie"].split(";")[0].split("=")[1];
