@@ -79,9 +79,10 @@ export async function handler(req, res) {
   }
 
   const existingToken = readCookie(req.headers.cookie, SESSION_COOKIE);
-  const pool = getPool();
-  const client = await pool.connect();
+  let client;
   try {
+    const pool = getPool();
+    client = await pool.connect();
     if (existingToken) {
       const tokenHash = createHash("sha256").update(existingToken).digest("hex");
       const found = await client.query(
@@ -139,12 +140,12 @@ export async function handler(req, res) {
       resumed: false,
     });
   } catch (error) {
-    await client.query("ROLLBACK").catch(() => {});
+    if (client) await client.query("ROLLBACK").catch(() => {});
     console.error("Alerti anonymous session request failed", {
       code: error?.code || "unknown",
     });
     return send(res, 503, { error: "Alerti workspace is temporarily unavailable." });
   } finally {
-    client.release();
+    client?.release();
   }
 }
