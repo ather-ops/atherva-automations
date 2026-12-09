@@ -78,7 +78,7 @@ Apply `RATE_LIMIT_SECRET` (the existing server-only secret used by the feature-r
 
 ### Local development
 
-Run `npm run api:dev` and `npm run dev` in separate terminals. The local API server routes both feature requests and Alerti session requests. Set `DATABASE_URL` in the API process and apply the migration before testing the session flow.
+Run `npm run api:dev` and `npm run dev` in separate terminals. The local API server routes both feature requests and Alerti session requests. Set `DATABASE_URL` and a random `RATE_LIMIT_SECRET` of at least 32 characters in the API process, and apply the migration before testing the session flow.
 
 ### Public beta safety gate
 
