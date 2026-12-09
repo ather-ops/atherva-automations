@@ -20,11 +20,11 @@ function readCookie(header, name) {
 }
 
 function cookie(token, maxAge, secure) {
-  return `${SESSION_COOKIE}=${token}; Path=/alerti; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
+  return `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${maxAge}${secure ? "; Secure" : ""}`;
 }
 
 function clearCookie(secure) {
-  return `${SESSION_COOKIE}=; Path=/alerti; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`;
+  return `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? "; Secure" : ""}`;
 }
 
 function isSameOrigin(req) {
